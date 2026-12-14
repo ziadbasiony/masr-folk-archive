@@ -575,6 +575,109 @@ P['n032'] = { dur: 9, steps: ['كراسي في دايرة، أقل من عدد �
     };
   } };
 
+
+/* الكرة الشراب */
+P['r0568'] = { dur: 8, steps: ['كورة من شراب قديم محشي قماش', 'جون من طوبتين على كل ناحية من الحارة', 'فريقين حافيين، والماتش بيخلص لما حد ينادي عليهم'],
+  build(g) {
+    alley(g);
+    [[24, 0], [52, 0], [308, 0], [336, 0]].forEach(([x]) => el(g, 'rect', { x: x - 7, y: 186, width: 14, height: 12, fill: '#a4472b', ...S(1.2) }));
+    const ball = el(g, 'g'); el(ball, 'circle', { r: 8, fill: '#e8ddc6', ...S(1.4) }); el(ball, 'path', { d: 'M-7 -3 q7 4 14 0 M-6 4 q6 -3 12 0', fill: 'none', stroke: C.rose, 'stroke-width': 1.6 });
+    const A = person(g, { cloth: C.blue, s: .9 }), B = person(g, { cloth: C.terra, s: .9, look: 'back' }), K = person(g, { cloth: C.ochre, s: .85, cap: C.white });
+    return t => {
+      const p = (t % 4) / 4, dir = t < 4 ? 1 : -1;
+      const bx = t < 4 ? lerp(90, 330, ease(p)) : lerp(330, 40, ease(p)), by = 192 - Math.abs(Math.sin(p * Math.PI * 3)) * 26;
+      set(ball, { transform: `translate(${bx} ${by}) rotate(${t * 400})` });
+      A.pose({ x: t < 4 ? lerp(70, 250, p) : lerp(250, 120, p), y: 198, ...walk(t * 11, 34), lean: 10 * dir, flip: dir });
+      B.pose({ x: t < 4 ? lerp(140, 290, p) : lerp(290, 80, p), y: 198, ...walk(t * 11 + 1, 34), lean: 10 * dir, flip: dir });
+      K.pose({ x: t < 4 ? 316 : 44, y: 198, flip: t < 4 ? -1 : 1, aF: [-120, -20], aB: [-120, -20], lF: [20, 10], lB: [-20, 10], lean: Math.sin(t * 6) * 6 });
+    };
+  } };
+
+/* صيد السمك بالسنارة */
+P['r0577'] = { dur: 9, steps: ['سنارة بوص وخيط وفلّينة، وطُعم عجين أو دود', 'ترمي الخيط في الترعة أو على الكورنيش وتستنى الفلّينة', 'أول ما تغطس تشد بسرعة'],
+  build(g) {
+    sky(g, '#bfdcea', '#f5dfb5', 'skf');
+    el(g, 'rect', { x: -10, y: 130, width: 380, height: 130, fill: '#6f9fbd' });
+    for (let i = 0; i < 8; i++) el(g, 'path', { d: `M${(i * 61) % 360} ${150 + (i * 23) % 80} q10 -3 20 0`, fill: 'none', stroke: '#d7ecf5', 'stroke-width': 1.5 });
+    el(g, 'path', { d: 'M-10 150 h120 v110 h-120z', fill: '#bda57d', ...S(1.5) });
+    const F = person(g, { cloth: C.white, s: 1, turban: true, mustache: true, long: true });
+    const rod = el(g, 'line', { stroke: C.wood, 'stroke-width': 3, 'stroke-linecap': 'round' }), line = el(g, 'path', { fill: 'none', stroke: C.line, 'stroke-width': .8 });
+    const bob = el(g, 'circle', { r: 4, fill: '#d33b2b', ...S(1) });
+    const fish = el(g, 'g'); el(fish, 'path', { d: 'M-14 0 q14 -10 26 0 q-12 10 -26 0 z M12 0 l8 -6 v12 z', fill: '#9aa6ae', ...S(1) });
+    const rings = [0, 1].map(() => el(g, 'ellipse', { fill: 'none', stroke: '#fff', 'stroke-width': 1 }));
+    return t => {
+      const cast = seg(t, .3, 1.2), bite = t > 5 && t < 5.8, pull = seg(t, 5.8, 6.8), back = seg(t, 8.4, 9);
+      F.pose({ x: 70, y: 150, aF: [-100 + pull * -40, -20], aB: [-80, -30] });
+      const tipx = lerp(110, 150, cast) - pull * 30, tipy = lerp(60, 70, cast) - pull * 20;
+      set(rod, { x1: 92, y1: 72, x2: tipx, y2: tipy });
+      const bx = lerp(lerp(140, 250, cast), 140, back), by = 160 + (bite ? Math.sin(t * 30) * 4 + 4 : Math.sin(t * 2) * 1.5) - pull * 90;
+      set(bob, { cx: lerp(bx, tipx, pull), cy: by });
+      set(line, { d: `M${tipx} ${tipy} Q${(tipx + bx) / 2} ${(tipy + by) / 2 + 20 * (1 - pull)} ${lerp(bx, tipx, pull)} ${by}` });
+      set(fish, { transform: `translate(${lerp(bx, tipx, pull)} ${by + 16}) rotate(${pull > 0 ? 70 + Math.sin(t * 20) * 20 : 0})`, opacity: pull > 0 && back < 1 ? 1 : 0 });
+      rings.forEach((r, i) => { const k = ((t * .6 + i * .5) % 1); set(r, { cx: bx, cy: 162, rx: 6 + k * 24, ry: 2 + k * 6, opacity: (1 - k) * (pull > 0 ? 0 : 1) }); });
+    };
+  } };
+
+/* تربية الحمام */
+P['r0578'] = { dur: 9, steps: ['غية خشب على السطح، والحمام جواها', 'الغيّة بيفتح ويطيّر الحمام بالراية', 'الحمام بيلف فوق البيوت ويرجع على صفارته'],
+  build(g) {
+    roof(g);
+    const coop = el(g, 'g', { transform: 'translate(250 196)' }); el(coop, 'rect', { x: -40, y: -70, width: 80, height: 70, fill: C.wood, ...S(1.6) }); for (let i = 0; i < 5; i++) el(coop, 'line', { x1: -40 + i * 20, y1: -70, x2: -40 + i * 20, y2: 0, stroke: C.wood2, 'stroke-width': 1.5 }); el(coop, 'path', { d: 'M-48 -70 L0 -96 L48 -70 Z', fill: C.terra, ...S(1.6) });
+    const M = person(g, { cloth: C.indigo, s: 1, cap: C.white });
+    const flag = el(g, 'path', { fill: C.white, ...S(1) }), pole = el(g, 'line', { stroke: C.wood2, 'stroke-width': 2.5 });
+    const birds = Array.from({ length: 7 }, () => el(g, 'path', { fill: '#e6e2da', ...S(1) }));
+    return t => {
+      const out = seg(t, 1, 2.2), home = seg(t, 7, 8.6);
+      M.pose({ x: 120, y: 196, aF: [-150 + Math.sin(t * 3) * 30, -10], aB: [20, -10], head: -16, smile: 1 });
+      const hx = 138 + Math.sin(t * 3) * 10, hy = 70;
+      set(pole, { x1: 132, y1: 96, x2: hx, y2: hy - 40 }); set(flag, { d: `M${hx} ${hy - 40} q14 ${-6 + Math.sin(t * 8) * 4} 28 0 l0 14 q-14 ${6 + Math.sin(t * 8) * 4} -28 0 z` });
+      birds.forEach((b, i) => {
+        const a = t * 1.4 + i * .5, cx = 220 + Math.cos(a) * 110, cy = 70 + Math.sin(a) * 30;
+        const x = lerp(lerp(250, cx, out), 250, home), y = lerp(lerp(150, cy, out), 140, home), w = Math.sin(t * 16 + i) * 6 * (out > 0 && home < 1 ? 1 : 0);
+        set(b, { d: `M${x - 9} ${y - w} Q${x - 4} ${y - 2} ${x} ${y} Q${x + 4} ${y - 2} ${x + 9} ${y - w} Q${x + 3} ${y + 3} ${x} ${y + 4} Q${x - 3} ${y + 3} ${x - 9} ${y - w}Z`, opacity: out > 0 && home < 1 ? 1 : 0 });
+      });
+    };
+  } };
+
+/* المرجيحة */
+P['n029'] = { dur: 6, steps: ['مراجيح خشب أو حديد في ساحة المولد والعيد', 'صاحب المرجيحة بيزق، والعيال بيعلوا', 'الدور بالقرش، وكل ما تعلى الضحك بيعلى'],
+  build(g) {
+    sky(g, '#f2a65e', '#f9dca2', 'skm');
+    el(g, 'rect', { x: -10, y: 196, width: 380, height: 60, fill: '#c99f6c' }); el(g, 'path', { d: 'M-10 196 H370', ...S(1.5) });
+    for (let i = 0; i < 10; i++) el(g, 'circle', { cx: 20 + i * 36, cy: 24 + (i % 2) * 6, r: 4, fill: [C.gold, C.rose, C.turq][i % 3] });
+    el(g, 'path', { d: 'M110 196 L180 40 L250 196', fill: 'none', stroke: C.terra, 'stroke-width': 7, 'stroke-linejoin': 'round' });
+    const sw = el(g, 'g'); el(sw, 'line', { x1: -26, y1: 0, x2: -26, y2: 110, stroke: C.line, 'stroke-width': 2 }); el(sw, 'line', { x1: 26, y1: 0, x2: 26, y2: 110, stroke: C.line, 'stroke-width': 2 }); el(sw, 'path', { d: 'M-34 110 h68 v22 h-68 z', fill: C.turq, ...S(1.5) });
+    const kids = el(sw, 'g', { transform: 'translate(0 112)' }); const a = person(kids, { girl: true, cloth: C.rose, s: .55, bow: C.gold }); const b = person(kids, { cloth: C.ochre, s: .55 });
+    a.pose({ x: -14, y: 0, aF: [-170, 0], aB: [-170, 0], smile: 1 }); b.pose({ x: 14, y: 0, flip: -1, aF: [-170, 0], aB: [-170, 0], smile: 1 });
+    const man = person(g, { cloth: C.white, s: 1, turban: true, mustache: true, long: true });
+    return t => {
+      const ang = Math.sin(t / 6 * Math.PI * 2 * 2) * 38;
+      set(sw, { transform: `translate(180 44) rotate(${ang})` });
+      man.pose({ x: 270, y: 196, flip: -1, aF: [-80 + Math.max(0, ang) * .6, -10], lean: Math.max(0, ang) * .2 });
+    };
+  } };
+
+/* الطرق على النحاس */
+P['r0921'] = { dur: 6, steps: ['الصينية النحاس بتتثبت على قالب', 'النقاش بيرسم الزخرفة بالقلم', 'وبالشاكوش والأزميل بيطرقها نقطة نقطة لحد ما تبان'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#4a3424' });
+    [[40, 40], [320, 50], [300, 190]].forEach(([x, y]) => { el(g, 'circle', { cx: x, cy: y, r: 26, fill: '#c98a4a', ...S(1.4) }); el(g, 'circle', { cx: x, cy: y, r: 18, fill: 'none', stroke: '#8e5a2c', 'stroke-width': 1.4 }); });
+    el(g, 'circle', { cx: 170, cy: 124, r: 92, fill: '#d99a55', ...S(2) });
+    el(g, 'circle', { cx: 170, cy: 124, r: 76, fill: 'none', stroke: '#a8682f', 'stroke-width': 1.4 });
+    let d = ''; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, b = a + Math.PI / 8; d += `${i ? 'L' : 'M'}${170 + Math.cos(a) * 44} ${124 + Math.sin(a) * 44} L${170 + Math.cos(b) * 20} ${124 + Math.sin(b) * 20} `; }
+    el(g, 'path', { d: d + 'Z', fill: 'none', stroke: '#a8682f', 'stroke-width': 1.2 });
+    const dots = []; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; dots.push(el(g, 'circle', { cx: 170 + Math.cos(a) * 62, cy: 124 + Math.sin(a) * 62, r: 2.4, fill: '#7a4318', opacity: 0 })); }
+    const chisel = el(g, 'line', { stroke: '#a9b0b6', 'stroke-width': 3.5, 'stroke-linecap': 'round' });
+    const lh = el(g, 'g'); hand(lh, C.skin);
+    const ham = el(g, 'g'); el(ham, 'rect', { x: -14, y: -8, width: 28, height: 15, rx: 3, fill: '#6b7075', ...S(1.2) }); el(ham, 'line', { x1: 0, y1: 7, x2: 26, y2: 54, stroke: C.wood, 'stroke-width': 5, 'stroke-linecap': 'round' }); const rh = el(ham, 'g', { transform: 'translate(20 44)' }); hand(rh, C.skin);
+    return t => {
+      const n = Math.floor(t / 6 * 40), a = n / 40 * Math.PI * 2, x = 170 + Math.cos(a) * 62, y = 124 + Math.sin(a) * 62;
+      dots.forEach((e, i) => set(e, { opacity: i <= n ? 1 : 0 }));
+      set(chisel, { x1: x, y1: y, x2: x + 16, y2: y - 32 }); set(lh, { transform: `translate(${x + 4} ${y - 26}) scale(1.2)` });
+      const hit = Math.abs(Math.sin(t * Math.PI * 6.6)); set(ham, { transform: `translate(${x + 24} ${y - 48 - hit * 18}) rotate(${-24 + hit * 18})` });
+    };
+  } };
+
 function mount(box, id, hue, mini) {
   const p = P[id]; if (!p) return false;
   box.innerHTML = '';
