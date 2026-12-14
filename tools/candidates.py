@@ -7,14 +7,19 @@ from PIL import Image
 UA = {'User-Agent': 'masr-folk-archive/1.0 (https://github.com/ziadbasiony/masr-folk-archive)'}
 BAD = re.compile(r'(map|logo|flag|coat.of.arms|diagram|icon|chart|locator|stamp|banknote|coin|signature|screenshot|page \d|p\. ?\d|plate|book|journal|\.pdf|\.djvu|text|letter|manuscript page|svg)', re.I)
 MAXC = int(os.environ.get('MAXC', '9'))
+OV_OFF = 0
+START = time.time()
+BUDGET = float(os.environ.get('BUDGET_MIN', '105')) * 60
 
 def get(url, tries=3):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (404, 400, 403): return None
-            time.sleep(3 + 5 * i)
+            if e.code == 429 and 'openverse' in url:
+                global OV_OFF; OV_OFF = time.time() + 600; return None
+            if e.code in (404, 400, 403, 429): return None
+            time.sleep(2 + 2 * i)
         except Exception:
             time.sleep(2 + 3 * i)
     return None
@@ -63,6 +68,7 @@ def wiki_image(title):
     return (wk if len(wk['x']) > 80 else None), img
 
 def openverse(q, n=8):
+    if time.time() < OV_OFF: return []
     j = jget('https://api.openverse.org/v1/images/?' + urllib.parse.urlencode({'q': q, 'page_size': n, 'mature': 'false', 'category': 'photograph'}))
     out = []
     for r in j.get('results', []):
@@ -100,6 +106,7 @@ def thumb(c, fn):
 
 def work(it, q, have, need):
     iid = it['id']; cands = []; seen = set(have)
+    if time.time() - START > BUDGET: return iid, None, None
     wk, wimg = wiki_image(it['t'])
     if not need: return iid, [], wk
     if wimg: cands.append(wimg)
@@ -146,13 +153,16 @@ def main():
     media = json.load(open('media.json', encoding='utf8'))
     todo = data
     have = {k: [x['title'] for x in v] for k, v in media.items()}
-    cand, wiki = {}, {}
+    cand = json.load(open('cand.json', encoding='utf8')) if os.path.exists('cand.json') else {}
+    wiki = json.load(open('wiki.json', encoding='utf8')) if os.path.exists('wiki.json') else {}
+    if not os.environ.get('REDO'): todo = [it for it in todo if it['id'] not in cand]
     with cf.ThreadPoolExecutor(3) as ex:
         for iid, out, wk in ex.map(lambda it: work(it, Q.get(it['id']) or [], have.get(it['id'], []), len(media.get(it['id'], [])) < 4), todo):
+            if out is None: continue
             cand[iid] = out
             if wk: wiki[iid] = wk
             print(iid, len(out), 'wiki' if wk else '', flush=True)
-    clip_rank(cand, data, Q)
+    clip_rank({k: v for k, v in cand.items() if v and 's' not in v[0]}, data, Q)
     json.dump(cand, open('cand.json', 'w', encoding='utf8'), ensure_ascii=False)
     json.dump(wiki, open('wiki.json', 'w', encoding='utf8'), ensure_ascii=False)
     print('items', len(cand), 'with cands', sum(1 for v in cand.values() if v), 'wiki', len(wiki))

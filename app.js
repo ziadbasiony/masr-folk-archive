@@ -18,13 +18,14 @@ const norm = s => String(s || '').replace(/[ً-ْـ]/g, '').replace(/[أإآٱ]/
 const words = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => w.length > 3 ? w.replace(/^(وال|بال|فال|كال|لل|ال)/, '') : w);
 const day = Math.floor(Date.now() / 864e5);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let DATA = [], BY = {}, MEDIA = {}, SAY = [], WIKI = {};
+let DATA = [], BY = {}, MEDIA = {}, SAY = [], WIKI = {}, STORY = {};
+const hasStory = id => !!(window.PLATES && PLATES.has(id));
 const pics = it => MEDIA[it.id] || [];
 const th = x => x ? (x.t || x.f) : '';
 const col = it => (CATS[it.c] || CATS.arts).c;
 const inCat = k => DATA.filter(i => i.c === k);
 const subsOf = k => { const m = new Map(); inCat(k).forEach(i => m.set(i.s, (m.get(i.s) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
-const score = it => pics(it).length + (it.w ? 3 : 0) + (it.un ? 4 : 0) + (WIKI[it.id] ? 1 : 0) + (window.PLATES && PLATES.has(it.id) ? 3 : 0);
+const score = it => pics(it).length + (it.w ? 3 : 0) + (it.un ? 4 : 0) + (WIKI[it.id] ? 1 : 0) + (hasStory(it.id) ? 3 : 0);
 const rank = (a, b) => score(b) - score(a);
 const pick = (arr, n, seed = day) => { const a = arr.slice(); let s = seed * 9301 + 49297; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
 const ICON = {
@@ -39,7 +40,7 @@ const topbar = (back) => `<header class="top">${back ? `<a class="backbtn" href=
 const img = (x, cls = '', alt = '') => x ? `<img class="${cls}" src="${esc(th(x))}" ${x.t ? `data-full="${esc(x.f)}"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async" onload="this.classList.add('ok')">` : '';
 
 /* ===== small views ===== */
-const tile = (it, i = 0, big = false) => `<a class="tile${big ? ' big' : ''}" href="#/i/${it.id}" data-vt="${it.id}" style="--i:${i % 12};--c:${col(it)}">${img(pics(it)[0], '', it.t)}<b>${esc(it.t)}</b>${window.PLATES && PLATES.has(it.id) ? `<i class="anim" title="فيه رسم متحرك">${ICON.play}</i>` : ''}</a>`;
+const tile = (it, i = 0, big = false) => `<a class="tile${big ? ' big' : ''}" href="#/i/${it.id}" data-vt="${it.id}" style="--i:${i % 12};--c:${col(it)}">${img(pics(it)[0], '', it.t)}<b>${esc(it.t)}</b>${hasStory(it.id) ? `<i class="anim" title="فيه رسم بيشرح">${ICON.play}</i>` : ''}</a>`;
 const grid = (items, cls = '') => `<div class="mosaic ${cls}">${items.map((it, i) => tile(it, i, i % 9 === 0)).join('')}</div>`;
 const sayCard = (s, i = 0) => s.k === 'لغز'
   ? `<button class="say riddle" style="--i:${i % 8}" onclick="this.classList.toggle('open')"><span class="k">لغز</span><q>${esc(s.t)}</q><em>${esc((s.d.match(/والحل (?:هو )?(.+?)\.?$/) || [, 'اضغط تاني'])[1])}</em><small>اضغط تعرف الحل</small></button>`
@@ -83,26 +84,27 @@ function home() {
   setTab('tree');
   const reps = ORDER.map(k => [k, catRep(k)]);
   const feat = pick(DATA.filter(i => pics(i).length >= 3 && (i.w || i.un || WIKI[i.id])), 1)[0];
-  const plates = window.PLATES ? DATA.filter(i => PLATES.has(i.id)) : [];
   const prov = pick(SAY.filter(s => s.k === 'مثل'), 1)[0];
   const strip = pick(DATA.filter(i => pics(i).length >= 2), 14, day + 3);
   app.innerHTML = topbar() + `
   <section class="trunk">
     <h1 class="grow">تراث مصر الشعبي</h1>
     <p>${num(DATA.length)} قطعة من الأدب والعادات والمعتقدات والحرف والفنون، كل واحدة بصورها ومصادرها.</p>
+    <a class="fakesearch" href="#/s"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>دوّر على أكلة، حرفة، مولد، بلد…</a>
+    <p class="hint" id="hint">دوس على باب من الخمسة عشان تنزل منه فروعه</p>
     <svg class="stem" viewBox="0 0 10 40" aria-hidden="true"><path d="M5 0 V40"/></svg><i id="root" class="knot"></i>
   </section>
   <div class="lvl" id="l1"><svg class="wires"></svg><div class="nodes l1">${reps.map(([k, r], i) => `<button class="node big${T.cat === k ? ' on' : T.cat ? ' dim' : ''}" data-cat="${k}" style="--i:${i};--c:${CATS[k].c}"><span class="ph">${r ? img(pics(r)[0]) : ''}</span>${CATS[k].n}<small>${num(inCat(k).length)}</small></button>`).join('')}</div></div>
   <div class="lvl" id="l2"><svg class="wires"></svg></div>
   <div class="lvl" id="l3"><svg class="wires"></svg></div>
-  ${feat ? `<section class="sec rv"><div class="sech"><h2>قطعة النهارده</h2></div><a class="feat" href="#/i/${feat.id}" data-vt="${feat.id}" style="--c:${col(feat)}"><div class="fph">${img(pics(feat)[0], 'kb', feat.t)}</div><div class="ftx"><span class="path">${esc(CATS[feat.c].n)} · ${esc(feat.s)}</span><h3>${esc(feat.t)}</h3><p>${esc(feat.d)}</p></div></a></section>` : ''}
-  ${plates.length ? `<section class="sec rv"><div class="sech"><h2>اتفرج بتتلعب إزاي</h2><a href="#/c/arts/${encodeURIComponent('الألعاب الشعبية')}">الألعاب</a></div><div class="platerow">${plates.map(it => `<a class="pmini" href="#/i/${it.id}" style="--c:${col(it)}"><div class="pbox" data-plate="${it.id}"></div><b>${esc(it.t)}</b></a>`).join('')}</div></section>` : ''}
+  ${feat ? `<section class="sec rv"><div class="sech"><h2>قطعة النهارده</h2></div><a class="feat" href="#/i/${feat.id}" data-vt="${feat.id}" style="--c:${col(feat)}"><div class="fph">${img(pics(feat)[0], 'kb', feat.t)}</div><div class="ftx"><span class="path">${esc(CATS[feat.c].n)} ، ${esc(feat.s)}</span><h3>${esc(feat.t)}</h3><p>${esc(feat.d)}</p></div></a></section>` : ''}
+  ${(() => { const pl = DATA.filter(x => hasStory(x.id)); return pl.length ? `<section class="sec rv"><div class="sech"><h2>اتفرج بتتلعب وبتتعمل إزاي</h2></div><div class="platerow">${pl.map(x => `<a class="pmini" href="#/i/${x.id}" style="--c:${col(x)}"><div class="pbox" data-plate="${x.id}"></div><b>${esc(x.t)}</b></a>`).join('')}</div></section>` : ''; })()}
   ${prov ? `<section class="sec rv"><a class="bigsay" href="#/q"><span>مثل النهارده</span><q>${esc(prov.t)}</q><em>${esc(prov.d)}</em></a></section>` : ''}
   <section class="sec rv"><div class="sech"><h2>من الأرشيف</h2><button class="shuf" id="shuf">${ICON.shuffle}غيّر</button></div><div id="stripbox">${grid(strip, 'strip')}</div></section>
   <footer class="foot">الأرشيف مقسّم على أبواب أطلس المأثورات الشعبية المصرية. الصور من ويكيميديا كومنز ومكتبة الكونجرس وأرشيفات مفتوحة، وكل صورة ليها مصدرها وحقوقها في صفحة القطعة. <a href="#/about">عن الأرشيف</a></footer>`;
   $$('.node[data-cat]').forEach(b => b.onclick = () => openCat(b.dataset.cat));
   $('#shuf').onclick = () => { $('#stripbox').innerHTML = grid(pick(DATA.filter(i => pics(i).length >= 2), 14, Math.random() * 1e6 | 0), 'strip'); after(); };
-  $$('[data-plate]').forEach(b => PLATES.mount(b, b.dataset.plate, b.closest('a').style.getPropertyValue('--c'), true));
+  $$('[data-plate]').forEach(b => PLATES.mount(b, b.dataset.plate, null, true));
   requestAnimationFrame(() => {
     wire($('#l1'), $('#root'), $$('#l1 .node'));
     if (T.cat) openCat(T.cat, true);
@@ -110,12 +112,13 @@ function home() {
   after();
 }
 function openCat(k, keep) {
-  if (!keep && T.cat === k) { T.cat = T.sub = null; $$('#l1 .node').forEach(n => n.classList.remove('on', 'dim')); $('#l2').innerHTML = $('#l3').innerHTML = '<svg class="wires"></svg>'; return; }
+  if (!keep && T.cat === k) { T.cat = T.sub = null; $('#hint').textContent = 'دوس على باب من الخمسة عشان تنزل منه فروعه'; $$('#l1 .node').forEach(n => n.classList.remove('on', 'dim')); $('#l2').innerHTML = $('#l3').innerHTML = '<svg class="wires"></svg>'; return; }
   T.cat = k; if (!keep) T.sub = null;
+  $('#hint').textContent = 'اختار فرع من ' + CATS[k].n + '، أو دوس على الباب تاني تقفله';
   $$('#l1 .node').forEach(n => { n.classList.toggle('on', n.dataset.cat === k); n.classList.toggle('dim', n.dataset.cat !== k); });
   const subs = subsOf(k);
   const l2 = $('#l2');
-  l2.innerHTML = `<svg class="wires"></svg><div class="pills">${subs.map(([s, n], i) => `<button class="pill${T.sub === s ? ' on' : ''}" data-s="${esc(s)}" style="--i:${i};--c:${CATS[k].c}"><i></i>${esc(s)}<span>${num(n)}</span></button>`).join('')}</div><a class="all" style="--c:${CATS[k].c}" href="#/c/${k}">افتح باب ${CATS[k].n}</a>`;
+  l2.innerHTML = `<svg class="wires"></svg><div class="pills">${subs.map(([s, n], i) => `<button class="pill${T.sub === s ? ' on' : ''}" data-s="${esc(s)}" style="--i:${i};--c:${CATS[k].c}"><i></i>${esc(s)}<span>${num(n)}</span></button>`).join('')}</div><div class="lvlinks"><a class="all" style="--c:${CATS[k].c}" href="#/c/${k}">افتح باب ${CATS[k].n}</a>${SAY.some(x => x.c === k) || k === 'lit' ? `<a class="all" style="--c:${CATS[k].c}" href="#/q${k === 'lit' ? '' : '/' + k}">${k === 'lit' ? 'الأمثال والأقوال' : 'أمثال الباب'}</a>` : ''}</div>`;
   $('#l3').innerHTML = '<svg class="wires"></svg>';
   l2.querySelectorAll('.pill').forEach(b => b.onclick = () => openSub(b.dataset.s));
   requestAnimationFrame(() => {
@@ -124,7 +127,7 @@ function openCat(k, keep) {
   });
 }
 function openSub(s, keep) {
-  T.sub = s;
+  T.sub = s; $('#hint').textContent = 'دوس على أي قطعة تفتح صفحتها بصورها ومعلوماتها';
   const l2 = $('#l2'), l3 = $('#l3');
   l2.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b.dataset.s === s));
   const items = inCat(T.cat).filter(i => i.s === s).sort(rank), show = items.slice(0, 12);
@@ -137,7 +140,7 @@ function openSub(s, keep) {
 function doors() {
   setTab('b');
   app.innerHTML = topbar() + `<div class="ph-head"><h1>الأبواب</h1><p>خمس أبواب على تقسيم أطلس المأثورات الشعبية المصرية.</p></div>
-  <div class="doors">${ORDER.map((k, i) => { const its = inCat(k).filter(x => pics(x).length).sort(rank); return `<a class="door rv" href="#/c/${k}" style="--c:${CATS[k].c};--i:${i}"><div class="dph">${its.slice(0, 3).map((x, j) => img(pics(x)[0], 'd' + j)).join('')}</div><div class="dtx"><h2>${CATS[k].n}</h2><p>${CATS[k].d}</p><small>${num(inCat(k).length)} قطعة · ${num(subsOf(k).length)} فرع</small></div></a>`; }).join('')}</div>
+  <div class="doors">${ORDER.map((k, i) => { const its = inCat(k).filter(x => pics(x).length).sort(rank); return `<a class="door rv" href="#/c/${k}" style="--c:${CATS[k].c};--i:${i}"><div class="dph">${its.slice(0, 3).map((x, j) => img(pics(x)[0], 'd' + j)).join('')}</div><div class="dtx"><h2>${CATS[k].n}</h2><p>${CATS[k].d}</p><small>${num(inCat(k).length)} قطعة، ${num(subsOf(k).length)} فرع</small></div></a>`; }).join('')}</div>
   <section class="sec rv"><div class="sech"><h2>الأمثال والأقوال</h2><a href="#/q">افتح</a></div><a class="bigsay sm" href="#/q"><q>${num(SAY.length)} مثل ولغز ونداء باعة</q><em>متقسمة على موضوعاتها، ومربوطة بكل باب.</em></a></section>`;
   after();
 }
@@ -180,10 +183,10 @@ function item(id) {
   const w = words(it.t).filter(x => x.length > 2);
   const rs = SAY.filter(s => w.some(x => norm(s.t).includes(x))).slice(0, 8);
   const deep = !!it.w;
-  const tabs = [['نبذة', `<p class="lead">${esc(it.d)}</p>${deep && it.w !== it.d ? `<p>${esc(it.w)}</p>` : ''}${wk ? `<div class="wk"><span>من ويكيبيديا</span><p>${esc(wk.x)}</p><a href="${esc(wk.url)}" target="_blank" rel="noopener">اقرأ المقالة ${ICON.out}</a></div>` : ''}`]];
+  const tabs = [['نبذة', `<p class="lead">${esc(it.d)}</p>${deep && it.w.slice(0, 14) !== it.d.slice(0, 14) ? `<p>${esc(it.w)}</p>` : ''}${wk ? `<div class="wk"><span>من ويكيبيديا</span><p>${esc(wk.x)}</p><a href="${esc(wk.url)}" target="_blank" rel="noopener">اقرأ المقالة ${ICON.out}</a></div>` : ''}`]];
   if (deep) { tabs.push(['التاريخ', `<p>${esc(it.h)}</p>`], ['الممارسة', `<p>${esc(it.p)}</p>`], ['فين تشوفه', `<p>${esc(it.l)}</p>${it.r ? `<p class="refs">${esc(it.r)}</p>` : ''}`]); }
   tabs.push(['المصادر', `<ul class="links">${LINKS(it).map(([a, b, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener"><b>${a}</b><span>${b}</span>${ICON.out}</a></li>`).join('')}</ul>
-    <h3 class="credh">الصور</h3><ul class="credits">${ps.map((x, i) => `<li><a href="${esc(x.page)}" target="_blank" rel="noopener">${img(x)}<span><b>${esc(x.by || 'غير معروف')}</b>${esc(x.lic || '')}${x.src && x.src !== 'commons' && x.src !== 'wikipedia' ? ' · ' + esc(x.src.replace('openverse:', '')) : ''}</span></a></li>`).join('')}</ul>`]);
+    <h3 class="credh">الصور</h3><ul class="credits">${ps.map((x, i) => `<li><a href="${esc(x.page)}" target="_blank" rel="noopener">${img(x)}<span><b>${esc(x.by || 'غير معروف')}</b>${esc(x.lic || '')}${x.src && x.src !== 'commons' && x.src !== 'wikipedia' ? '، ' + esc(x.src.replace('openverse:', '')) : ''}</span></a></li>`).join('')}</ul>`]);
   app.innerHTML = `<article class="item" style="--c:${c.c}">
     <div class="gal" id="gal">
       ${ps.map((x, i) => `<figure class="slide${i ? '' : ' on'}"><img class="bg" src="${esc(th(x))}" alt="" aria-hidden="true"><img class="fg hi kb" src="${esc(th(x))}" ${x.t ? `data-full="${esc(x.f)}"` : ''} alt="${esc(it.t)}" ${i ? 'loading="lazy"' : 'style="view-transition-name:hero"'}></figure>`).join('')}
@@ -195,9 +198,9 @@ function item(id) {
     <header class="ititle">
       <div class="path"><a href="#/c/${it.c}">${c.n}</a> › <a href="#/c/${it.c}/${encodeURIComponent(it.s)}">${esc(it.s)}</a></div>
       <h1 class="words">${esc(it.t).split(' ').map((x, i) => `<span style="--i:${i}">${x}</span>`).join(' ')}</h1>
-      <dl class="facts"><div><dt>الإقليم</dt><dd><a href="#/g/${encodeURIComponent(it.g)}">${esc(it.g)}</a></dd></div><div><dt>الصور</dt><dd>${num(ps.length)}</dd></div>${it.un ? '<div><dt>اليونسكو</dt><dd>على القائمة</dd></div>' : ''}</dl>
+      ${miniMap(it.g)}<dl class="facts"><div><dt>الإقليم</dt><dd><a href="#/g/${encodeURIComponent(it.g)}">${esc(it.g)}</a></dd></div><div><dt>الصور</dt><dd>${num(ps.length)}</dd></div>${it.un ? '<div><dt>اليونسكو</dt><dd>على القائمة</dd></div>' : ''}</dl>
     </header>
-    ${window.PLATES && PLATES.has(it.id) ? `<section class="platebig rv"><h2>إزاي ${/الألعاب|الرقص|فنون/.test(it.s) ? 'بتتلعب' : 'بتشتغل'}</h2><div class="pbox big" id="pbig"></div></section>` : ''}
+    ${hasStory(it.id) ? `<section class="platebig rv" style="--c:${c.c}"><h2>إزاي ${/الألعاب|الرقص|فنون/.test(it.s) ? 'بتتلعب' : 'بتشتغل'}</h2><div class="pbox big" id="pbig"></div></section>` : ''}
     <nav class="itabs" role="tablist">${tabs.map(([n], i) => `<button role="tab" class="${i ? '' : 'on'}" data-i="${i}">${n}</button>`).join('')}<i class="uline"></i></nav>
     <div class="ipanels">${tabs.map(([, h], i) => `<section class="ipanel${i ? '' : ' on'}" data-i="${i}">${h}</section>`).join('')}</div>
     ${rs.length ? sayRow(rs, 'أمثال فيها ' + esc(it.t.replace(/^ال/, '').split(' ')[0])) : ''}
@@ -206,7 +209,7 @@ function item(id) {
   // gallery: tap zones, swipe, auto-advance with progress bars
   const slides = $$('.slide'), bars = $$('.bars i'), cred = $('#gcred');
   let cur = 0, timer, t0;
-  const showCred = () => { const x = ps[cur]; cred.innerHTML = x ? `<a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.by || 'مصدر الصورة')}${x.lic ? ' · ' + esc(x.lic) : ''}</a>` : ''; };
+  const showCred = () => { const x = ps[cur]; cred.innerHTML = x ? `<a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.by || 'مصدر الصورة')}${x.lic ? '، ' + esc(x.lic) : ''}</a>` : ''; };
   const show = n => {
     cur = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('on', i === cur));
@@ -223,9 +226,31 @@ function item(id) {
   const tb = $$('.itabs button'), pn = $$('.ipanel'), ul = $('.uline');
   const sel = i => { tb.forEach((b, j) => b.classList.toggle('on', i === j)); pn.forEach((p, j) => p.classList.toggle('on', i === j)); const b = tb[i], r = b.getBoundingClientRect(), pr = b.parentElement.getBoundingClientRect(); ul.style.width = r.width + 'px'; ul.style.transform = `translateX(${r.left - pr.left + b.parentElement.scrollLeft}px)`; };
   tb.forEach((b, i) => b.onclick = () => sel(i)); requestAnimationFrame(() => sel(0));
-  if ($('#pbig')) PLATES.mount($('#pbig'), it.id, c.c);
+  if ($('#pbig')) PLATES.mount($('#pbig'), it.id);
   after();
   window.scrollTo(0, 0);
+}
+
+/* ===== illustrated story: one painted strip of three scenes, played scene by scene ===== */
+function story(stage, st) {
+  const im = new Image(); im.src = st.img;
+  im.onload = () => {
+    const n = st.panels || 3, pw = im.naturalWidth / n, ph = im.naturalHeight;
+    stage.style.aspectRatio = `${pw} / ${ph}`;
+    stage.innerHTML = Array.from({ length: n }, (_, i) => `<div class="scene" style="background-image:url('${st.img}');background-size:${n * 100}% 100%;background-position:${n > 1 ? (i / (n - 1)) * 100 : 0}% 0"></div>`).join('') + `<div class="sbars">${Array.from({ length: n }, () => '<i><b></b></i>').join('')}</div><button class="sprev" aria-label="المشهد اللي قبل"></button><button class="snext" aria-label="المشهد اللي بعد"></button>`;
+    const sc = stage.querySelectorAll('.scene'), li = $$('#steps li'), bars = stage.querySelectorAll('.sbars i');
+    const k = Math.max(1, Math.round(li.length / n));
+    let cur = -1, tm;
+    const show = i => {
+      cur = (i + n) % n; sc.forEach((e, j) => e.classList.toggle('on', j === cur));
+      bars.forEach((b, j) => { b.className = j < cur ? 'done' : j === cur ? 'on' : ''; const x = b.firstChild; x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+      li.forEach((e, j) => e.classList.toggle('on', Math.min(n - 1, Math.floor(j / k)) === cur));
+      clearTimeout(tm); if (!reduce) tm = setTimeout(() => { if (stage.isConnected) show(cur + 1); }, 4200);
+    };
+    stage.querySelector('.snext').onclick = () => show(cur + 1); stage.querySelector('.sprev').onclick = () => show(cur - 1);
+    li.forEach((e, j) => e.onclick = () => show(Math.min(n - 1, Math.floor(j / k))));
+    show(0);
+  };
 }
 
 /* ===== sayings ===== */
@@ -273,7 +298,7 @@ function search(q0) {
     history.replaceState(null, '', '#/s/' + encodeURIComponent(v));
     if (!v) { res.innerHTML = `<div class="sugg"><h2>جرّب</h2>${sugg.map(s => `<button>${s}</button>`).join('')}</div><section class="sec"><div class="sech"><h2>أو افتح حاجة عشوائية</h2><button class="shuf" id="rnd">${ICON.shuffle}عشوائي</button></div></section>${grid(pick(DATA.filter(i => pics(i).length), 9, Math.random() * 1e6 | 0))}`; res.querySelectorAll('.sugg button').forEach(b => b.onclick = () => { inp.value = b.textContent; run(); }); $('#rnd').onclick = () => { const r = DATA[Math.random() * DATA.length | 0]; location.hash = '#/i/' + r.id; }; after(); return; }
     const r = find(v, cat), sv = norm(v), ss = SAY.filter(s => norm(s.t + ' ' + s.d).includes(sv)).slice(0, 10);
-    res.innerHTML = `<p class="count">${r.length ? num(r.length) + ' نتيجة' : 'مفيش قطعة بالاسم ده'}${ss.length ? ' · ' + num(ss.length) + ' مثل' : ''}</p>` + (r.length ? `<div class="rows">${r.slice(0, 60).map(it => `<a class="row" href="#/i/${it.id}" data-vt="${it.id}" style="--c:${col(it)}"><span class="ph">${img(pics(it)[0])}</span><span><h3>${hl(it.t, v)}</h3><p><i style="background:${col(it)}"></i>${esc(it.s)} · ${esc(it.g)}</p></span></a>`).join('')}</div>` : '') + sayRow(ss, 'في الأمثال');
+    res.innerHTML = `<p class="count">${r.length ? num(r.length) + ' نتيجة' : 'مفيش قطعة بالاسم ده'}${ss.length ? '، ' + num(ss.length) + ' مثل' : ''}</p>` + (r.length ? `<div class="rows">${r.slice(0, 60).map(it => `<a class="row" href="#/i/${it.id}" data-vt="${it.id}" style="--c:${col(it)}"><span class="ph">${img(pics(it)[0])}</span><span><h3>${hl(it.t, v)}</h3><p><i style="background:${col(it)}"></i>${esc(it.s)}، ${esc(it.g)}</p></span></a>`).join('')}</div>` : '') + sayRow(ss, 'في الأمثال');
     after();
   };
   let tm; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 120); };
@@ -289,6 +314,10 @@ const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(',')).join(' ');
 const OUT = [[25.15,31.57],[27.24,31.35],[28.95,30.83],[29.9,31.2],[30.4,31.45],[31.0,31.6],[31.8,31.52],[32.3,31.27],[33.2,31.1],[33.8,31.13],[34.25,31.3],[34.9,29.5],[34.6,28.6],[34.25,27.73],[33.6,28.24],[33.1,29.05],[32.55,29.97],[32.35,29.6],[32.65,29.1],[33.1,28.35],[33.8,27.25],[33.94,26.75],[34.28,26.1],[34.9,25.07],[35.48,23.95],[35.8,23.9],[36.6,22.2],[31.4,22.0],[25.0,22.0],[25.0,29.25],[24.9,30.4],[25.15,31.57]];
 const NILE = [[31.6,22.0],[32.5,23.2],[32.9,24.09],[32.93,24.45],[32.87,24.98],[32.55,25.29],[32.64,25.69],[32.73,26.16],[32.25,26.05],[31.69,26.56],[31.18,27.18],[30.74,28.11],[31.1,29.07],[31.24,30.04],[31.15,30.3]];
 const NB = [[[31.15,30.3],[30.9,30.6],[30.6,31.0],[30.42,31.4]],[[31.15,30.3],[31.2,30.7],[31.38,31.04],[31.81,31.42]]];
+function miniMap(g) {
+  const p = GOV.find(x => x[0] === g); const [x, y] = p ? P(p[2], p[1]) : [0, 0];
+  return `<a class="mini" href="#/g/${encodeURIComponent(g)}" aria-label="على الخريطة"><svg viewBox="-10 -10 540 450"><polygon class="land" points="${pts(OUT)}"/><polyline class="nile" points="${pts(NILE)}"/>${NB.map(b => `<polyline class="nile" points="${pts(b)}"/>`).join('')}${p ? `<circle class="pin" cx="${x}" cy="${y}" r="22"/><circle cx="${x}" cy="${y}" r="9" fill="var(--c)"/>` : ''}</svg></a>`;
+}
 function mapPage() {
   setTab('map');
   const cnt = g => DATA.filter(i => i.g === g).length;
@@ -338,7 +367,8 @@ function route() {
 }
 async function boot() {
   const j = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  const [d, m, s, w] = await Promise.all([j('data.json'), j('media.json'), j('sayings.json'), j('wiki.json')]);
+  const [d, m, s, w, st] = await Promise.all([j('data.json'), j('media.json'), j('sayings.json'), j('wiki.json'), j('story.json')]);
+  STORY = st || {};
   MEDIA = m || {}; SAY = Array.isArray(s) ? s : []; WIKI = w || {};
   DATA = (Array.isArray(d) ? d : []).filter(i => (MEDIA[i.id] || []).length);   // no item without photos
   DATA.forEach(i => BY[i.id] = i);

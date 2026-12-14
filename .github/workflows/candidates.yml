@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install pillow open_clip_torch torch torchvision --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: git fetch origin cand && git checkout origin/cand -- cand cand.json wiki.json && git reset -q || echo 'fresh start'
       - run: python tools/candidates.py
       - run: |
           git config user.name "archive-bot"; git config user.email "archive-bot@users.noreply.github.com"

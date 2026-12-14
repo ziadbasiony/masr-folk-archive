@@ -1,459 +1,511 @@
-/* Animated plates: how a game or practice works, drawn like a field notebook.
-   Each plate = {dur, steps:[text], build(g, h) -> update(t)} ; t in seconds, loops on dur. */
+/* Illustrated, animated scenes that show how a game or craft works.
+   Everything is drawn in SVG: painted backgrounds, Egyptian kids and grown-ups in galabiyas,
+   a rough brush filter and a paper grain on top. Each scene: {dur, steps, build(g, api) -> update(t)} */
 (() => {
 const NS = 'http://www.w3.org/2000/svg';
-const INK = '#1d1a17', MUTE = '#b9b3aa', PAPER = '#fbfaf8';
+const C = { line: '#3b2a20', cream: '#f4ead6', sand: '#e3c99a', dust: '#d6b27c', ochre: '#d9a441', terra: '#c4623a', brick: '#a4472b', indigo: '#2f4a8a', blue: '#4d79b0', turq: '#2a9d8f', palm: '#5b7f3a', leaf: '#7fa35a', sky: '#bcd9e6', sky2: '#f6d8a8', skin: '#b07045', skin2: '#c98b5d', skin3: '#8e5634', hair: '#2b1d14', white: '#f7f2e8', rose: '#d4577a', wood: '#9a6a3f', wood2: '#7b512e', gold: '#e0b04a' };
 function el(p, tag, a = {}) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
 function set(e, a) { for (const k in a) e.setAttribute(k, a[k]); }
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 const seg = (t, a, b) => ease((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-function person(g, x, y, c, r = 9) { const p = el(g, 'g', { transform: `translate(${x} ${y})` }); el(p, 'ellipse', { rx: r * 1.55, ry: r * .75, fill: c, opacity: .25 }); el(p, 'circle', { r, fill: c }); return p; }
+const S = (w = 2) => ({ stroke: C.line, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+
+/* ---------- backgrounds ---------- */
+function sky(g, top = C.sky, bot = C.sky2, id = 'sk') { const d = el(g, 'defs'); const lg = el(d, 'linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }); el(lg, 'stop', { offset: 0, 'stop-color': top }); el(lg, 'stop', { offset: 1, 'stop-color': bot }); el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: `url(#${id})` }); }
+function alley(g, ground = 196) {
+  sky(g, '#cfe3ea', '#f3dfb8', 'ska');
+  el(g, 'path', { d: `M-10 ${ground} L-10 20 L70 28 L70 ${ground} Z`, fill: '#d9b98a', ...S(1.6) });
+  el(g, 'path', { d: `M370 ${ground} L370 14 L290 26 L290 ${ground} Z`, fill: '#c99f6c', ...S(1.6) });
+  el(g, 'rect', { x: 14, y: 58, width: 34, height: 40, rx: 2, fill: C.turq, ...S(1.4) });
+  for (let i = 0; i < 4; i++) el(g, 'line', { x1: 14, y1: 66 + i * 9, x2: 48, y2: 66 + i * 9, stroke: C.line, 'stroke-width': .8 });
+  el(g, 'path', { d: 'M304 60 h44 v54 h-44 z', fill: C.wood, ...S(1.4) });
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) el(g, 'circle', { cx: 309 + i * 8.5, cy: 66 + j * 13, r: 2.2, fill: C.wood2 });
+  el(g, 'path', { d: 'M18 196 v-52 q12 -14 24 0 v52', fill: C.indigo, ...S(1.4) });
+  el(g, 'line', { x1: 70, y1: 40, x2: 290, y2: 36, stroke: C.line, 'stroke-width': .8 });
+  [[90, 'rose'], [120, 'ochre'], [150, 'turq'], [180, 'rose'], [210, 'ochre'], [240, 'turq'], [268, 'rose']].forEach(([x, c], i) => el(g, 'path', { d: `M${x} ${39 - i * .1} l6 12 l6 -12 z`, fill: C[c], ...S(.8) }));
+  el(g, 'rect', { x: -10, y: ground, width: 380, height: 60, fill: '#cfa978' });
+  el(g, 'path', { d: `M-10 ${ground} H370`, ...S(1.6) });
+  for (let i = 0; i < 14; i++) el(g, 'ellipse', { cx: (i * 53) % 360, cy: ground + 10 + (i * 17) % 30, rx: 6, ry: 1.6, fill: '#b98e5c', opacity: .6 });
+}
+function village(g, ground = 196) {
+  sky(g, '#bfdcea', '#f6e3bd', 'skv');
+  el(g, 'circle', { cx: 300, cy: 46, r: 20, fill: '#f8d36e', opacity: .9 });
+  el(g, 'path', { d: `M-10 ${ground - 70} h110 v70 h-110z`, fill: '#cf9f6a', ...S(1.5) });
+  el(g, 'path', { d: `M95 ${ground - 52} h80 v52 h-80z`, fill: '#e0b886', ...S(1.5) });
+  el(g, 'rect', { x: 20, y: ground - 46, width: 22, height: 30, fill: C.indigo, ...S(1.2) });
+  el(g, 'rect', { x: 120, y: ground - 40, width: 16, height: 16, fill: C.turq, ...S(1.2) });
+  palm(g, 230, ground);
+  el(g, 'rect', { x: -10, y: ground, width: 380, height: 60, fill: '#d2ad78' });
+  el(g, 'path', { d: `M-10 ${ground} H370`, ...S(1.6) });
+}
+function palm(g, x, ground) {
+  el(g, 'path', { d: `M${x} ${ground} q-6 -60 6 -118`, fill: 'none', stroke: C.wood2, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  for (let i = 0; i < 7; i++) { const a = -150 + i * 32; const r = a * Math.PI / 180; el(g, 'path', { d: `M${x + 6} ${ground - 118} q${Math.cos(r) * 26} ${Math.sin(r) * 26 - 10} ${Math.cos(r) * 52} ${Math.sin(r) * 52 + 14}`, fill: 'none', stroke: C.palm, 'stroke-width': 6, 'stroke-linecap': 'round' }); }
+}
+function roof(g) {
+  sky(g, '#f2a65e', '#f9dca2', 'skr');
+  el(g, 'circle', { cx: 92, cy: 150, r: 26, fill: '#fbe3a0', opacity: .9 });
+  const sky1 = [[0, 160, 40, 80], [38, 150, 30, 90], [70, 170, 50, 70], [240, 145, 40, 95], [282, 165, 50, 75], [330, 150, 40, 90]];
+  sky1.forEach(([x, y, w, h]) => el(g, 'rect', { x, y, width: w, height: h, fill: '#b9774e', opacity: .55 }));
+  el(g, 'path', { d: 'M150 168 v-70 l6 -10 l6 10 v70', fill: '#a8643f', opacity: .6 }); el(g, 'circle', { cx: 156, cy: 84, r: 5, fill: '#a8643f', opacity: .6 });
+  el(g, 'rect', { x: -10, y: 196, width: 380, height: 60, fill: '#c89a6c' });
+  el(g, 'path', { d: 'M-10 196 H370', ...S(1.6) });
+  el(g, 'path', { d: 'M-10 206 H370', stroke: '#a77b52', 'stroke-width': 1 });
+}
+function cafe(g) {
+  el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#e6cfa5' });
+  for (let i = 0; i < 9; i++) el(g, 'rect', { x: -10 + i * 42, y: -10, width: 21, height: 260, fill: '#dcc195', opacity: .6 });
+  el(g, 'ellipse', { cx: 180, cy: 128, rx: 168, ry: 104, fill: C.wood, ...S(2) });
+  el(g, 'ellipse', { cx: 180, cy: 128, rx: 156, ry: 94, fill: 'none', stroke: C.wood2, 'stroke-width': 1.4, opacity: .7 });
+  for (let i = 0; i < 6; i++) el(g, 'path', { d: `M${40 + i * 50} 60 q20 70 0 140`, fill: 'none', stroke: C.wood2, 'stroke-width': .8, opacity: .35 });
+}
+function teaGlass(g, x, y) { el(g, 'path', { d: `M${x - 8} ${y - 12} h16 l-3 22 h-10 z`, fill: '#a8452a', opacity: .85, ...S(1.2) }); el(g, 'ellipse', { cx: x, cy: y - 12, rx: 8, ry: 2.5, fill: '#c9643a', ...S(1) }); }
+function hand(g, c = C.skin) { return el(g, 'path', { d: 'M0 0 q10 -8 22 -4 q8 3 6 9 q-2 6 -12 6 l-16 -2 z', fill: c, ...S(1.3) }); }
+
+/* ---------- people ---------- */
+function person(parent, o = {}) {
+  const s = o.s || 1, skin = o.skin || C.skin, cloth = o.cloth || C.white, root = el(parent, 'g');
+  const body = el(root, 'g');
+  const limb = (x, y, l1, l2, w, col, sleeve) => {
+    const a = el(body, 'g', { transform: `translate(${x} ${y})` });
+    el(a, 'line', { x1: 0, y1: 0, x2: 0, y2: l1, stroke: sleeve || col, 'stroke-width': w, 'stroke-linecap': 'round' });
+    const b = el(a, 'g', { transform: `translate(0 ${l1})` });
+    el(b, 'line', { x1: 0, y1: 0, x2: 0, y2: l2, stroke: col, 'stroke-width': w * .85, 'stroke-linecap': 'round' });
+    const end = el(b, 'circle', { cx: 0, cy: l2, r: w * .55, fill: col });
+    return { a, b, l1 };
+  };
+  const legB = limb(-4, -52, 26, 25, 8, o.legs || skin), legF = limb(4, -52, 26, 25, 8, o.legs || skin);
+  const armB = limb(-9, -86, 21, 19, 6.5, skin, cloth);
+  const dressH = o.girl ? 40 : (o.long ? 66 : 54);
+  el(body, 'path', { d: `M-12 -90 Q0 -94 12 -90 L${o.girl ? 20 : 18} ${-90 + dressH} Q0 ${-86 + dressH} ${o.girl ? -20 : -18} ${-90 + dressH} Z`, fill: cloth, ...S(1.8) });
+  if (o.sash) el(body, 'path', { d: 'M-14 -62 Q0 -58 14 -62', fill: 'none', stroke: o.sash, 'stroke-width': 4 });
+  if (o.stripe) for (let i = 0; i < 3; i++) el(body, 'line', { x1: -6 + i * 6, y1: -88, x2: -8 + i * 8, y2: -90 + dressH - 4, stroke: o.stripe, 'stroke-width': 2, opacity: .7 });
+  const head = el(body, 'g', { transform: 'translate(0 -104)' });
+  el(head, 'rect', { x: -4, y: 8, width: 8, height: 8, fill: skin });
+  el(head, 'circle', { r: 12.5, fill: skin, ...S(1.8) });
+  if (o.girl) { el(head, 'path', { d: 'M-13 2 Q-14 -15 0 -14 Q14 -15 13 2 Q8 -6 0 -7 Q-8 -6 -13 2Z', fill: C.hair, ...S(1.2) }); el(head, 'path', { d: 'M-11 2 q-8 10 -4 22', fill: 'none', stroke: C.hair, 'stroke-width': 5, 'stroke-linecap': 'round' }); if (o.bow) el(head, 'circle', { cx: -12, cy: 4, r: 3.5, fill: o.bow }); }
+  else if (o.turban) { el(head, 'path', { d: 'M-14 -2 Q-15 -18 0 -18 Q15 -18 14 -2 Q0 -6 -14 -2Z', fill: C.white, ...S(1.4) }); el(head, 'path', { d: 'M-12 -9 Q0 -13 12 -9', fill: 'none', stroke: '#d8ccb6', 'stroke-width': 1.5 }); }
+  else if (o.cap) el(head, 'path', { d: 'M-12 -4 Q-12 -16 0 -16 Q12 -16 12 -4 Z', fill: o.cap, ...S(1.4) });
+  else el(head, 'path', { d: 'M-12 -2 Q-12 -15 0 -14 Q12 -15 12 -2 Q4 -9 -12 -2Z', fill: C.hair });
+  const face = el(head, 'g', { transform: `translate(${o.look === 'back' ? -3 : 3} 0)` });
+  el(face, 'circle', { cx: -3.5, cy: 0, r: 1.4, fill: C.hair }); el(face, 'circle', { cx: 4, cy: 0, r: 1.4, fill: C.hair });
+  const mouth = el(face, 'path', { d: 'M-2 5 q2.5 2 5 0', fill: 'none', stroke: C.hair, 'stroke-width': 1.2, 'stroke-linecap': 'round' });
+  if (o.mustache) el(face, 'path', { d: 'M-4 3.6 q4 -2 8 0', fill: 'none', stroke: C.hair, 'stroke-width': 2, 'stroke-linecap': 'round' });
+  const armF = limb(9, -86, 21, 19, 6.5, skin, cloth);
+  // keep back arm & leg behind body
+  body.insertBefore(armB.a, body.firstChild); body.insertBefore(legB.a, body.firstChild);
+  const st = { x: 0, y: 0, lean: 0, flip: 1 };
+  const P = {
+    root, head, mouth,
+    pose(p) {
+      Object.assign(st, p);
+      set(root, { transform: `translate(${st.x} ${st.y}) scale(${s * st.flip} ${s})` });
+      set(body, { transform: `rotate(${st.lean || 0} 0 -52)` });
+      const r = (L, v) => { if (!v) return; set(L.a, { transform: `translate(${L.a.transform.baseVal[0].matrix.e} ${L.a.transform.baseVal[0].matrix.f}) rotate(${v[0]})` }); set(L.b, { transform: `translate(0 ${L.l1}) rotate(${v[1]})` }); };
+      r(armF, p.aF); r(armB, p.aB); r(legF, p.lF); r(legB, p.lB);
+      if (p.head != null) set(head, { transform: `translate(0 -104) rotate(${p.head})` });
+      if (p.smile != null) set(mouth, { d: p.smile ? 'M-3 4 q3 4 6 0' : 'M-2 5 q2.5 2 5 0' });
+      return P;
+    }
+  };
+  P.pose({ aF: [10, -10], aB: [-10, -10], lF: [6, 0], lB: [-6, 0] });
+  return P;
+}
+// a two-leg walk/run cycle
+const walk = (ph, amp = 28) => { const a = Math.sin(ph) * amp, b = Math.sin(ph + Math.PI) * amp; return { lF: [a, Math.max(0, -a) * .9 + 6], lB: [b, Math.max(0, -b) * .9 + 6], aF: [-a * .8, -20], aB: [-b * .8, -20] }; };
+
+/* ---------- finishing: brush and paper ---------- */
+function finish(svg, uid) {
+  const d = el(svg, 'defs');
+  const f = el(d, 'filter', { id: 'rough' + uid, x: '-5%', y: '-5%', width: '110%', height: '110%' });
+  el(f, 'feTurbulence', { type: 'fractalNoise', baseFrequency: '0.035', numOctaves: 2, seed: 7, result: 'n' });
+  el(f, 'feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 2.6 });
+  const p = el(d, 'filter', { id: 'paper' + uid });
+  el(p, 'feTurbulence', { type: 'fractalNoise', baseFrequency: '0.9', numOctaves: 3, seed: 3 });
+  el(p, 'feColorMatrix', { values: '0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .55 0' });
+  return () => el(svg, 'rect', { x: 0, y: 0, width: 360, height: 240, filter: `url(#paper${uid})`, opacity: .28, 'pointer-events': 'none' });
+}
 
 const P = {};
 
-/* السيجة: 5x5, pieces move one square; a piece caught between two of the opponent's is lifted */
-P['r0557'] = { dur: 9, steps: ['اللوح خمس صفوف في خمسة، وكل لاعب له حجارة بلون', 'كل دور بتحرك حجر خانة واحدة لقدام أو للجنب', 'لو حجر الخصم بقى محصور بين حجرين من حجارتك يتشال', 'اللي يخلّص حجارة التاني الأول يكسب'],
-  build(g, h) {
-    const S = 34, ox = 180 - 2.5 * S, oy = 120 - 2.5 * S;
-    for (let i = 0; i <= 5; i++) { el(g, 'line', { x1: ox, y1: oy + i * S, x2: ox + 5 * S, y2: oy + i * S, stroke: INK, 'stroke-width': 1.4 }); el(g, 'line', { x1: ox + i * S, y1: oy, x2: ox + i * S, y2: oy + 5 * S, stroke: INK, 'stroke-width': 1.4 }); }
-    const c = (i, j) => [ox + (i + .5) * S, oy + (j + .5) * S];
-    const mk = (i, j, fill) => { const [x, y] = c(i, j); return el(g, 'circle', { cx: x, cy: y, r: 11, fill, stroke: INK, 'stroke-width': 1.5 }); };
-    const a1 = mk(0, 2, h), a2 = mk(3, 1, h), b1 = mk(2, 2, PAPER), b2 = mk(4, 3, PAPER), a3 = mk(1, 4, h);
+/* نط الحبل */
+P['r0563'] = { dur: 6, steps: ['بنتين ماسكين طرفين الحبل وبيلفّوه في دواير', 'التالتة بتستنى الحبل يعدّي من فوقها وتدخل', 'وتنط كل ما الحبل ينزل تحت رجليها، والكل بيعد'],
+  build(g) {
+    alley(g);
+    const L = person(g, { girl: true, cloth: C.rose, s: .95, bow: C.ochre }), R = person(g, { girl: true, cloth: C.turq, s: .95, bow: C.rose, look: 'back' });
+    const back = el(g, 'path', { fill: 'none', stroke: '#7b2f1e', 'stroke-width': 3, 'stroke-linecap': 'round' });
+    const J = person(g, { girl: true, cloth: C.ochre, stroke: C.terra, s: 1, bow: C.indigo });
+    const front = el(g, 'path', { fill: 'none', stroke: '#7b2f1e', 'stroke-width': 3.4, 'stroke-linecap': 'round' });
+    const cnt = el(g, 'text', { x: 180, y: 34, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: C.line });
+    L.pose({ x: 58, y: 196 }); R.pose({ x: 302, y: 196, flip: -1 });
     return t => {
-      const m1 = seg(t, 1.5, 2.5), m2 = seg(t, 3.5, 4.5), cap = seg(t, 5, 6), back = seg(t, 8.2, 8.9);
-      let [x, y] = c(0, 2); const [x1] = c(1, 2); set(a1, { cx: lerp(lerp(x, x1, m1), x, back) });
-      [x, y] = c(3, 1); const [, y2] = c(3, 2); set(a2, { cy: lerp(lerp(y, y2, m2), y, back) });
-      set(b1, { r: 11 * (1 - cap * (1 - back)), opacity: 1 - cap * (1 - back) });
-      set(a2, { 'stroke-width': cap > 0 && cap < 1 ? 3 : 1.5 });
+      const enter = seg(t, 0, 1.4), a = t * Math.PI * 2 * 1.1;
+      const hx = 84 + Math.cos(a) * 6, hy = 112 + Math.sin(a) * 14, rx = 276 - Math.cos(a) * 6;
+      L.pose({ aF: [-120 + Math.sin(a) * 20, -20], aB: [-20, -10] }); R.pose({ aF: [-120 + Math.sin(a) * 20, -20], aB: [-20, -10] });
+      const mid = 160 - Math.sin(a) * 110, d = `M${hx} ${hy} Q180 ${mid + (mid - 160) * .55} ${rx} ${hy}`;
+      const behind = Math.cos(a) > 0; set(back, { d: behind ? d : '' }); set(front, { d: behind ? '' : d });
+      const low = Math.max(0, Math.sin(a)); const up = enter < 1 ? 0 : Math.pow(low, 1.6) * 30;
+      J.pose({ x: lerp(120, 180, enter), y: 196 - up, aF: [-40 - up, -40], aB: [40 + up, -30], lF: [up > 6 ? -18 : 4, up > 6 ? 36 : 0], lB: [up > 6 ? 14 : -4, up > 6 ? 30 : 0], smile: up > 10 ? 1 : 0 });
+      cnt.textContent = enter < 1 ? '' : ar(1 + Math.floor((t - 1.4) * 1.1) % 9);
     };
   } };
 
-/* الطاولة: dice roll, a checker hops the count */
-P['r0558'] = { dur: 8, steps: ['كل لاعب عنده ١٥ قشاط على المثلثات', 'ترمي الزهرين والرقمين هما عدد الخانات', 'تحرك القشاط بعدد كل زهر', 'اللي يطلّع قشاطه كله من اللوح الأول يكسب'],
-  build(g, h) {
-    el(g, 'rect', { x: 40, y: 40, width: 280, height: 160, fill: 'none', stroke: INK, 'stroke-width': 2, rx: 4 });
-    el(g, 'line', { x1: 180, y1: 40, x2: 180, y2: 200, stroke: INK, 'stroke-width': 2 });
-    const W = 20.5;
-    for (let i = 0; i < 12; i++) { const x = 48 + i * W + (i >= 6 ? 16 : 0); el(g, 'path', { d: `M${x} 40 L${x + W / 2} 105 L${x + W} 40`, fill: i % 2 ? MUTE : 'none', stroke: INK, 'stroke-width': 1 }); el(g, 'path', { d: `M${x} 200 L${x + W / 2} 135 L${x + W} 200`, fill: i % 2 ? 'none' : MUTE, stroke: INK, 'stroke-width': 1 }); }
-    for (let k = 0; k < 3; k++) el(g, 'circle', { cx: 48 + W / 2, cy: 188 - k * 18, r: 9, fill: h, stroke: INK });
-    const mover = el(g, 'circle', { cx: 48 + W / 2, cy: 188 - 3 * 18, r: 9, fill: h, stroke: INK, 'stroke-width': 1.5 });
-    const dice = [0, 1].map(k => { const d = el(g, 'g'); el(d, 'rect', { x: -12, y: -12, width: 24, height: 24, rx: 4, fill: PAPER, stroke: INK, 'stroke-width': 1.5 }); const tx = el(d, 'text', { 'text-anchor': 'middle', y: 6, 'font-size': 15, 'font-weight': 700, fill: INK }); return { d, tx }; });
+/* الطيارة الورق */
+P['r0565'] = { dur: 8, steps: ['بوص خفيف متربط على شكل صليب ومتغطي بورق ملون', 'ديل طويل من ورق أو قماش بيوازنها في الهوا', 'تجري عكس الريح وتسيب الخيط شوية شوية لحد ما تعلى'],
+  build(g) {
+    roof(g);
+    const B = person(g, { cloth: C.blue, s: 1.05, cap: C.white });
+    const str = el(g, 'path', { fill: 'none', stroke: C.line, 'stroke-width': 1 });
+    const tail = el(g, 'path', { fill: 'none', stroke: C.indigo, 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+    const bows = [0, 1, 2, 3, 4].map(i => el(g, 'path', { fill: [C.rose, C.ochre, C.turq, C.rose, C.ochre][i], ...S(.8) }));
+    const k = el(g, 'g'); el(k, 'path', { d: 'M0 -32 L26 0 L0 36 L-26 0 Z', fill: C.rose, ...S(1.8) }); el(k, 'path', { d: 'M0 -32 L26 0 L0 0 Z', fill: C.ochre }); el(k, 'path', { d: 'M0 36 L-26 0 L0 0 Z', fill: C.turq }); el(k, 'path', { d: 'M0 -32 L26 0 L0 36 L-26 0 Z', fill: 'none', ...S(1.8) }); el(k, 'line', { x1: 0, y1: -32, x2: 0, y2: 36, ...S(1.2) }); el(k, 'line', { x1: -26, y1: 0, x2: 26, y2: 0, ...S(1.2) });
     return t => {
-      const roll = seg(t, .6, 2.2);
-      dice.forEach(({ d, tx }, k) => {
-        const x = lerp(250, 222 + k * 34, roll), y = lerp(225, 120, roll), r = (1 - roll) * 540 * (k ? -1 : 1);
-        set(d, { transform: `translate(${x} ${y}) rotate(${r})` });
-        tx.textContent = ar(roll < 1 ? 1 + Math.floor((t * 13 + k * 3) % 6) : (k ? 2 : 4));
+      const run = seg(t, 0, 2.6), rise = seg(t, .6, 3.2);
+      const bx = lerp(40, 110, run), ph = t * 9;
+      B.pose({ x: bx, y: 196, ...(run < 1 ? walk(ph, 30) : { lF: [6, 0], lB: [-6, 0], aB: [-10, -10] }), aF: [-110, -30], lean: run < 1 ? 8 : -4, head: -14, smile: rise > .9 ? 1 : 0 });
+      const kx = lerp(bx + 40, 268 + Math.sin(t * 1.1) * 18, rise), ky = lerp(170, 64 + Math.sin(t * 1.7) * 10, rise), rot = Math.sin(t * 1.3) * 12 * rise;
+      set(k, { transform: `translate(${kx} ${ky}) rotate(${rot})` });
+      const hx = bx + 22, hy = 196 - 104 - 10;
+      set(str, { d: `M${hx} ${hy} Q${(hx + kx) / 2} ${(hy + ky) / 2 + 40} ${kx} ${ky + 8}` });
+      let d = `M${kx} ${ky + 36}`, pts = [];
+      for (let i = 1; i <= 10; i++) { const x = kx - i * 5 + Math.sin(t * 4 - i * .8) * 8, y = ky + 36 + i * 11; d += ` L${x} ${y}`; pts.push([x, y]); }
+      set(tail, { d }); bows.forEach((b, i) => { const [x, y] = pts[i * 2 + 1]; set(b, { d: `M${x - 6} ${y - 3} L${x} ${y} L${x - 6} ${y + 3} Z M${x + 6} ${y - 3} L${x} ${y} L${x + 6} ${y + 3} Z` }); });
+    };
+  } };
+
+/* البلي */
+P['r0564'] = { dur: 7, steps: ['دايرة في التراب، والبلي الملون جواها', 'تقعد برا الخط وتنشن البلية على صباعك الكبير', 'تزقها، واللي تخرج من الدايرة تبقى بتاعتك'],
+  build(g) {
+    village(g, 120);
+    el(g, 'rect', { x: -10, y: 120, width: 380, height: 140, fill: '#d6b27c' });
+    el(g, 'ellipse', { cx: 220, cy: 182, rx: 110, ry: 34, fill: '#cfa56b', stroke: C.line, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' });
+    const marble = (x, y, c) => { const m = el(g, 'g', { transform: `translate(${x} ${y})` }); el(m, 'ellipse', { cx: 2, cy: 7, rx: 8, ry: 2.5, fill: '#000', opacity: .15 }); el(m, 'circle', { r: 7.5, fill: c, ...S(1.2) }); el(m, 'path', { d: 'M-4 -1 q4 -6 8 -2', fill: 'none', stroke: '#fff', 'stroke-width': 1.5, opacity: .8 }); el(m, 'circle', { cx: -2.5, cy: -3, r: 1.8, fill: '#fff' }); return m; };
+    const ms = [[210, 172, C.blue], [244, 186, C.ochre], [186, 190, C.palm], [232, 166, C.rose], [262, 176, C.turq]].map(([x, y, c]) => ({ m: marble(x, y, c), x, y }));
+    const B = person(g, { cloth: C.terra, s: .95, cap: C.indigo });
+    const sh = marble(92, 176, '#e8e8f0');
+    return t => {
+      B.pose({ x: 66, y: 204, lean: 14, lF: [-95, 120], lB: [-80, 125], aF: [-40, -70], aB: [20, -30], head: 14 });
+      const aim = seg(t, .6, 1.6), shot = seg(t, 1.8, 2.6), hit = seg(t, 2.6, 3.6), back = seg(t, 6.2, 6.9);
+      const sx = lerp(lerp(92, 180, shot), 92, back), sy = lerp(lerp(176, 189, shot), 176, back);
+      set(sh, { transform: `translate(${sx + Math.sin(aim * 20) * (1 - aim) * 1.5} ${sy})` });
+      const o = ms[2]; set(o.m, { transform: `translate(${lerp(lerp(o.x, 120, hit), o.x, back)} ${lerp(lerp(o.y, 226, hit), o.y, back)})` });
+      B.pose({ smile: hit > .9 && back < .1 ? 1 : 0, aF: [-40 + shot * 14, -70 + shot * 40] });
+    };
+  } };
+
+/* الحجلة */
+const hop = { dur: 9, steps: ['مربعات بالطباشير على الأرض، وكل مربع برقمه', 'ترمي الحجر المبطط في المربع اللي عليه الدور', 'تحجل على رجل واحدة من غير ما تدوس الخط ولا مربع الحجر', 'وترجع تلمّ الحجر وانت لسه على رجل واحدة'],
+  build(g) {
+    alley(g, 140);
+    el(g, 'rect', { x: -10, y: 140, width: 380, height: 120, fill: '#cfa978' });
+    const sq = []; for (let i = 0; i < 6; i++) { const x0 = 60 + i * 46, w = 42; el(g, 'path', { d: `M${x0} 176 l${w} 0 l6 34 l-${w} 0 z`, fill: 'none', stroke: '#fbf6ea', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }); const tx = el(g, 'text', { x: x0 + 24, y: 200, 'text-anchor': 'middle', 'font-size': 14, fill: '#fbf6ea', 'font-weight': 700 }); tx.textContent = ar(i + 1); sq.push(x0 + 24); }
+    const stone = el(g, 'ellipse', { rx: 7, ry: 3.5, fill: '#8d8174', ...S(1) });
+    const G = person(g, { girl: true, cloth: C.indigo, s: .9, bow: C.rose });
+    return t => {
+      const th = seg(t, .5, 1.5); set(stone, { cx: lerp(40, sq[3], th), cy: lerp(150, 196, th) - Math.sin(Math.PI * th) * 40 });
+      const h = seg(t, 2, 7.6) * 5, i = Math.floor(h), f = h - i, jump = Math.sin(Math.PI * f) * 22;
+      const path = [30, sq[0], sq[1], sq[2], sq[4], sq[5]];
+      const x = lerp(path[Math.min(i, 5)], path[Math.min(i + 1, 5)], ease(f));
+      G.pose({ x: t < 2 ? 30 : x, y: (t < 2 ? 200 : 202) - (t > 2 && t < 7.6 ? jump : 0), aF: t < 1.5 ? [-80 + th * 120, -20] : [-60, -30], aB: [60, -30], lF: t > 2 && t < 7.6 ? [-20, 60] : [6, 0], lB: t > 2 && t < 7.6 ? [10, 4] : [-6, 0], lean: t > 2 && t < 7.6 ? 6 : 0, smile: t > 7.6 ? 1 : 0 });
+    };
+  } };
+P['r0562'] = hop; P['r0573'] = hop;
+
+/* النحلة */
+P['r0571'] = { dur: 7, steps: ['تلف الخيط حوالين النحلة من تحت لفوق', 'ترميها على الأرض وتسحب الخيط مرة واحدة', 'تفضل تلف على سنّها الحديد وتتهز لحد ما تقع'],
+  build(g) {
+    alley(g);
+    const B = person(g, { cloth: C.palm, s: 1, cap: C.white });
+    const str = el(g, 'path', { fill: 'none', stroke: C.white, 'stroke-width': 1.4 });
+    const top = el(g, 'g'); el(top, 'ellipse', { cx: 0, cy: 2, rx: 14, ry: 3, fill: '#000', opacity: .15 }); el(top, 'path', { d: 'M-17 -24 Q0 -34 17 -24 L3 0 Q0 3 -3 0 Z', fill: C.ochre, ...S(1.6) });
+    const bands = [0, 1, 2].map(i => el(top, 'path', { fill: 'none', stroke: [C.terra, C.indigo, C.terra][i], 'stroke-width': 3 }));
+    el(top, 'rect', { x: -3, y: -36, width: 6, height: 8, rx: 2, fill: C.wood2 });
+    const kids = [person(g, { cloth: C.rose, girl: true, s: .8, bow: C.ochre }), person(g, { cloth: C.turq, s: .8 })];
+    return t => {
+      B.pose({ x: 90, y: 196, lean: t < 1 ? -6 : 10, aF: t < 1 ? [-150, -20] : [lerp(-150, 40, seg(t, 1, 1.3)), -20], aB: [20, -20], head: 12 });
+      kids[0].pose({ x: 300, y: 196, flip: -1, lean: 18, lF: [-50, 80], lB: [-40, 90], aF: [40, -40], head: 14 });
+      kids[1].pose({ x: 250, y: 196, flip: -1, lean: 20, lF: [-60, 90], lB: [-40, 80], aF: [30, -50], head: 14, smile: t > 2 ? 1 : 0 });
+      const th = seg(t, 1, 1.6), spin = t * 22, fall = seg(t, 5.6, 6.6);
+      const x = lerp(122, 186 + Math.sin(t * 1.3) * 12, th), y = lerp(82, 196, th) - Math.sin(Math.PI * th) * 20;
+      set(top, { transform: `translate(${x} ${y}) rotate(${Math.sin(t * 7) * (3 + fall * 20) + fall * 70})` });
+      bands.forEach((b, i) => { const o = Math.sin(spin + i * 2.1) * 12; set(b, { d: `M${o - 5} ${-26 + i * 7} l10 0`, opacity: Math.cos(spin + i * 2.1) > 0 ? 1 : .25 }); });
+      set(str, { d: th < 1 ? `M112 92 Q${lerp(112, 160, th)} ${lerp(92, 150, th)} ${x} ${y - 20}` : '' });
+    };
+  } };
+
+/* الطوق */
+P['r0570'] = { dur: 6, steps: ['طوق حديد أو عجلة عجلة قديمة', 'تزقه بسلك معكوف وانت بتجري وراه', 'المهارة إنه يفضل واقف وماشي ومايقعش'],
+  build(g) {
+    village(g);
+    const hoop = el(g, 'g'); el(hoop, 'circle', { r: 30, fill: 'none', stroke: '#5a5f66', 'stroke-width': 5 }); el(hoop, 'circle', { r: 30, fill: 'none', stroke: '#9aa2ab', 'stroke-width': 1.5 }); const sp = el(hoop, 'line', { x1: -30, y1: 0, x2: 30, y2: 0, stroke: '#5a5f66', 'stroke-width': 1, opacity: .5 });
+    const B = person(g, { cloth: C.ochre, s: 1, stripe: C.terra });
+    const wire = el(g, 'path', { fill: 'none', stroke: '#5a5f66', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+    const dust = [0, 1, 2].map(() => el(g, 'circle', { fill: '#c9a477', opacity: .6 }));
+    return t => {
+      const X = -40 + (t / 6) * 470, ph = t * 11;
+      set(hoop, { transform: `translate(${X + 70} 166) rotate(${X * 1.9})` });
+      B.pose({ x: X, y: 196, ...walk(ph, 34), aF: [-60, -40], lean: 10 });
+      set(wire, { d: `M${X + 26} ${196 - 76} L${X + 44} 166` });
+      dust.forEach((d, i) => { const k = ((t * 2 + i / 3) % 1); set(d, { cx: X - 10 - k * 40, cy: 192 - k * 10, r: 3 + k * 6, opacity: .5 * (1 - k) }); });
+    };
+  } };
+
+/* شد الحبل */
+P['n028'] = { dur: 8, steps: ['فريقين على طرفين حبل تخين وفي النص منديل أحمر', 'كل فريق بيشد ناحيته بكل قوته', 'الفريق اللي يسحب المنديل لحد ناحيته يكسب'],
+  build(g) {
+    village(g);
+    el(g, 'line', { x1: 180, y1: 192, x2: 180, y2: 220, stroke: '#fbf6ea', 'stroke-width': 3 });
+    const grp = el(g, 'g');
+    el(grp, 'path', { d: 'M20 140 Q180 146 340 140', fill: 'none', stroke: '#b08954', 'stroke-width': 5 });
+    el(grp, 'path', { d: 'M174 142 l12 0 l-2 18 l-8 0 z', fill: '#d33b2b', ...S(1) });
+    const A = [0, 1, 2].map(i => person(grp, { cloth: [C.blue, C.white, C.indigo][i], s: .92, cap: i === 1 ? C.white : null })), Bt = [0, 1, 2].map(i => person(grp, { cloth: [C.terra, C.ochre, C.palm][i], s: .92, turban: i === 2 }));
+    return t => {
+      const k = Math.sin(t * 2.6) * 6 * (1 - seg(t, 4.6, 5.4)) + seg(t, 4.6, 6) * 40 * (1 - seg(t, 7.4, 8)); set(grp, { transform: `translate(${k} 0)` });
+      A.forEach((p, i) => p.pose({ x: 60 + i * 34, y: 196, lean: -24, lF: [30, 0], lB: [-10, 10], aF: [-70, -10], aB: [-80, -20], head: -10 }));
+      Bt.forEach((p, i) => p.pose({ x: 300 - i * 34, y: 196, flip: -1, lean: -24 + (k > 20 ? 30 : 0), lF: [30, 0], lB: [-10, 10], aF: [-70, -10], aB: [-80, -20], head: -10 }));
+    };
+  } };
+
+/* التحطيب */
+P['u02'] = { dur: 8, steps: ['اتنين بالجلاليب والعمم ماسكين النبوت على صوت المزمار', 'بيلفّوا حوالين بعض بخطوة الرقص ويقروا حركة بعض', 'الضربة بتتصد بالعصاية، واللعبة شرفها في احترام الخصم'],
+  build(g) {
+    village(g);
+    const M = person(g, { cloth: C.indigo, s: .78, turban: true, mustache: true }), Dr = person(g, { cloth: C.terra, s: .78, cap: C.white });
+    const mz = el(g, 'path', { fill: C.wood2, ...S(1) }), drum = el(g, 'ellipse', { rx: 12, ry: 14, fill: C.ochre, ...S(1.4) });
+    const A = person(g, { cloth: C.white, s: 1.05, turban: true, mustache: true, long: true, sash: C.terra }), B = person(g, { cloth: '#efe6d4', s: 1.05, turban: true, mustache: true, long: true, sash: C.indigo });
+    const sa = el(g, 'line', { stroke: C.wood2, 'stroke-width': 4.5, 'stroke-linecap': 'round' }), sb = el(g, 'line', { stroke: C.wood2, 'stroke-width': 4.5, 'stroke-linecap': 'round' });
+    const notes = [0, 1].map(() => el(g, 'text', { 'font-size': 14, fill: C.line })); notes.forEach(n => n.textContent = '♪');
+    return t => {
+      M.pose({ x: 40, y: 176, aF: [-70, -40], aB: [-50, -50] }); set(mz, { d: 'M58 104 l22 -6 l1 4 l-22 6 z' });
+      Dr.pose({ x: 330, y: 176, flip: -1, aF: [-40 + Math.abs(Math.sin(t * 8)) * 30, -60] }); set(drum, { cx: 316, cy: 130 });
+      notes.forEach((n, i) => { const k = (t * .7 + i * .5) % 1; set(n, { x: 84 + k * 30, y: 96 - k * 40, opacity: 1 - k }); });
+      const sway = Math.sin(t * 1.6), clash = Math.pow(Math.max(0, Math.sin(t * 1.6 - 1)), 8);
+      const ax = 140 + sway * 14 + clash * 14, bx = 222 - sway * 14 - clash * 14;
+      A.pose({ x: ax, y: 200, lean: 4 + clash * 8, aF: [-100 - clash * 40, -30], aB: [20, -20], ...walk(t * 3, 10) });
+      B.pose({ x: bx, y: 200, flip: -1, lean: 4 + clash * 8, aF: [-100 - clash * 40, -30], aB: [20, -20], ...walk(t * 3 + 1.5, 10) });
+      const ah = [ax + 14, 200 - 112], bh = [bx - 14, 200 - 112];
+      set(sa, { x1: ah[0] - 14, y1: ah[1] + 30, x2: ah[0] + 30 + clash * 10, y2: ah[1] - 40 + clash * 30 });
+      set(sb, { x1: bh[0] + 14, y1: bh[1] + 30, x2: bh[0] - 30 - clash * 10, y2: bh[1] - 40 + clash * 30 });
+    };
+  } };
+
+/* التنورة */
+P['r0535'] = { dur: 8, steps: ['الراقص لابس تنورة طبقات ملونة فوق بعض', 'بيلف حوالين نفسه في اتجاه واحد، والتنورة بتفتح زي الوردة', 'وهو بيلف بيرفع طبقة منها فوق راسه ويحركها'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#3b2a3f' });
+    for (let i = 0; i < 6; i++) el(g, 'path', { d: `M${30 + i * 60} -10 q10 60 0 120 q-10 40 0 60`, fill: 'none', stroke: '#5a4560', 'stroke-width': 18, opacity: .5 });
+    [[60, 30], [180, 18], [300, 30]].forEach(([x, y]) => { el(g, 'line', { x1: x, y1: -10, x2: x, y2: y, stroke: '#c9a66b', 'stroke-width': 1 }); el(g, 'path', { d: `M${x - 9} ${y} h18 l-4 22 h-10 z`, fill: C.gold, ...S(1) }); el(g, 'circle', { cx: x, cy: y + 28, r: 16, fill: '#f6d27a', opacity: .18 }); });
+    el(g, 'ellipse', { cx: 180, cy: 214, rx: 150, ry: 18, fill: '#2a1d2c' });
+    const cols = [C.rose, C.ochre, C.turq, C.indigo, C.terra];
+    const layers = cols.map(c => el(g, 'g'));
+    const lift = el(g, 'g');
+    const D = person(g, { cloth: C.white, s: 1.05, cap: '#8a1c2b', long: false });
+    return t => {
+      const open = seg(t, 0, 2), up = seg(t, 4.5, 5.5) * (1 - seg(t, 7.2, 8)), spin = t * 9;
+      layers.forEach((L, i) => {
+        L.innerHTML = '';
+        const rx = 24 + (5 - i) * 12 * (.35 + open * .65), cy = 196 - i * 12 - open * 6, ry = 6 + open * (5 + (5 - i) * 1.5);
+        el(L, 'ellipse', { cx: 180, cy, rx, ry, fill: cols[i], ...S(1.2) });
+        for (let k = 0; k < 6; k++) { const a = spin + k * Math.PI / 3 + i; const x = 180 + Math.cos(a) * rx * .8, vis = Math.sin(a) > 0; if (vis) el(L, 'line', { x1: x, y1: cy - ry * .2, x2: 180 + Math.cos(a) * rx * .98, y2: cy + Math.sin(a) * ry * .9, stroke: '#fff', 'stroke-width': 1.5, opacity: .55 }); }
       });
-      const hop = seg(t, 3, 6), n = 6, pos = hop * n, i = Math.floor(pos), f = pos - i;
-      const xi = j => 48 + j * W + (j >= 6 ? 16 : 0) + W / 2;
-      const x = lerp(xi(Math.min(i, n)), xi(Math.min(i + 1, n)), ease(f)), y = 188 - 3 * 18 - Math.sin(Math.PI * f) * 16 * (hop < 1 ? 1 : 0);
-      set(mover, { cx: t > 7.4 ? xi(0) : x, cy: t > 7.4 ? 188 - 54 : y });
+      lift.innerHTML = '';
+      if (up > 0) { const y = lerp(150, 56, up); el(lift, 'ellipse', { cx: 180, cy: y, rx: 46 + Math.sin(spin) * 4, ry: 10, fill: C.gold, ...S(1.2) }); for (let k = 0; k < 8; k++) { const a = spin * 1.3 + k * .8; el(lift, 'circle', { cx: 180 + Math.cos(a) * 40, cy: y + Math.sin(a) * 8, r: 2.5, fill: '#fff', opacity: Math.sin(a) > 0 ? .9 : .3 }); } }
+      D.pose({ x: 180, y: 202, flip: Math.sin(spin) > 0 ? 1 : -1, aF: up > 0 ? [-160, 20] : [-60 - open * 30, -30], aB: up > 0 ? [-160, 20] : [60 + open * 30, -30], head: Math.sin(t * 2) * 6, lF: [0, 0], lB: [0, 0] });
     };
   } };
 
-/* الدومينو / الضومنة */
-P['r0559'] = { dur: 9, steps: ['كل لاعب بياخد سبع قطع', 'اللي معاه الدوبيش الكبير يبدأ', 'تنزّل قطعة رقمها زي طرف السلسلة', 'اللي يخلّص قطعه الأول يقفل الدور'],
-  build(g, h) {
+/* ---------- table games (coffeehouse, seen from above) ---------- */
+P['r0557'] = { dur: 9, steps: ['حُفر في الأرض أو لوح فيه خمس صفوف في خمسة', 'كل دور بتحرك حجر خانة واحدة لقدام أو للجنب', 'لو حجر الخصم اتحصر بين حجرين من حجارتك يتشال', 'اللي يخلّص حجارة التاني الأول يكسب'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#d2ad78' });
+    for (let i = 0; i < 30; i++) el(g, 'circle', { cx: (i * 71) % 360, cy: (i * 37) % 240, r: 1.5 + (i % 3), fill: '#b98e5c', opacity: .5 });
+    const Sz = 36, ox = 180 - 2.5 * Sz, oy = 120 - 2.5 * Sz;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { el(g, 'ellipse', { cx: ox + (i + .5) * Sz, cy: oy + (j + .5) * Sz + 2, rx: 13, ry: 11, fill: '#a77b4b' }); el(g, 'ellipse', { cx: ox + (i + .5) * Sz, cy: oy + (j + .5) * Sz, rx: 13, ry: 11, fill: '#b98d5a', ...S(1) }); }
+    const c = (i, j) => [ox + (i + .5) * Sz, oy + (j + .5) * Sz];
+    const stone = (i, j) => { const [x, y] = c(i, j); const e = el(g, 'g', { transform: `translate(${x} ${y})` }); el(e, 'ellipse', { rx: 10, ry: 8, fill: '#f1ece2', ...S(1.4) }); el(e, 'ellipse', { cx: -3, cy: -3, rx: 3, ry: 2, fill: '#fff' }); return e; };
+    const pit = (i, j) => { const [x, y] = c(i, j); const e = el(g, 'g', { transform: `translate(${x} ${y})` }); el(e, 'ellipse', { rx: 6, ry: 10, fill: '#6b3b1e', ...S(1.2), transform: 'rotate(30)' }); return e; };
+    const a1 = stone(0, 2), a2 = stone(3, 1), a3 = stone(1, 4), b1 = pit(2, 2), b2 = pit(4, 3), b3 = pit(1, 0);
+    const H = el(g, 'g'); hand(H);
+    return t => {
+      const m1 = seg(t, 1.2, 2.2), m2 = seg(t, 3.4, 4.4), cap = seg(t, 5, 6), back = seg(t, 8.2, 8.9);
+      let [x, y] = c(0, 2); const [x1] = c(1, 2); const ax = lerp(lerp(x, x1, m1), x, back); set(a1, { transform: `translate(${ax} ${y})` });
+      [x, y] = c(3, 1); const [, y2] = c(3, 2); const ay = lerp(lerp(y, y2, m2), y, back); set(a2, { transform: `translate(${x} ${ay})` });
+      const [px, py] = c(2, 2); set(b1, { transform: `translate(${lerp(px, 330, cap * (1 - back))} ${lerp(py, 30, cap * (1 - back))}) rotate(${cap * 200})`, opacity: 1 - cap * .3 * (1 - back) });
+      const hx = t < 3 ? ax : t < 5 ? x : lerp(px, 330, cap), hy = t < 3 ? c(0, 2)[1] : t < 5 ? ay : lerp(py, 30, cap);
+      set(H, { transform: `translate(${hx + 4} ${hy - 4}) scale(1.3)`, opacity: (t > 1 && t < 6.2) ? 1 : 0 });
+    };
+  } };
+
+P['r0558'] = { dur: 8, steps: ['اللوح فيه ٢٤ مثلث، وكل لاعب معاه ١٥ قشاط', 'ترمي الزهرين، والرقمين هما عدد الخانات', 'تحرك القشاط بعدد كل زهر', 'اللي يطلّع قشاطه كله من اللوح الأول يكسب'],
+  build(g) {
+    cafe(g); teaGlass(g, 34, 60); teaGlass(g, 330, 196);
+    el(g, 'rect', { x: 52, y: 52, width: 256, height: 150, rx: 6, fill: '#6e4325', ...S(2) });
+    el(g, 'rect', { x: 60, y: 60, width: 240, height: 134, fill: '#efe0bf', ...S(1.2) });
+    el(g, 'rect', { x: 176, y: 60, width: 8, height: 134, fill: '#6e4325' });
+    const W = 19;
+    const xi = j => 64 + j * W + (j >= 6 ? 12 : 0) + W / 2;
+    for (let i = 0; i < 12; i++) { const x = xi(i) - W / 2; el(g, 'path', { d: `M${x} 60 L${x + W / 2} 120 L${x + W} 60`, fill: i % 2 ? C.terra : C.indigo, opacity: .9 }); el(g, 'path', { d: `M${x} 194 L${x + W / 2} 134 L${x + W} 194`, fill: i % 2 ? C.indigo : C.terra, opacity: .9 }); }
+    for (let k = 0; k < 3; k++) { el(g, 'circle', { cx: xi(0), cy: 184 - k * 17, r: 8.5, fill: C.white, ...S(1.3) }); el(g, 'circle', { cx: xi(11), cy: 70 + k * 17, r: 8.5, fill: '#3a2418', ...S(1.3) }); }
+    const mover = el(g, 'circle', { r: 8.5, fill: C.white, ...S(1.6) });
+    const dice = [0, 1].map(() => { const d = el(g, 'g'); el(d, 'rect', { x: -11, y: -11, width: 22, height: 22, rx: 4, fill: '#fffaf0', ...S(1.4) }); return { d, p: el(d, 'g') }; });
+    const pips = (gp, n) => { gp.innerHTML = ''; const P = { 1: [[0, 0]], 2: [[-5, -5], [5, 5]], 3: [[-5, -5], [0, 0], [5, 5]], 4: [[-5, -5], [5, -5], [-5, 5], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -6], [5, -6], [-5, 0], [5, 0], [-5, 6], [5, 6]] }[n]; P.forEach(([x, y]) => el(gp, 'circle', { cx: x, cy: y, r: 2, fill: C.line })); };
+    let last = [];
+    return t => {
+      const roll = seg(t, .4, 2);
+      dice.forEach(({ d, p }, k) => { const x = lerp(330, 222 + k * 30, roll), y = lerp(230, 128, roll), r = (1 - roll) * 600 * (k ? -1 : 1); set(d, { transform: `translate(${x} ${y}) rotate(${r})` }); const n = roll < 1 ? 1 + Math.floor((t * 14 + k * 3) % 6) : (k ? 2 : 4); if (last[k] !== n) { pips(p, n); last[k] = n; } });
+      const hop = seg(t, 2.8, 6), n = 6, pos = hop * n, i = Math.floor(pos), f = pos - i;
+      const x = lerp(xi(Math.min(i, n)), xi(Math.min(i + 1, n)), ease(f)), y = 184 - 3 * 17 - Math.sin(Math.PI * f) * 14 * (hop < 1 ? 1 : 0);
+      set(mover, { cx: t > 7.4 ? xi(0) : x, cy: t > 7.4 ? 133 : y });
+    };
+  } };
+
+P['r0559'] = { dur: 9, steps: ['كل لاعب بياخد سبع قطع ويخبيهم', 'اللي معاه الدوبيش الكبير بيفتح', 'كل واحد بينزّل قطعة رقمها زي طرف السلسلة', 'اللي يخلّص قطعه الأول يقفل الدور'],
+  build(g) {
+    cafe(g); teaGlass(g, 300, 50); teaGlass(g, 52, 200);
     const tiles = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
-    const pip = (gg, n, cx) => { const P = { 1: [[0, 0]], 2: [[-6, -6], [6, 6]], 3: [[-6, -6], [0, 0], [6, 6]], 5: [[-6, -6], [6, -6], [0, 0], [-6, 6], [6, 6]], 6: [[-6, -7], [6, -7], [-6, 0], [6, 0], [-6, 7], [6, 7]] }[n] || []; P.forEach(([x, y]) => el(gg, 'circle', { cx: cx + x, cy: y, r: 2.3, fill: INK })); };
-    const els = tiles.map(([a, b], i) => { const gg = el(g, 'g', { opacity: 0 }); el(gg, 'rect', { x: -26, y: -13, width: 52, height: 26, rx: 4, fill: i === tiles.length - 1 ? h : PAPER, stroke: INK, 'stroke-width': 1.5, 'fill-opacity': i === tiles.length - 1 ? .25 : 1 }); el(gg, 'line', { x1: 0, y1: -10, x2: 0, y2: 10, stroke: INK }); pip(gg, a, -13); pip(gg, b, 13); return gg; });
+    const pip = (gg, n, cx) => { const P = { 1: [[0, 0]], 2: [[-5, -5], [5, 5]], 3: [[-5, -5], [0, 0], [5, 5]], 5: [[-5, -5], [5, -5], [0, 0], [-5, 5], [5, 5]], 6: [[-5, -6], [5, -6], [-5, 0], [5, 0], [-5, 6], [5, 6]] }[n] || []; P.forEach(([x, y]) => el(gg, 'circle', { cx: cx + x, cy: y, r: 2, fill: C.line })); };
+    const els = tiles.map(([a, b]) => { const gg = el(g, 'g', { opacity: 0 }); el(gg, 'rect', { x: -24, y: -12, width: 48, height: 24, rx: 4, fill: '#fffaf0', ...S(1.5) }); el(gg, 'line', { x1: 0, y1: -9, x2: 0, y2: 9, stroke: C.line }); pip(gg, a, -12); pip(gg, b, 12); return gg; });
+    const H = el(g, 'g'); hand(H);
     return t => els.forEach((gg, i) => {
       const k = seg(t, .4 + i * 1.1, 1.1 + i * 1.1), out = seg(t, 8.3, 8.9);
-      const x = 300 - i * 52, y = 120 + (i % 2 ? 0 : 0);
-      set(gg, { opacity: k * (1 - out), transform: `translate(${x} ${lerp(y + 60, y, k)}) rotate(${(1 - k) * 25})` });
+      const x = 300 - i * 50, y = 128;
+      set(gg, { opacity: k * (1 - out), transform: `translate(${x} ${lerp(y + 80, y, k)}) rotate(${(1 - k) * 25})` });
+      if (k > 0 && k < 1) set(H, { transform: `translate(${x - 6} ${lerp(y + 80, y, k) + 4}) scale(1.4)`, opacity: 1 });
+      if (t > 7.2) set(H, { opacity: 0 });
     });
   } };
 
-/* المنقلة: sowing seeds one by one */
-P['n026'] = { dur: 10, steps: ['صفين حفر، وفي كل حفرة حصوات أو بذور', 'تلم حفرة وتوزع حباتها واحدة واحدة في اللي بعدها', 'آخر حباية لو وقعت عند الخصم وكمّلت عدد معين تاخدها', 'اللي يجمع حبات أكتر في مخزنه يكسب'],
-  build(g, h) {
-    el(g, 'rect', { x: 30, y: 60, width: 300, height: 120, rx: 60, fill: 'none', stroke: INK, 'stroke-width': 2 });
-    const pits = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 70 + i * 44, y = r ? 150 : 90; el(g, 'circle', { cx: x, cy: y, r: 17, fill: 'none', stroke: INK, 'stroke-width': 1.3 }); pits.push([x, y]); }
+P['n026'] = { dur: 10, steps: ['لوح فيه صفين حُفر، وفي كل حفرة حصوات', 'تلمّ حفرة وتوزّع حباتها واحدة واحدة في اللي بعدها', 'آخر حباية لو كمّلت عدد معين عند الخصم تاخدها', 'اللي يجمع حبات أكتر في مخزنه يكسب'],
+  build(g) {
+    cafe(g);
+    el(g, 'rect', { x: 26, y: 62, width: 308, height: 116, rx: 54, fill: '#8a5a33', ...S(2) });
+    const pits = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const x = 72 + i * 43, y = r ? 146 : 94; el(g, 'circle', { cx: x, cy: y, r: 17, fill: '#5e3a1f', ...S(1.2) }); pits.push([x, y]); }
     const order = [6, 7, 8, 9, 10, 11, 5, 4, 3, 2, 1, 0];
-    const seeds = []; for (let k = 0; k < 4; k++) seeds.push(el(g, 'circle', { r: 5, fill: h, stroke: INK, 'stroke-width': 1 }));
-    const still = []; order.slice(1).forEach((p, i) => { const [x, y] = pits[p]; for (let k = 0; k < 2; k++) still.push(el(g, 'circle', { cx: x - 5 + k * 10, cy: y + (k ? 4 : -4), r: 4.5, fill: MUTE })); });
+    order.slice(1).forEach(p => { const [x, y] = pits[p]; for (let k = 0; k < 3; k++) el(g, 'circle', { cx: x - 6 + k * 6, cy: y + (k % 2 ? 4 : -3), r: 4, fill: [C.white, C.ochre, '#9ec3d6'][k], ...S(.6) }); });
+    const seeds = [0, 1, 2, 3].map(k => el(g, 'circle', { r: 4.5, fill: [C.rose, C.white, C.ochre, '#9ec3d6'][k], ...S(.8) }));
+    const H = el(g, 'g'); hand(H);
     return t => {
       seeds.forEach((s, k) => {
         const a = 1.5 + k * 1.4, m = seg(t, a, a + 1), back = seg(t, 9.2, 9.8);
         const [x0, y0] = pits[order[0]], [x1, y1] = pits[order[k + 1]];
         const ox = [-6, 6, 0, -3][k], oy = [-5, -5, 6, 1][k];
-        set(s, { cx: lerp(lerp(x0 + ox, x1 + 7, m), x0 + ox, back), cy: lerp(lerp(y0 + oy, y1 - 8, m), y0 + oy, back) - Math.sin(Math.PI * m) * 22 });
+        const x = lerp(lerp(x0 + ox, x1 + 8, m), x0 + ox, back), y = lerp(lerp(y0 + oy, y1 - 8, m), y0 + oy, back) - Math.sin(Math.PI * m) * 22;
+        set(s, { cx: x, cy: y });
+        if (m > 0 && m < 1) set(H, { transform: `translate(${x - 4} ${y - 16}) scale(1.4)`, opacity: 1 });
       });
+      if (t < 1.4 || t > 7.6) set(H, { opacity: 0 });
     };
   } };
 
-/* الطاب: four palm sticks thrown */
-P['n025'] = { dur: 8, steps: ['أربع عصيان جريد، كل واحدة ليها وش وضهر', 'ترمي العصيان والوشوش اللي ظاهرة هي العدد', 'تحرك قطعتك على صفوف الحفر بالعدد ده', 'وتطارد قطع الخصم لحد ما تطلعها'],
-  build(g, h) {
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) el(g, 'circle', { cx: 60 + i * 30, cy: 160 + r * 22, r: 6, fill: 'none', stroke: INK, 'stroke-width': 1.1 });
-    const piece = el(g, 'circle', { cx: 60, cy: 182, r: 8, fill: h, stroke: INK, 'stroke-width': 1.5 });
-    const sticks = [0, 1, 2, 3].map(k => { const s = el(g, 'g'); const r = el(s, 'rect', { x: -40, y: -5, width: 80, height: 10, rx: 5, stroke: INK, 'stroke-width': 1.5 }); return { s, r }; });
-    const res = [1, 0, 1, 1];
+/* ---------- crafts ---------- */
+P['r0637'] = { dur: 8, steps: ['الطين بيتعجن ويتحط في نص الدولاب', 'الفخراني بيلف الدولاب برجله وإيديه بترفع الطين', 'القلة بتاخد شكلها، وتنشف في الشمس قبل الفرن'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#d9b98a' });
+    el(g, 'path', { d: 'M250 200 v-90 q40 -50 80 0 v90 z', fill: '#b5774a', ...S(1.6) }); el(g, 'path', { d: 'M275 200 v-40 q15 -18 30 0 v40 z', fill: '#4a2b1a' });
+    for (let i = 0; i < 4; i++) { const x = 20 + i * 30; el(g, 'path', { d: `M${x} 200 q-12 -6 -10 -24 q2 -14 8 -20 v-8 h8 v8 q6 6 8 20 q2 18 -10 24 z`, fill: '#c98656', ...S(1.2) }); }
+    el(g, 'rect', { x: -10, y: 200, width: 380, height: 60, fill: '#b98e5c' }); el(g, 'path', { d: 'M-10 200 H370', ...S(1.5) });
+    const P1 = person(g, { cloth: '#8c7a5c', s: 1.02, cap: C.white, mustache: true });
+    el(g, 'rect', { x: 150, y: 168, width: 8, height: 32, fill: C.wood2 });
+    const wheel = el(g, 'ellipse', { cx: 154, cy: 164, rx: 42, ry: 7, fill: C.wood, ...S(1.4) });
+    const marks = [0, 1, 2].map(() => el(g, 'line', { stroke: C.wood2, 'stroke-width': 2 }));
+    const pot = el(g, 'path', { fill: '#b9673c', ...S(1.5) });
+    const ring = [0, 1].map(() => el(g, 'path', { fill: 'none', stroke: '#8e4a28', 'stroke-width': 1, opacity: .6 }));
     return t => {
-      const fly = seg(t, .5, 2.4);
-      sticks.forEach(({ s, r }, k) => {
-        const x = lerp(180, 110 + k * 46, fly), y = lerp(150, 80, fly) - Math.sin(Math.PI * fly) * 60, rot = (1 - fly) * (300 + k * 80) + (k - 1.5) * 8;
-        set(s, { transform: `translate(${x} ${y}) rotate(${90 + rot})` });
-        const face = fly < 1 ? Math.floor(t * 9 + k) % 2 : res[k]; set(r, { fill: face ? h : PAPER });
-      });
-      const mv = seg(t, 3.4, 5.6), back = seg(t, 7.3, 7.9);
-      set(piece, { cx: lerp(lerp(60, 150, mv), 60, back), cy: 182 - Math.sin(Math.PI * ((mv * 3) % 1)) * 10 * (mv > 0 && mv < 1 ? 1 : 0) });
+      const k = seg(t, .6, 6.4), back = seg(t, 7.4, 8);
+      const H = lerp(18, 74, k) * (1 - back) + 18 * back, neck = lerp(20, 6, k), belly = lerp(22, 26, k), top = 158 - H;
+      set(pot, { d: `M${154 - 22} 158 C${154 - belly - 8} ${158 - H * .5} ${154 - neck - 4} ${top + H * .25} ${154 - neck} ${top} L${154 + neck} ${top} C${154 + neck + 4} ${top + H * .25} ${154 + belly + 8} ${158 - H * .5} ${154 + 22} 158 Z` });
+      ring.forEach((r, i) => { const y = 158 - H * (.3 + i * .3) + ((t * 24) % 6); set(r, { d: `M${154 - 20} ${y} Q154 ${y + 4} ${154 + 20} ${y}` }); });
+      marks.forEach((m, i) => { const a = t * 7 + i * 2.1, x = 154 + Math.cos(a) * 36; set(m, { x1: x, y1: 162, x2: x, y2: 166, opacity: Math.sin(a) > 0 ? 1 : .15 }); });
+      P1.pose({ x: 96, y: 200, lean: 26, lF: [-80, 90], lB: [-60 + Math.sin(t * 7) * 14, 80], aF: [-70, -40], aB: [-60, -50], head: 18 });
     };
   } };
 
-/* البلي: flick a marble to knock another out of the ring */
-P['r0564'] = { dur: 7, steps: ['ترسم دايرة في التراب وتحط البلي جواها', 'تقعد برا الخط وتنشن بصباعك', 'البلية اللي تخرج من الدايرة بتبقى بتاعتك'],
-  build(g, h) {
-    el(g, 'ellipse', { cx: 200, cy: 120, rx: 95, ry: 62, fill: 'none', stroke: INK, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
-    const others = [[190, 105], [225, 130], [170, 140], [215, 95]].map(([x, y], i) => el(g, 'circle', { cx: x, cy: y, r: 8, fill: ['#6a8fb5', '#d1a54a', '#8bb07a', '#c46d6d'][i], stroke: INK, 'stroke-width': 1.2 }));
-    const shooter = el(g, 'circle', { cx: 50, cy: 160, r: 9, fill: h, stroke: INK, 'stroke-width': 1.5 });
-    el(g, 'path', { d: 'M28 172 q10 -14 22 -8', fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' });
+P['r0515'] = { dur: 6, steps: ['عمود بيرتكز عليه دراع خشب طويل', 'في طرف الدراع دلو، وفي الطرف التاني تقل من الطين', 'الفلاح ينزّل الدلو للترعة، والتقل يرفعه مليان ويصبه في القناية'],
+  build(g) {
+    sky(g, '#bfdcea', '#f2e3bd', 'sks');
+    el(g, 'rect', { x: -10, y: 150, width: 380, height: 110, fill: '#7fa35a' });
+    el(g, 'path', { d: 'M-10 186 Q90 178 170 190 L170 260 L-10 260 Z', fill: '#6f9fbd', ...S(1.4) }); el(g, 'path', { d: 'M-10 170 H370', ...S(1.2) });
+    for (let i = 0; i < 4; i++) el(g, 'path', { d: `M${10 + i * 40} ${196 + i * 8} q10 -3 20 0`, fill: 'none', stroke: '#d7ecf5', 'stroke-width': 1.5 });
+    el(g, 'path', { d: 'M230 170 h140 v10 h-140z', fill: '#6f9fbd' });
+    palm(g, 330, 160);
+    el(g, 'line', { x1: 200, y1: 176, x2: 200, y2: 90, stroke: C.wood2, 'stroke-width': 7 });
+    const beam = el(g, 'g'); el(beam, 'line', { x1: -120, y1: 0, x2: 70, y2: 0, stroke: C.wood, 'stroke-width': 5, 'stroke-linecap': 'round' }); el(beam, 'circle', { cx: 74, cy: 4, r: 15, fill: '#8a5a33', ...S(1.4) });
+    const rope = el(g, 'line', { stroke: C.line, 'stroke-width': 1.2 }), bucket = el(g, 'path', { fill: '#7a8a96', ...S(1.4) });
+    const F = person(g, { cloth: '#5b6e8a', s: 1, turban: true });
+    const pour = el(g, 'path', { fill: 'none', stroke: '#6f9fbd', 'stroke-width': 4, 'stroke-linecap': 'round' });
     return t => {
-      const a = seg(t, 1, 2.2), b = seg(t, 2.2, 3.4), back = seg(t, 6.2, 6.8);
-      set(shooter, { cx: lerp(lerp(50, 178, a), 50, back), cy: lerp(lerp(160, 132, a), 160, back) });
-      set(others[2], { cx: lerp(lerp(170, 120, b), 170, back), cy: lerp(lerp(140, 200, b), 140, back) });
+      const k = (1 - Math.cos(t / 6 * Math.PI * 2)) / 2, ang = lerp(-26, 22, k);
+      set(beam, { transform: `translate(200 90) rotate(${ang})` });
+      const r = ang * Math.PI / 180, ex = 200 - 120 * Math.cos(r), ey = 90 - 120 * Math.sin(r);
+      set(rope, { x1: ex, y1: ey, x2: ex, y2: ey + 42 }); set(bucket, { d: `M${ex - 11} ${ey + 42} h22 l-4 18 h-14 z` });
+      F.pose({ x: ex - 22, y: 168, lean: 10 - k * 6, aF: [-150 + k * 60, -10], aB: [-140 + k * 60, -20], head: -10 + k * 20 });
+      set(pour, { d: k < .15 ? `M${ex + 8} ${ey + 60} q6 14 2 26` : '' });
     };
   } };
 
-/* الحجلة / أولى: throw the stone, hop on one foot */
-P['r0562'] = { dur: 9, steps: ['مربعات بالطباشير متنمّرة على الأرض', 'ترمي الحجر في المربع اللي عليه الدور', 'تحجل على رجل واحدة من غير ما تدوس الخط ولا مربع الحجر', 'ترجع تلم الحجر وانت لسه على رجل واحدة'],
-  build(g, h) {
-    const cells = [[160, 200], [160, 170], [145, 140], [175, 140], [160, 110], [145, 80], [175, 80], [160, 50]];
-    cells.forEach(([x, y], i) => { el(g, 'rect', { x: x - 15, y: y - 15, width: 30, height: 30, fill: 'none', stroke: INK, 'stroke-width': 1.4 }); el(g, 'text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 11, fill: MUTE }).textContent = ar(i + 1); });
-    const stone = el(g, 'rect', { width: 10, height: 8, rx: 3, fill: INK });
-    const foot = el(g, 'ellipse', { rx: 6, ry: 9, fill: h });
-    const trail = []; for (let k = 0; k < 6; k++) trail.push(el(g, 'ellipse', { rx: 5, ry: 8, fill: h, opacity: 0 }));
-    const path = [[160, 228], [160, 200], [160, 170], [145, 140], [160, 110], [145, 80], [160, 50]];
+P['r0642'] = { dur: 7, steps: ['عجينة سايلة في كوز نحاس مخرّم', 'الصنايعي بيلف الكوز فوق صينية نحاس سخنة', 'الخيوط بتستوي في ثواني ويلمّها بإيده'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#e6cfa5' });
+    el(g, 'path', { d: 'M40 230 L60 170 h240 l20 60 z', fill: '#7b512e', ...S(1.6) });
+    el(g, 'ellipse', { cx: 180, cy: 160, rx: 140, ry: 44, fill: '#d6974f', ...S(2) });
+    el(g, 'ellipse', { cx: 180, cy: 160, rx: 128, ry: 38, fill: '#e0a861', opacity: .8 });
+    for (let i = 0; i < 6; i++) el(g, 'path', { d: `M${120 + i * 24} 214 q-6 -10 0 -20 q6 -10 0 -20`, fill: 'none', stroke: '#f2b05a', 'stroke-width': 2, opacity: .5 });
+    const trail = el(g, 'path', { fill: 'none', stroke: '#fbf3dc', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .95 });
+    const cup = el(g, 'g'); el(cup, 'path', { d: 'M-14 -26 L14 -26 L9 0 L-9 0 Z', fill: '#c27a3c', ...S(1.5) });
+    const strands = [0, 1, 2, 3].map(() => el(g, 'line', { stroke: '#fbf3dc', 'stroke-width': 1.4 }));
+    const Hn = el(g, 'g'); hand(Hn, C.skin2);
     return t => {
-      const th = seg(t, .4, 1.4); const sx = 250, sy = 210;
-      set(stone, { x: lerp(sx, 170, th) - 5, y: lerp(sy, 140, th) - 4 - Math.sin(Math.PI * th) * 50 });
-      const hp = seg(t, 2, 7.5) * (path.length - 1), i = Math.min(Math.floor(hp), path.length - 2), f = hp - i;
-      const [x0, y0] = path[i], [x1, y1] = path[i + 1];
-      set(foot, { cx: lerp(x0, x1, ease(f)), cy: lerp(y0, y1, ease(f)), ry: 9 + Math.sin(Math.PI * f) * 3 });
-      trail.forEach((e, k) => { const [x, y] = path[k + 1]; set(e, { cx: x, cy: y, opacity: hp > k + 1 ? .22 * (1 - seg(t, 8.3, 8.9)) : 0 }); });
-    };
-  } };
-P['r0573'] = P['r0562'];
-
-/* نط الحبل: the rope turns, the jumper jumps on time */
-P['r0563'] = { dur: 4, steps: ['اتنين ماسكين طرفين الحبل وبيلفّوه', 'اللي بتنط بتدخل وتنط كل ما الحبل يعدّي تحت رجليها', 'والكل بيعد في أغنية لحد ما حد يغلط'],
-  build(g, h) {
-    el(g, 'line', { x1: 20, y1: 200, x2: 340, y2: 200, stroke: INK, 'stroke-width': 1.5 });
-    const turner = x => { el(g, 'circle', { cx: x, cy: 120, r: 10, fill: INK }); el(g, 'line', { x1: x, y1: 130, x2: x, y2: 175, stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round' }); el(g, 'line', { x1: x, y1: 175, x2: x - 8, y2: 199, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }); el(g, 'line', { x1: x, y1: 175, x2: x + 8, y2: 199, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }); };
-    turner(60); turner(300);
-    const rope = el(g, 'path', { fill: 'none', stroke: h, 'stroke-width': 3, 'stroke-linecap': 'round' });
-    const j = el(g, 'g'); el(j, 'circle', { cx: 0, cy: -70, r: 10, fill: h }); el(j, 'line', { x1: 0, y1: -60, x2: 0, y2: -25, stroke: h, 'stroke-width': 5, 'stroke-linecap': 'round' });
-    const l1 = el(j, 'line', { stroke: h, 'stroke-width': 4, 'stroke-linecap': 'round' }), l2 = el(j, 'line', { stroke: h, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const cnt = el(g, 'text', { x: 180, y: 40, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: INK });
-    return t => {
-      const a = (t / 1) * Math.PI * 2, depth = Math.cos(a), lift = Math.sin(a);
-      const midY = 150 - lift * 95;
-      set(rope, { d: `M72 150 Q180 ${midY + (midY - 150) * .9} 288 150`, opacity: depth < 0 ? .45 : 1 });
-      const hgt = Math.max(0, -Math.sin(a)) * 28; // jump when rope is low
-      set(j, { transform: `translate(180 ${200 - hgt})` });
-      set(l1, { x1: 0, y1: -25, x2: -7, y2: hgt > 4 ? -6 : 0 }); set(l2, { x1: 0, y1: -25, x2: 7, y2: hgt > 4 ? -6 : 0 });
-      cnt.textContent = ar(1 + Math.floor(t) % 4);
-    };
-  } };
-
-/* الطيارة الورق */
-P['r0565'] = { dur: 6, steps: ['بوص خفيف على شكل صليب أو سداسي ومغطى بورق ملون', 'ديل طويل من ورق أو قماش بيوازنها', 'تجري بيها عكس الريح وتسيب الخيط شوية شوية'],
-  build(g, h) {
-    const str = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 1 });
-    const k = el(g, 'g'); el(k, 'path', { d: 'M0 -34 L24 0 L0 34 L-24 0 Z', fill: h, stroke: INK, 'stroke-width': 1.5 }); el(k, 'line', { x1: 0, y1: -34, x2: 0, y2: 34, stroke: INK }); el(k, 'line', { x1: -24, y1: 0, x2: 24, y2: 0, stroke: INK });
-    const tail = el(g, 'path', { fill: 'none', stroke: h, 'stroke-width': 2.5, 'stroke-linecap': 'round' });
-    const bows = [0, 1, 2, 3].map(() => el(g, 'path', { fill: INK }));
-    el(g, 'line', { x1: 20, y1: 220, x2: 120, y2: 220, stroke: INK, 'stroke-width': 1.5 });
-    el(g, 'circle', { cx: 60, cy: 172, r: 8, fill: INK }); el(g, 'line', { x1: 60, y1: 180, x2: 60, y2: 205, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    el(g, 'line', { x1: 60, y1: 205, x2: 52, y2: 220, stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' }); el(g, 'line', { x1: 60, y1: 205, x2: 68, y2: 220, stroke: INK, 'stroke-width': 3.5, 'stroke-linecap': 'round' });
-    el(g, 'line', { x1: 60, y1: 186, x2: 74, y2: 176, stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round' });
-    return t => {
-      const kx = 255 + Math.sin(t * 1.05) * 22, ky = 70 + Math.sin(t * 1.7) * 10, rot = Math.sin(t * 1.3) * 12;
-      set(k, { transform: `translate(${kx} ${ky}) rotate(${rot})` });
-      set(str, { d: `M74 176 Q${(74 + kx) / 2} ${(176 + ky) / 2 + 40} ${kx} ${ky + 10}` });
-      let d = `M${kx} ${ky + 34}`, pts = [];
-      for (let i = 1; i <= 8; i++) { const x = kx - i * 6 + Math.sin(t * 4 - i * .8) * 9, y = ky + 34 + i * 14; d += ` L${x} ${y}`; pts.push([x, y]); }
-      set(tail, { d });
-      bows.forEach((b, i) => { const [x, y] = pts[i * 2 + 1]; set(b, { d: `M${x - 6} ${y - 3} L${x} ${y} L${x - 6} ${y + 3} Z M${x + 6} ${y - 3} L${x} ${y} L${x + 6} ${y + 3} Z` }); });
-    };
-  } };
-
-/* النحلة: thrown with the string, it spins and wobbles */
-P['r0571'] = { dur: 6, steps: ['تلف الخيط على النحلة من تحت لفوق', 'ترميها وتشد الخيط مرة واحدة', 'تفضل تلف على سنّها وتتهز لحد ما تقع'],
-  build(g, h) {
-    el(g, 'ellipse', { cx: 180, cy: 200, rx: 120, ry: 12, fill: MUTE, opacity: .35 });
-    const top = el(g, 'g'); const body = el(top, 'path', { d: 'M-26 -40 Q0 -58 26 -40 L4 -2 Q0 4 -4 -2 Z', fill: h, stroke: INK, 'stroke-width': 1.5 });
-    const bands = [0, 1, 2].map(i => el(top, 'path', { fill: 'none', stroke: INK, 'stroke-width': 1.2 }));
-    el(top, 'rect', { x: -3, y: -64, width: 6, height: 12, rx: 2, fill: INK });
-    const string = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' });
-    return t => {
-      const th = seg(t, 0, .9), spin = t * 18, decay = seg(t, 4, 5.8);
-      const wob = Math.sin(t * 6) * (4 + decay * 18), x = lerp(80, 180 + Math.sin(t * 1.2) * 20, th), y = lerp(120, 198, th);
-      set(top, { transform: `translate(${x} ${y}) rotate(${wob + decay * 65})` });
-      bands.forEach((b, i) => { const o = Math.sin(spin + i * 2.1) * 18; set(b, { d: `M${o - 8} ${-46 + i * 10} Q${o} ${-40 + i * 10} ${o + 8} ${-46 + i * 10}`, opacity: Math.cos(spin + i * 2.1) > 0 ? 1 : .2 }); });
-      set(string, { d: `M40 100 Q${lerp(60, 120, th)} ${lerp(110, 150, th)} ${x - 10} ${y - 40}`, opacity: 1 - seg(t, 1, 1.6) });
-    };
-  } };
-
-/* الطوق: a hoop rolled with a stick */
-P['r0570'] = { dur: 6, steps: ['طوق حديد أو عجلة قديمة', 'تزقه بسلك معكوف أو عصاية وانت بتجري وراه', 'المهارة إنه يفضل واقف ومايقعش'],
-  build(g, h) {
-    el(g, 'line', { x1: 0, y1: 200, x2: 360, y2: 200, stroke: INK, 'stroke-width': 1.5 });
-    const hoop = el(g, 'g'); el(hoop, 'circle', { r: 36, fill: 'none', stroke: h, 'stroke-width': 5 }); const sp = el(hoop, 'line', { x1: -36, y1: 0, x2: 36, y2: 0, stroke: h, 'stroke-width': 1.5, opacity: .5 });
-    const stick = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 2.5, 'stroke-linecap': 'round' });
-    return t => {
-      const x = -40 + ((t / 6) * 440);
-      set(hoop, { transform: `translate(${x} 164) rotate(${x * 1.6})` });
-      set(stick, { d: `M${x - 85} 120 L${x - 34} 168 l4 -6` });
-    };
-  } };
-
-/* شد الحبل */
-P['n028'] = { dur: 7, steps: ['فريقين على طرفين حبل وفي النص علامة', 'كل فريق بيشد ناحيته', 'الفريق اللي يعدّي العلامة ناحيته خط النص يكسب'],
-  build(g, h) {
-    el(g, 'line', { x1: 180, y1: 60, x2: 180, y2: 190, stroke: INK, 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
-    const grp = el(g, 'g');
-    el(grp, 'line', { x1: 30, y1: 125, x2: 330, y2: 125, stroke: INK, 'stroke-width': 3 });
-    el(grp, 'rect', { x: 175, y: 112, width: 10, height: 26, fill: h });
-    [50, 85, 120].forEach(x => person(grp, x, 125, INK, 10)); [240, 275, 310].forEach(x => person(grp, x, 125, h, 10));
-    return t => { const k = Math.sin(t * 2.2) * 8 * (1 - seg(t, 4, 5)) + seg(t, 4, 5.6) * 46 * (1 - seg(t, 6.4, 6.9)); set(grp, { transform: `translate(${k} 0)` }); };
-  } };
-
-/* السبع طوبات */
-P['r0572'] = { dur: 9, steps: ['سبع طوبات أو حجارة فوق بعض', 'الفريق الأول يرمي الكورة ويوقعها', 'يحاول يبنيها تاني قبل ما الفريق التاني يحدفه بالكورة'],
-  build(g, h) {
-    el(g, 'line', { x1: 0, y1: 200, x2: 360, y2: 200, stroke: INK, 'stroke-width': 1.5 });
-    const st = []; for (let i = 0; i < 7; i++) st.push(el(g, 'rect', { width: 34 - i * 2.5, height: 13, rx: 3, fill: i % 2 ? h : PAPER, stroke: INK, 'stroke-width': 1.4 }));
-    const ball = el(g, 'circle', { r: 9, fill: INK });
-    const scat = [[-70, 0], [-40, 0], [50, 0], [80, 0], [-20, 0], [30, 0], [110, 0]];
-    return t => {
-      const hit = seg(t, .6, 1.6), fall = seg(t, 1.6, 2.6), build = seg(t, 4.5, 7.5), done = seg(t, 8.4, 8.9);
-      set(ball, { cx: lerp(20, 200, hit) + fall * 120, cy: lerp(110, 150, hit) - Math.sin(Math.PI * hit) * 30 + fall * 40, opacity: 1 - done });
-      st.forEach((r, i) => {
-        const w = 34 - i * 2.5, sx = 200 - w / 2, sy = 187 - i * 13;
-        const rb = ease(build * 7 - i), dx = scat[i][0], dy = 187 - sy;
-        const f = fall * (1 - rb);
-        set(r, { x: sx + dx * f, y: sy + dy * f, transform: `rotate(${f * (i % 2 ? 40 : -30)} ${sx + w / 2 + dx * f} ${sy + 6 + dy * f})` });
-      });
-    };
-  } };
-
-/* الاستغماية */
-P['r0561'] = { dur: 9, steps: ['واحد يغمّض عينه عند الحيطة ويعد', 'الباقيين يستخبوا ورا أي حاجة', 'يدوّر عليهم، وأول واحد يتمسك عليه الدور'],
-  build(g, h) {
-    el(g, 'rect', { x: 20, y: 40, width: 14, height: 160, fill: MUTE });
-    const seeker = person(g, 56, 120, h, 11);
-    const hides = [[180, 70], [260, 160], [300, 80]];
-    hides.forEach(([x, y]) => el(g, 'rect', { x: x - 22, y: y - 22, width: 44, height: 44, rx: 8, fill: 'none', stroke: INK, 'stroke-width': 1.5 }));
-    const kids = hides.map(([x, y]) => person(g, 90, 120, INK, 8));
-    const cnt = el(g, 'text', { x: 70, y: 70, 'font-size': 18, 'font-weight': 700, fill: INK });
-    return t => {
-      cnt.textContent = t < 3.2 ? ar(1 + Math.floor(t * 3)) : '';
-      kids.forEach((k, i) => { const m = seg(t, .4 + i * .3, 2.4 + i * .3), [x, y] = hides[i]; const tx = lerp(90, x + 30, m), ty = lerp(120, y, m); const found = i === 1 ? seg(t, 6.2, 6.8) : 0; set(k, { transform: `translate(${tx - found * 30} ${ty})` }); });
-      const s = seg(t, 3.6, 6), back = seg(t, 8.2, 8.9); set(seeker, { transform: `translate(${lerp(lerp(56, 220, s), 56, back)} ${lerp(lerp(120, 160, s), 120, back)})` });
-    };
-  } };
-
-/* التحطيب: two players circle, sticks meet */
-P['u02'] = { dur: 8, steps: ['اتنين قصاد بعض بالنبوت على صوت المزمار', 'بيلفوا في دايرة ويقرأوا حركة بعض', 'الضربة بتتصد بالعصاية، واللمس من غير أذى', 'شرف اللعبة في احترام الخصم'],
-  build(g, h) {
-    el(g, 'circle', { cx: 180, cy: 120, r: 82, fill: 'none', stroke: MUTE, 'stroke-width': 1.2, 'stroke-dasharray': '4 5' });
-    const a = person(g, 0, 0, INK, 11), b = person(g, 0, 0, h, 11);
-    const sa = el(g, 'line', { stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }), sb = el(g, 'line', { stroke: h, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const spark = el(g, 'circle', { r: 0, fill: 'none', stroke: INK, 'stroke-width': 1.5 });
-    return t => {
-      const ang = t * .8, R = 56 - Math.max(0, Math.sin(t * 1.6)) * 22;
-      const ax = 180 + Math.cos(ang) * R, ay = 120 + Math.sin(ang) * R, bx = 180 - Math.cos(ang) * R, by = 120 - Math.sin(ang) * R;
-      set(a, { transform: `translate(${ax} ${ay})` }); set(b, { transform: `translate(${bx} ${by})` });
-      const clash = Math.max(0, Math.sin(t * 1.6)) ** 6, mx = 180, my = 120;
-      const ta = [lerp(ax + (by - ay) * .35, mx, clash), lerp(ay - (bx - ax) * .35, my, clash)], tb = [lerp(bx - (by - ay) * .35, mx, clash), lerp(by + (bx - ax) * .35, my, clash)];
-      set(sa, { x1: ax, y1: ay, x2: ta[0], y2: ta[1] }); set(sb, { x1: bx, y1: by, x2: tb[0], y2: tb[1] });
-      set(spark, { cx: mx, cy: my, r: clash > .5 ? 10 + (1 - clash) * 30 : 0, opacity: clash });
-    };
-  } };
-
-/* التنورة: layered skirt spinning */
-P['r0535'] = { dur: 6, steps: ['الراقص بيلف حوالين نفسه في اتجاه واحد', 'التنورة الملونة بتترفع مع اللف وتعمل دواير', 'بيرفع طبقات منها ويحركها فوق راسه'],
-  build(g, h) {
-    const cols = [h, '#d1a54a', '#2f4a8a', '#1f7a6c', '#b4532a'];
-    const layers = cols.map((c, i) => el(g, 'ellipse', { cx: 180, fill: c, stroke: INK, 'stroke-width': 1, opacity: .92 }));
-    const body = el(g, 'g'); el(body, 'rect', { x: -9, y: -80, width: 18, height: 60, rx: 8, fill: INK }); el(body, 'circle', { cx: 0, cy: -92, r: 11, fill: INK });
-    const arms = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    return t => {
-      const lift = seg(t, 0, 2) * (1 - seg(t, 5.3, 6));
-      layers.forEach((l, i) => { const k = (layers.length - i) ; set(l, { cy: 175 - i * 8 - lift * i * 10, rx: 28 + k * 14 * (.4 + lift * .6) + Math.sin(t * 9 + i) * 3, ry: 8 + k * 2 + lift * 6 }); });
-      set(body, { transform: `translate(180 ${160 - lift * 6})` });
-      const s = Math.sin(t * 9); set(arms, { d: `M${180 - 30 - s * 6} ${100 - lift * 30} L180 ${100} L${180 + 30 + s * 6} ${100 - lift * 30}` });
-    };
-  } };
-
-/* الكراسي الموسيقية */
-P['n032'] = { dur: 8, steps: ['كراسي في دايرة أقل من عدد اللاعبين بكرسي', 'الكل بيلف حواليها والمزيكا شغالة', 'أول ما المزيكا تقف كل واحد يقعد، واللي يفضل واقف يخرج'],
-  build(g, h) {
-    const N = 4; const ch = [];
-    for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2 + Math.PI / 4, x = 180 + Math.cos(a) * 40, y = 120 + Math.sin(a) * 40; ch.push([x, y]); el(g, 'rect', { x: x - 11, y: y - 11, width: 22, height: 22, rx: 3, fill: PAPER, stroke: INK, 'stroke-width': 1.5 }); }
-    const ps = []; for (let i = 0; i < N + 1; i++) ps.push(person(g, 0, 0, i === N ? h : INK, 9));
-    const note = el(g, 'text', { x: 300, y: 50, 'font-size': 26, fill: INK }); note.textContent = '♪';
-    return t => {
-      const stop = seg(t, 4, 4.8), out = seg(t, 5.5, 6.5), reset = seg(t, 7.4, 8);
-      set(note, { opacity: t < 4 || t > 7.4 ? .5 + .5 * Math.sin(t * 8) : 0 });
-      ps.forEach((p, i) => {
-        const a = (i / (N + 1)) * Math.PI * 2 + Math.min(t, 4) * 1.1;
-        let x = 180 + Math.cos(a) * 85, y = 120 + Math.sin(a) * 85;
-        if (i < N) { const [cx, cy] = ch[i]; x = lerp(x, cx, stop * (1 - reset)); y = lerp(y, cy, stop * (1 - reset)); }
-        else { x = lerp(x, 330, out * (1 - reset)); y = lerp(y, 210, out * (1 - reset)); }
-        set(p, { transform: `translate(${x} ${y})` });
-      });
-    };
-  } };
-
-/* الساقية: the buffalo walks the circle, the wheel lifts water */
-P['r0514'] = { dur: 8, steps: ['جاموسة أو بقرة معصوبة العينين بتلف في دايرة', 'الترس الأفقي بيلف الترس الرأسي', 'القواديس على العجلة بتغرف المية وتصبها في المجرى'],
-  build(g, h) {
-    el(g, 'ellipse', { cx: 120, cy: 120, rx: 80, ry: 80, fill: 'none', stroke: MUTE, 'stroke-dasharray': '4 5' });
-    const arm = el(g, 'line', { stroke: INK, 'stroke-width': 3 });
-    const ox = person(g, 0, 0, INK, 13);
-    el(g, 'circle', { cx: 120, cy: 120, r: 14, fill: 'none', stroke: INK, 'stroke-width': 2 });
-    const wheel = el(g, 'g'); el(wheel, 'circle', { r: 46, fill: 'none', stroke: INK, 'stroke-width': 2 });
-    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; el(wheel, 'rect', { x: Math.cos(a) * 46 - 5, y: Math.sin(a) * 46 - 5, width: 10, height: 10, rx: 2, fill: h, stroke: INK }); }
-    el(g, 'rect', { x: 250, y: 190, width: 90, height: 30, fill: '#9ec3d6', opacity: .5 });
-    el(g, 'path', { d: 'M296 98 h56', stroke: '#6a9fb8', 'stroke-width': 6, 'stroke-linecap': 'round' });
-    const drops = [0, 1, 2].map(() => el(g, 'circle', { r: 3, fill: '#6a9fb8' }));
-    return t => {
-      const a = t / 8 * Math.PI * 2, x = 120 + Math.cos(a) * 80, y = 120 + Math.sin(a) * 80;
-      set(ox, { transform: `translate(${x} ${y})` }); set(arm, { x1: 120, y1: 120, x2: x, y2: y });
-      set(wheel, { transform: `translate(290 150) rotate(${-t * 45})` });
-      drops.forEach((d, i) => { const k = ((t * 1.5 + i / 3) % 1); set(d, { cx: 300 + k * 50, cy: 95, opacity: 1 - k }); });
-    };
-  } };
-
-/* الشادوف */
-P['r0515'] = { dur: 6, steps: ['عمود بيرتكز عليه دراع طويل', 'في طرف الدراع دلو، وفي الطرف التاني تقل من الطين', 'الفلاح ينزّل الدلو للترعة، والتقل يرفعه لوحده'],
-  build(g, h) {
-    el(g, 'rect', { x: 20, y: 175, width: 150, height: 45, fill: '#9ec3d6', opacity: .5 });
-    el(g, 'line', { x1: 210, y1: 210, x2: 210, y2: 95, stroke: INK, 'stroke-width': 5 });
-    el(g, 'line', { x1: 0, y1: 175, x2: 360, y2: 175, stroke: INK, 'stroke-width': 1 });
-    const beam = el(g, 'g'); el(beam, 'line', { x1: -120, y1: 0, x2: 70, y2: 0, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }); el(beam, 'circle', { cx: 70, cy: 0, r: 15, fill: '#8a6a4a', stroke: INK });
-    const rope = el(g, 'line', { stroke: INK, 'stroke-width': 1.2 }); const bucket = el(g, 'path', { fill: h, stroke: INK, 'stroke-width': 1.5 });
-    return t => {
-      const k = (1 - Math.cos(t / 6 * Math.PI * 2)) / 2, ang = lerp(-28, 22, k);
-      set(beam, { transform: `translate(210 95) rotate(${ang})` });
-      const r = ang * Math.PI / 180, ex = 210 - 120 * Math.cos(r), ey = 95 - 120 * Math.sin(r);
-      set(rope, { x1: ex, y1: ey, x2: ex, y2: ey + 50 }); set(bucket, { d: `M${ex - 12} ${ey + 50} h24 l-4 20 h-16 z` });
-    };
-  } };
-
-
-/* الفخراني: the wheel turns, the clay rises into a qulla */
-P['r0637'] = { dur: 8, steps: ['الطين بيتعجن ويتحط في نص الدولاب', 'الفخراني بيلف الدولاب برجله', 'إيديه بتفتح الطين وترفعه لحد ما ياخد شكله', 'القلة بتنشف في الشمس وبعدين تدخل الفرن'],
-  build(g, h) {
-    el(g, 'ellipse', { cx: 180, cy: 200, rx: 70, ry: 12, fill: MUTE, opacity: .5 });
-    const wheel = el(g, 'ellipse', { cx: 180, cy: 186, rx: 62, ry: 10, fill: PAPER, stroke: INK, 'stroke-width': 1.5 });
-    const marks = [0, 1, 2, 3].map(() => el(g, 'line', { stroke: INK, 'stroke-width': 1.2 }));
-    const pot = el(g, 'path', { fill: h, stroke: INK, 'stroke-width': 1.5 });
-    const rings = [0, 1, 2].map(() => el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': .8, opacity: .5 }));
-    const hl = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round' }), hr = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round' });
-    return t => {
-      const k = seg(t, .8, 6.2), back = seg(t, 7.4, 8);
-      const H = lerp(26, 120, k) * (1 - back) + 26 * back, neck = lerp(30, 9, k), belly = lerp(34, 40, k);
-      const top = 182 - H;
-      set(pot, { d: `M${180 - 34} 182 C${180 - belly - 10} ${182 - H * .5} ${180 - neck - 6} ${top + H * .25} ${180 - neck} ${top} L${180 + neck} ${top} C${180 + neck + 6} ${top + H * .25} ${180 + belly + 10} ${182 - H * .5} ${180 + 34} 182 Z` });
-      rings.forEach((r, i) => { const y = 182 - H * (.25 + i * .22) + ((t * 30) % 8); set(r, { d: `M${180 - 30} ${y} Q180 ${y + 5} ${180 + 30} ${y}` }); });
-      marks.forEach((m, i) => { const a = t * 6 + i * Math.PI / 2, x = 180 + Math.cos(a) * 55, y = 186 + Math.sin(a) * 8; set(m, { x1: x, y1: y - 2, x2: x, y2: y + 2, opacity: Math.sin(a) > 0 ? 1 : .2 }); });
-      const hy = top + H * .35 + Math.sin(t * 2) * 6; set(hl, { d: `M${180 - 95} ${hy + 40} Q${180 - 70} ${hy} ${180 - belly - 4} ${hy + 6}` }); set(hr, { d: `M${180 + 95} ${hy + 40} Q${180 + 70} ${hy} ${180 + belly + 4} ${hy + 6}` });
-    };
-  } };
-
-/* النول: the shuttle crosses, the cloth grows */
-P['u04'] = { dur: 6, steps: ['خيوط السدى مشدودة بالطول على النول', 'النساج بيرفع نص الخيوط بالدوّاسة', 'المكوك بيعدّي بخيط اللحمة بالعرض', 'المشط بيدق الخيط مكانه، وصف ورا صف القماش بيطول'],
-  build(g, h) {
-    for (let i = 0; i < 15; i++) el(g, 'line', { x1: 80 + i * 14, y1: 30, x2: 80 + i * 14, y2: 210, stroke: INK, 'stroke-width': .9 });
-    el(g, 'rect', { x: 70, y: 22, width: 220, height: 8, fill: INK }); el(g, 'rect', { x: 70, y: 210, width: 220, height: 8, fill: INK });
-    const rows = []; for (let r = 0; r < 12; r++) rows.push(el(g, 'rect', { x: 74, width: 212, height: 7, fill: r % 4 < 2 ? h : '#d1a54a', opacity: 0 }));
-    const beat = el(g, 'rect', { x: 66, width: 228, height: 5, rx: 2, fill: '#8a6a4a' });
-    const shuttle = el(g, 'path', { fill: '#8a6a4a', stroke: INK, 'stroke-width': 1 });
-    return t => {
-      const pass = (t % 1.5) / 1.5, n = Math.floor(t / 1.5) + 8 * 0, row = Math.floor(t / 1.5);
-      rows.forEach((r, i) => { const vis = i < 6 + row; set(r, { y: 202 - i * 8, opacity: vis ? 1 : 0 }); });
-      const y = 202 - (6 + row) * 8 + 3, dir = row % 2 ? -1 : 1, x = dir > 0 ? lerp(40, 320, ease(pass)) : lerp(320, 40, ease(pass));
-      set(shuttle, { d: `M${x - 24} ${y} Q${x} ${y - 8} ${x + 24} ${y} Q${x} ${y + 8} ${x - 24} ${y} Z` });
-      set(beat, { y: y - 14 + Math.max(0, Math.sin(pass * Math.PI * 2 - 1)) * 10 });
-    };
-  } };
-
-/* الكنافة البلدي: threads poured on the hot round tray */
-P['r0642'] = { dur: 7, steps: ['عجينة سايلة في كوز مخرّم', 'الصنايعي بيلف الكوز فوق صينية نحاس سخنة', 'الخيوط بتستوي في ثواني ويلمّها بإيده'],
-  build(g, h) {
-    el(g, 'ellipse', { cx: 180, cy: 160, rx: 130, ry: 44, fill: '#c9a46a', stroke: INK, 'stroke-width': 2 });
-    el(g, 'ellipse', { cx: 180, cy: 160, rx: 118, ry: 38, fill: 'none', stroke: INK, 'stroke-width': .8, opacity: .4 });
-    const trail = el(g, 'path', { fill: 'none', stroke: '#f3e3c3', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: .95 });
-    const cup = el(g, 'g'); el(cup, 'path', { d: 'M-16 -30 L16 -30 L10 0 L-10 0 Z', fill: h, stroke: INK, 'stroke-width': 1.5 });
-    const strands = [0, 1, 2, 3].map(i => el(g, 'line', { stroke: '#f3e3c3', 'stroke-width': 1.5 }));
-    return t => {
-      const k = seg(t, .3, 5.8), clear = seg(t, 6.3, 6.9), pts = [];
-      for (let i = 0; i <= 80 * k; i++) { const a = i / 80 * Math.PI * 2 * 3.2, r = 1 - i / 80 * .85; pts.push([180 + Math.cos(a) * 110 * r, 160 + Math.sin(a) * 36 * r]); }
+      const k = seg(t, .3, 5.6), clear = seg(t, 6, 6.8), pts = [];
+      for (let i = 0; i <= 90 * k; i++) { const a = i / 90 * Math.PI * 2 * 3.4, r = 1 - i / 90 * .82; pts.push([180 + Math.cos(a) * 118 * r, 160 + Math.sin(a) * 36 * r]); }
       set(trail, { d: pts.length ? 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L') : '', opacity: 1 - clear });
-      const [cx, cy] = pts.length ? pts[pts.length - 1] : [290, 160];
-      set(cup, { transform: `translate(${cx} ${cy - 70})` });
-      strands.forEach((s, i) => set(s, { x1: cx - 6 + i * 4, y1: cy - 70, x2: cx - 6 + i * 4, y2: cy, opacity: k > 0 && k < 1 ? 1 : 0 }));
+      const [cx, cy] = pts.length ? pts[pts.length - 1] : [298, 160];
+      set(cup, { transform: `translate(${cx} ${cy - 66})` }); set(Hn, { transform: `translate(${cx - 2} ${cy - 96}) scale(1.3)` });
+      strands.forEach((s, i) => set(s, { x1: cx - 6 + i * 4, y1: cy - 66, x2: cx - 6 + i * 4, y2: cy, opacity: k > 0 && k < 1 ? 1 : 0 }));
     };
   } };
 
-/* الطرق على النحاس */
-P['r0921'] = { dur: 4, steps: ['الصينية متثبتة على قالب من الزفت', 'النقاش بيرسم الزخرفة', 'وبالقلم والشاكوش بيطرقها نقطة نقطة'],
-  build(g, h) {
-    el(g, 'circle', { cx: 170, cy: 130, r: 86, fill: '#d9a066', stroke: INK, 'stroke-width': 2 });
-    el(g, 'circle', { cx: 170, cy: 130, r: 70, fill: 'none', stroke: INK, 'stroke-width': .8, opacity: .5 });
-    const dots = []; for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2; dots.push(el(g, 'circle', { cx: 170 + Math.cos(a) * 58, cy: 130 + Math.sin(a) * 58, r: 2.2, fill: INK, opacity: 0 })); }
-    const star = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': 1.2 });
-    let d = ''; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, b = a + Math.PI / 8; d += `${i ? 'L' : 'M'}${170 + Math.cos(a) * 40} ${130 + Math.sin(a) * 40} L${170 + Math.cos(b) * 18} ${130 + Math.sin(b) * 18} `; } set(star, { d: d + 'Z' });
-    const chisel = el(g, 'line', { stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' });
-    const ham = el(g, 'g'); el(ham, 'rect', { x: -14, y: -8, width: 28, height: 16, rx: 3, fill: h, stroke: INK }); el(ham, 'line', { x1: 0, y1: 8, x2: 30, y2: 60, stroke: '#8a6a4a', 'stroke-width': 5, 'stroke-linecap': 'round' });
-    return t => {
-      const n = Math.floor(t / 4 * 36), a = n / 36 * Math.PI * 2, x = 170 + Math.cos(a) * 58, y = 130 + Math.sin(a) * 58;
-      dots.forEach((e, i) => set(e, { opacity: i <= n ? 1 : 0 }));
-      set(chisel, { x1: x, y1: y, x2: x + 18, y2: y - 34 });
-      const hit = Math.abs(Math.sin(t * Math.PI * 9 / 1)) ; set(ham, { transform: `translate(${x + 22} ${y - 44 - hit * 16}) rotate(${-20 + hit * 14})` });
-    };
-  } };
-
-/* الخيامية */
-P['r0586'] = { dur: 7, steps: ['قماشة الخلفية مشدودة، والزخرفة مرسومة عليها', 'قطع قماش ملونة بتتقص على شكل الرسمة', 'الإبرة بتثني حرف القطعة لجوه وتخيطها بغرزة صغيرة مخفية'],
-  build(g, h) {
-    el(g, 'rect', { x: 60, y: 30, width: 240, height: 180, fill: '#efe4cf', stroke: INK, 'stroke-width': 1.5 });
-    const petal = []; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; petal.push(el(g, 'path', { d: `M180 120 Q${180 + Math.cos(a - .35) * 70} ${120 + Math.sin(a - .35) * 70} ${180 + Math.cos(a) * 78} ${120 + Math.sin(a) * 78} Q${180 + Math.cos(a + .35) * 70} ${120 + Math.sin(a + .35) * 70} 180 120`, fill: i % 2 ? h : '#2f4a8a', stroke: INK, 'stroke-width': 1, opacity: 0 })); }
-    el(g, 'circle', { cx: 180, cy: 120, r: 12, fill: '#d1a54a', stroke: INK });
-    const needle = el(g, 'line', { stroke: INK, 'stroke-width': 1.6 }), thread = el(g, 'path', { fill: 'none', stroke: INK, 'stroke-width': .8, 'stroke-dasharray': '2 3' });
+P['r0586'] = { dur: 7, steps: ['قماشة الخلفية مشدودة، والزخرفة مرسومة عليها', 'قطع قماش ملونة بتتقص على مقاس الرسمة', 'الإبرة بتثني حرف القطعة لجوه وتخيطها بغرزة صغيرة مخفية'],
+  build(g) {
+    el(g, 'rect', { x: -10, y: -10, width: 380, height: 260, fill: '#c99f6c' });
+    el(g, 'rect', { x: 50, y: 22, width: 260, height: 196, fill: '#efe4cf', ...S(1.8) });
+    el(g, 'rect', { x: 60, y: 32, width: 240, height: 176, fill: 'none', stroke: C.indigo, 'stroke-width': 6 });
+    const petal = []; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; petal.push(el(g, 'path', { d: `M180 120 Q${180 + Math.cos(a - .35) * 70} ${120 + Math.sin(a - .35) * 70} ${180 + Math.cos(a) * 80} ${120 + Math.sin(a) * 80} Q${180 + Math.cos(a + .35) * 70} ${120 + Math.sin(a + .35) * 70} 180 120`, fill: [C.terra, C.indigo, C.ochre, C.turq][i % 4], ...S(1.2), opacity: 0 })); }
+    el(g, 'circle', { cx: 180, cy: 120, r: 14, fill: C.rose, ...S(1.2) });
+    const needle = el(g, 'line', { stroke: '#8a8f96', 'stroke-width': 2 }), thread = el(g, 'path', { fill: 'none', stroke: C.terra, 'stroke-width': 1 });
+    const Hn = el(g, 'g'); hand(Hn, C.skin2);
     return t => {
       const k = seg(t, .3, 6.2) * 8, clear = seg(t, 6.5, 7);
       petal.forEach((p, i) => set(p, { opacity: Math.min(1, Math.max(0, k - i)) * (1 - clear) }));
-      const i = Math.min(7, Math.floor(k)), a = i / 8 * Math.PI * 2 + (k % 1) * .5, x = 180 + Math.cos(a) * 70, y = 120 + Math.sin(a) * 70;
-      const bob = Math.sin(t * 14) * 6; set(needle, { x1: x, y1: y + bob, x2: x + 22, y2: y - 30 + bob }); set(thread, { d: `M${x + 22} ${y - 30 + bob} Q${x + 60} ${y - 70} ${x + 80} ${y - 20}` });
+      const i = Math.min(7, Math.floor(k)), a = i / 8 * Math.PI * 2 + (k % 1) * .5, x = 180 + Math.cos(a) * 72, y = 120 + Math.sin(a) * 72;
+      const bob = Math.sin(t * 14) * 6; set(needle, { x1: x, y1: y + bob, x2: x + 20, y2: y - 26 + bob }); set(thread, { d: `M${x + 20} ${y - 26 + bob} Q${x + 60} ${y - 70} ${x + 90} ${y - 20}` });
+      set(Hn, { transform: `translate(${x + 16} ${y - 36 + bob}) scale(1.4)` });
     };
   } };
-P['n009'] = P['n009'] || null;
 
-for (const k in P) if (!P[k]) delete P[k];
 function mount(box, id, hue, mini) {
   const p = P[id]; if (!p) return false;
   box.innerHTML = '';
-  const svg = el(box, 'svg', { viewBox: '0 0 360 240', class: 'plate-svg', role: 'img' });
-  const g = el(svg, 'g'); const upd = p.build(g, hue);
-  const ol = document.createElement('ol'); ol.className = 'plate-steps'; if (!mini) { p.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); }); box.appendChild(ol); }
-  const lis = [...ol.children]; let t0 = performance.now(), raf, vis = true;
+  const uid = Math.random().toString(36).slice(2, 7);
+  const svg = el(box, 'svg', { viewBox: '0 0 360 240', class: 'plate-svg', role: 'img', 'aria-label': p.steps.join('، ') });
+  const paper = finish(svg, uid);
+  const g = el(svg, 'g', { filter: `url(#rough${uid})` }); const upd = p.build(g); paper();
+  let lis = [];
+  if (!mini) { const ol = document.createElement('ol'); ol.className = 'plate-steps'; p.steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); }); box.appendChild(ol); lis = [...ol.children]; }
+  let t0 = performance.now(), raf = 0, vis = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const frame = now => {
     const t = ((now - t0) / 1000) % p.dur; upd(t);
     const k = Math.min(lis.length - 1, Math.floor(t / p.dur * lis.length)); lis.forEach((li, i) => li.classList.toggle('on', i === k));
     if (vis && box.isConnected) raf = requestAnimationFrame(frame);
   };
+  upd(0);
   if (reduce) { upd(p.dur * .45); lis.forEach(li => li.classList.add('on')); return true; }
-  const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(frame); });
+  const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(frame); }, { threshold: 0.05 });
   io.observe(box);
+  raf = requestAnimationFrame(frame);
   return true;
 }
-window.PLATES = { has: id => !!P[id], mount, P, el };
+window.PLATES = { has: id => !!P[id], mount, P, el, finish };
 })();
