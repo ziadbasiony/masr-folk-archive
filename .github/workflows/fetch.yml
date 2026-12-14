@@ -1,0 +1,22 @@
+name: fetch-approved
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/keep.json']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - run: git fetch origin cand
+      - run: python tools/fetch.py
+      - run: |
+          git config user.name "archive-bot"; git config user.email "archive-bot@users.noreply.github.com"
+          git add -A img media.json wiki.json && git commit -qm "صور متراجعة بالعين + مصغرات" && (git push || (git pull --rebase && git push)) || echo "nothing new"

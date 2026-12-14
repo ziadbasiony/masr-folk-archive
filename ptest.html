@@ -1,0 +1,8 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf8"><style>
+@font-face{font-family:R;src:url(fonts/ReadexPro.woff2)}body{margin:0;background:#f1f0ec;font-family:R}
+.grid{display:grid;grid-template-columns:repeat(3,300px);gap:6px}svg{width:300px;height:200px;background:#fbfaf8;display:block}
+.lb{font-size:12px}</style></head><body><div class="grid" id="g"></div>
+<script src="plates.js"></script><script>
+const T=+location.hash.slice(1)||0.3;const {P,el}=PLATES;const g=document.getElementById('g');
+for(const id in P){const d=document.createElement('div');const svg=el(d,'svg',{viewBox:'0 0 360 240'});const gg=el(svg,'g');const up=P[id].build(gg,'#c2185b');up(P[id].dur*T);const l=document.createElement('div');l.className='lb';l.textContent=id+' t='+(P[id].dur*T).toFixed(1);d.appendChild(l);g.appendChild(d)}
+</script></body></html>
