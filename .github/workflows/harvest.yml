@@ -7,7 +7,7 @@ on:
         required: false
         default: ''
   push:
-    paths: ['tools/harvest.py', 'tools/blocklist.txt', '.github/workflows/harvest.yml']
+    paths: ['tools/queries.json']
 permissions:
   contents: write
 jobs:
@@ -20,7 +20,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install pillow
       - run: python tools/harvest.py
-        env: {ONLY: '${{ github.event.inputs.only }}'}
+        env: {ONLY: '${{ github.event.inputs.only }}', MODE: queries}
       - run: |
           git config user.name "archive-bot"; git config user.email "archive-bot@users.noreply.github.com"
           git add img media.json && git commit -m "صور حقيقية من ويكيميديا" && git push || echo "nothing new"

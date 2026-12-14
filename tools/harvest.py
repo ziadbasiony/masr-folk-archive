@@ -34,21 +34,27 @@ def main():
     old = json.load(open('media.json', encoding='utf8')) if os.path.exists('media.json') else {}
     block = set(open('tools/blocklist.txt', encoding='utf8').read().split('\n')) if os.path.exists('tools/blocklist.txt') else set()
     only = os.environ.get('ONLY', '')
-    out = {}
+    Q = json.load(open('tools/queries.json', encoding='utf8')) if os.path.exists('tools/queries.json') else {}
+    ids = set(Q) if os.environ.get('MODE') == 'queries' else None
+    out = dict(old)
     for it in data:
         if it.get('s') in TEXTY: continue
-        if only and it['c'] != only and it['id'] in old: out[it['id']] = old[it['id']]; continue
+        if ids is not None and it['id'] not in ids: continue
+        if ids is None and only and it['c'] != only and it['id'] in old: continue
         want = 6 if it.get('w') else (4 if it.get('e') else 2)
         titles, src_pages = [], {}
-        for host, q in (('ar.wikipedia.org', it['t']), ('en.wikipedia.org', it.get('e'))):
+        have = out.get(it['id'], []) if ids is not None else []
+        if ids is not None: titles = [x['title'] for x in have]
+        for host, q in ((() if ids is not None else (('ar.wikipedia.org', it['t']), ('en.wikipedia.org', it.get('e'))))):
             if not q: continue
             r = wiki_page_image(host, q)
             if r and r[0] not in titles: titles.append(r[0]); src_pages[r[0]] = r[1]
-        for q in ([it['e']] if it.get('e') else []) + [it['t']]:
+        for q in (Q[it['id']] if ids is not None else ([it['e']] if it.get('e') else []) + [it['t']]):
             for t in commons_search(q, want):
                 if t not in titles and not BAD.search(t): titles.append(t)
             if len(titles) >= want * 2: break
-        titles = [t for t in titles if t not in block][:want * 2]
+        known = {x['title'] for x in have}
+        titles = [t for t in titles if t not in block and t not in known][:want * 2]
         imgs = []
         for i in range(0, len(titles), 20):
             for p in file_info(titles[i:i+20]):
@@ -62,16 +68,20 @@ def main():
         imgs.sort(key=lambda x: titles.index(x['title']) if x['title'] in titles else 99)
         saved = []
         os.makedirs(f"img/{it['id']}", exist_ok=True)
+        start = len(have) + (100 if ids is not None else 0)
         for x in imgs[:want]:
             b = get(x['thumb'])
             if not b: continue
             try:
                 im = Image.open(io.BytesIO(b)).convert('RGB'); im.thumbnail((1400, 1400))
-                fn = f"img/{it['id']}/{len(saved)+1}.jpg"; im.save(fn, 'JPEG', quality=80, optimize=True, progressive=True)
+                fn = f"img/{it['id']}/{start+len(saved)+1}.jpg"; im.save(fn, 'JPEG', quality=80, optimize=True, progressive=True)
                 x.update(f=fn, w=im.width, h=im.height); x.pop('thumb'); saved.append(x)
             except Exception: pass
             time.sleep(0.3)
-        if saved: out[it['id']] = saved
+        if ids is not None:
+            for x in saved: x['new'] = 1
+            if have or saved: out[it['id']] = have + saved
+        elif saved: out[it['id']] = saved
         print(it['id'], it['t'], len(saved), flush=True)
     json.dump(out, open('media.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 main()

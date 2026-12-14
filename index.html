@@ -2,32 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الأرشيف الحي — تراث مصر الشعبي</title>
-<meta name="description" content="أرشيف مفتوح للتراث الشعبي المصري: فنون وحرف وأمثال وموالد وعادات، بصور ومصادر حقيقية.">
-<meta property="og:title" content="الأرشيف الحي — تراث مصر الشعبي">
-<meta name="theme-color" content="#f3ede3">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'><path d='M2 38V18a14 14 0 0 1 28 0v20Z' fill='%23e5007d' stroke='%2317110d' stroke-width='3'/></svg>">
+<meta name="description" content="أرشيف مفتوح للتراث الشعبي المصري: فنون وحرف وعادات ومعتقدات وأدب شعبي، بصور حقيقية ومصادر.">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='6' r='4' fill='%231d1a17'/><path d='M16 10v8M16 18l-9 6M16 18l9 6M16 18v7' stroke='%231d1a17' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='7' cy='26' r='3' fill='%23c2185b'/><circle cx='16' cy='27' r='3' fill='%23b4532a'/><circle cx='25' cy='26' r='3' fill='%231f7a6c'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="lights" aria-hidden="true"></div>
-<nav class="nav" aria-label="القائمة الرئيسية"><div class="w">
-  <a class="brand" href="#/"><i aria-hidden="true"></i>الأرشيف الحي</a>
-  <div class="links"><a href="#/c/arts">الفنون الشعبية</a><a href="#/c/mat">الثقافة المادية</a><a href="#/c/customs">العادات</a><a href="#/c/beliefs">المعتقدات</a><a href="#/c/lit">الأدب الشعبي</a></div>
-  <form class="sbox" id="sform" role="search"><input id="sq" type="search" placeholder="ابحث: تحطيب، ربابة، سبوع…" aria-label="بحث"></form>
-</div></nav>
-<main id="app"><div class="empty">جاري فتح الأرشيف…</div></main>
-<div class="khay" aria-hidden="true"></div>
-<footer class="foot"><div class="w">
-  <b>الأرشيف الحي</b>
-  <nav><a href="#/">الرئيسية</a><a href="#/c/arts">الفنون الشعبية</a><a href="#/col/unesco">قائمة اليونسكو</a><a href="#/identity">الهوية البصرية</a><a href="#/about">عن الأرشيف</a></nav>
-  <div>التصنيف على خطى أطلس المأثورات الشعبية المصري. الصور والمقتطفات تُعرض مباشرة من ويكيبيديا وويكيميديا كومنز بتراخيصها المفتوحة مع ذكر مصدر كل صورة. باب الفنون الشعبية مكتمل التوثيق التعريفي؛ باقي الأبواب قيد التعميق.</div>
-</div></footer>
-<div class="toast" id="toast"></div>
+<div class="page" id="app"><div class="empty">بيحمّل الأرشيف…</div></div>
+<div class="tabs"><nav aria-label="التنقل">
+  <a href="#/" data-t="tree"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v6m0 0-7 5m7-5 7 5m-7-5v6"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="19" cy="19" r="2"/></svg>الشجرة</a>
+  <a href="#/b" data-t="b"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>الأبواب</a>
+  <a href="#/map" data-t="map"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>الخريطة</a>
+  <a href="#/s" data-t="s"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>بحث</a>
+</nav></div>
 <script src="app.js"></script>
 </body>
 </html>

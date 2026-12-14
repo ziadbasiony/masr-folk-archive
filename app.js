@@ -1,246 +1,215 @@
 (() => {
 'use strict';
 const CATS = {
-  arts:    {n:'الفنون الشعبية', d:'الربابة والمزمار، التنورة والتحطيب، الأراجوز وخيال الظل، وألعاب الحواري.', col:'#e5007d', st:'مكتمل'},
-  mat:     {n:'الثقافة المادية', d:'الخيامية والفخار والنسيج، الأكل المصري، الأزياء والعمارة والأدوات.', col:'#d52b1e', st:'قيد التعميق'},
-  customs: {n:'العادات والتقاليد', d:'من السبوع للأربعين، فانوس رمضان وكحك العيد، والموالد في كل محافظة.', col:'#c98a00', st:'قيد التعميق'},
-  beliefs: {n:'المعتقدات والمعارف', d:'الخرزة الزرقاء والطب الشعبي، الأولياء والنذور، والنوات والشهور القبطية.', col:'#22307f', st:'قيد التعميق'},
-  lit:     {n:'الأدب الشعبي', d:'أمثال على كل لسان، ألغاز وحكايات وسير ومواويل، ونداءات الباعة.', col:'#00958d', st:'قيد التعميق'}
+  arts:    {n:'الفنون الشعبية', c:'#c2185b', d:'آلات ورقص وفرجة وألعاب وفن شارع.', rep:['u02','r0521','r0535','r0547']},
+  mat:     {n:'الثقافة المادية', c:'#b4532a', d:'حرف ونسيج وفخار، أكل وأزياء وعمارة.', rep:[]},
+  customs: {n:'العادات والتقاليد', c:'#9a7b0e', d:'الميلاد والزواج والموت، المواسم والموالد.', rep:[]},
+  beliefs: {n:'المعتقدات والمعارف', c:'#2f4a8a', d:'التمائم والطب الشعبي والأولياء والنوات.', rep:[]},
+  lit:     {n:'الأدب الشعبي', c:'#1f7a6c', d:'أمثال وألغاز وحكايات وسير ونداءات الباعة.', rep:[]}
 };
 const ORDER = ['arts','mat','customs','beliefs','lit'];
-const GOV=[['القاهرة',30.04,31.24],['الجيزة',30.01,31.21],['القليوبية',30.46,31.18],['الإسكندرية',31.2,29.92],['البحيرة',31.04,30.47],['مطروح',31.35,27.24],['كفر الشيخ',31.11,30.94],['الغربية',30.79,31.0],['المنوفية',30.56,31.01],['الدقهلية',31.04,31.38],['دمياط',31.42,31.81],['الشرقية',30.59,31.5],['بورسعيد',31.26,32.3],['الإسماعيلية',30.6,32.27],['السويس',29.97,32.53],['شمال سيناء',31.13,33.8],['جنوب سيناء',28.24,33.62],['الفيوم',29.31,30.84],['بني سويف',29.07,31.1],['المنيا',28.11,30.74],['أسيوط',27.18,31.18],['الوادي الجديد',25.44,30.55],['سوهاج',26.56,31.69],['قنا',26.16,32.73],['الأقصر',25.69,32.64],['أسوان',24.09,32.9],['البحر الأحمر',27.26,33.81],['عموم مصر',0,0]];
 const TEXTY = new Set(['المثل الشعبي','اللغز الشعبي','نداءات الباعة','التعبيرات الشعبية','المحاذير','البشائر']);
-const COLS = [
-  {k:'unesco',n:'على قائمة اليونسكو',d:'العناصر المصرية المدرجة رسميًا في قوائم التراث غير المادي.',f:i=>i.un,rep:'u02',bg:'#17110d'},
-  {k:'music',n:'آلات الطرب الشعبي',d:'ربابة ومزمار وأرغول وسمسمية وطار.',f:i=>i.s==='الآلات الموسيقية',rep:'r0521',bg:'#e5007d'},
-  {k:'dance',n:'رقص وحركة',d:'التنورة والمرماح والكف والدحية والضمة.',f:i=>i.s==='الرقص الشعبي',rep:'r0535',bg:'#22307f'},
-  {k:'stage',n:'فرجة الموالد',d:'الأراجوز وخيال الظل وصندوق الدنيا والحاوي.',f:i=>i.s==='فنون الأداء'||i.s==='مسرح العرائس',rep:'r0547',bg:'#d52b1e'},
-  {k:'games',n:'ألعاب الحواري',d:'السيجة والطاولة والبلي والطيارة الورق.',f:i=>i.s==='الألعاب الشعبية',rep:'r0558',bg:'#00958d'},
-  {k:'visual',n:'فن الشارع الشعبي',d:'الوشم ورسم الكارو وزخرفة البيوت النوبية.',f:i=>i.s==='الفنون التشكيلية الشعبية',rep:'r0582',bg:'#c98a00'},
-  {k:'mawalid',n:'موالد مصر',d:'من طنطا لدسوق للأقصر وقنا.',f:i=>i.s==='الموالد',bg:'#5b2a86'},
-  {k:'kitchen',n:'المطبخ المصري',d:'الفول والملوخية والكشري وحلويات المواسم.',f:i=>i.s==='الطعام',bg:'#a1461c'},
-  {k:'proverbs',n:'أمثال على كل لسان',d:'حكمة الناس في جملة.',f:i=>i.s==='المثل الشعبي',bg:'#17110d'}
-];
+const GOV=[['القاهرة',30.04,31.24],['الجيزة',30.01,31.21],['القليوبية',30.46,31.18],['الإسكندرية',31.2,29.92],['البحيرة',31.04,30.47],['مطروح',31.35,27.24],['كفر الشيخ',31.11,30.94],['الغربية',30.79,31.0],['المنوفية',30.56,31.01],['الدقهلية',31.04,31.38],['دمياط',31.42,31.81],['الشرقية',30.59,31.5],['بورسعيد',31.26,32.3],['الإسماعيلية',30.6,32.27],['السويس',29.97,32.53],['شمال سيناء',31.13,33.8],['جنوب سيناء',28.24,33.62],['الفيوم',29.31,30.84],['بني سويف',29.07,31.1],['المنيا',28.11,30.74],['أسيوط',27.18,31.18],['الوادي الجديد',25.44,30.55],['سوهاج',26.56,31.69],['قنا',26.16,32.73],['الأقصر',25.69,32.64],['أسوان',24.09,32.9],['البحر الأحمر',27.26,33.81]];
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n => Number(n).toLocaleString('ar-EG');
 const norm = s => String(s||'').replace(/[ً-ْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
-const objNo = id => (id.startsWith('u') ? 'U-' : 'A-') + id.replace(/\D/g,'').padStart(4,'0');
-let DATA = [], BYID = {};
+const ICON = {back:'<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>', out:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'};
+let DATA = [], BY = {}, MEDIA = {};
+const pics = it => MEDIA[it.id] || [];
+const pic = it => pics(it)[0]?.f || '';
+const col = it => (CATS[it.c] || CATS.arts).c;
+const isText = it => TEXTY.has(it.s);
+const subsOf = k => { const m = new Map(); DATA.filter(i => i.c === k).forEach(i => m.set(i.s, (m.get(i.s) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]); };
+const rank = (a, b) => (!!pic(b)) - (!!pic(a)) || (!!b.w) - (!!a.w) || (!!b.un) - (!!a.un);
 
-/* ---------- live media from Wikipedia & Wikimedia Commons ---------- */
-const cache = (() => { try { return JSON.parse(localStorage.getItem('fa2') || '{}'); } catch { return {}; } })();
-let st; const save = () => { clearTimeout(st); st = setTimeout(() => { try { localStorage.setItem('fa2', JSON.stringify(cache)); } catch {} }, 600); };
-const Q = []; let act = 0;
-const enq = fn => new Promise(res => { Q.push(() => fn().then(res, () => res(null))); pump(); });
-function pump(){ while (act < 4 && Q.length) { act++; Q.shift()().finally(() => { act--; pump(); }); } }
-const toks = t => norm(t).split(/[\s:()،,\-]+/).map(w => w.replace(/^(ال|وال|بال)/,'')).filter(w => w.length >= 3 && !['مصر','صناعه','الشعبي','شعبي','منتجات'].includes(w));
-const rel = (a, b) => { const T = toks(a), B = norm(b); return T.length && T.some(w => B.includes(w)); };
-async function wikiAr(it){
-  const k = 'a' + it.id; if (k in cache) return cache[k];
-  return enq(async () => {
-    const r = await fetch('https://ar.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&redirects=1&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=1200&exintro=1&explaintext=1&exsentences=4&inprop=url&gsrsearch=' + encodeURIComponent(it.t.replace(/[()]/g,' ')));
-    const j = await r.json(); const ps = Object.values(j?.query?.pages || {}).sort((a,b) => a.index - b.index);
-    const p = ps.find(p => rel(it.t, p.title));
-    return cache[k] = p ? {t:p.title, url:p.fullurl, x:(p.extract||'').trim(), img:p.thumbnail?.source||''} : null;
-  }).finally(save);
-}
-async function wikiEn(it){
-  if (!it.e) return null;
-  const k = 'e' + it.id; if (k in cache) return cache[k];
-  return enq(async () => {
-    const r = await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&redirects=1&prop=pageimages|extracts|info&piprop=thumbnail&pithumbsize=1200&exintro=1&explaintext=1&exsentences=3&inprop=url&gsrsearch=' + encodeURIComponent(it.e));
-    const j = await r.json(); const p = Object.values(j?.query?.pages || {})[0];
-    return cache[k] = p ? {t:p.title, url:p.fullurl, x:(p.extract||'').trim(), img:p.thumbnail?.source||''} : null;
-  }).finally(save);
-}
-async function commons(it, n = 10){
-  const k = 'c' + it.id; if (k in cache) return cache[k];
-  return enq(async () => {
-    const r = await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=1000&gsrlimit=' + n + '&gsrsearch=' + encodeURIComponent((it.e || it.t) + ' filetype:bitmap'));
-    const j = await r.json(); const ps = Object.values(j?.query?.pages || {}).sort((a,b) => a.index - b.index);
-    const strip = h => new DOMParser().parseFromString(String(h||''), 'text/html').body.textContent.trim().slice(0, 70);
-    return cache[k] = ps.map(p => { const ii = p.imageinfo?.[0]; if (!ii || !/jpe?g|png|webp/.test(ii.mime)) return null;
-      return {src:ii.thumburl||ii.url, page:ii.descriptionurl, by:strip(ii.extmetadata?.Artist?.value), lic:strip(ii.extmetadata?.LicenseShortName?.value)}; }).filter(Boolean);
-  }).finally(save);
-}
-async function photo(it){
-  if (TEXTY.has(it.s)) return null;
-  const a = await wikiAr(it); if (a?.img) return {src:a.img, page:a.url, credit:'ويكيبيديا العربية'};
-  const e = await wikiEn(it); if (e?.img) return {src:e.img, page:e.url, credit:'ويكيبيديا'};
-  if (it.e) { const c = await commons(it, 4); if (c?.[0]) return {src:c[0].src, page:c[0].page, credit:'ويكيميديا كومنز' + (c[0].by ? ' — ' + c[0].by : '')}; }
-  return null;
-}
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), {rootMargin:'400px'}) : null;
-async function fill(el){
-  const it = BYID[el.dataset.img]; if (!it) return;
-  const p = await photo(it); if (!p || !el.isConnected) return;
-  const im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
-  im.onload = () => im.classList.add('ok'); im.src = p.src; el.prepend(im);
-}
-const watch = () => document.querySelectorAll('[data-img]').forEach(el => io ? io.observe(el) : fill(el));
+function setTab(t){ document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t)); }
+const topbar = () => `<header class="top"><a class="mark" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4" fill="#1d1a17"/><path d="M16 10v8M16 18l-9 6M16 18l9 6M16 18v7" stroke="#1d1a17" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="7" cy="26" r="3" fill="#c2185b"/><circle cx="16" cy="27" r="3" fill="#b4532a"/><circle cx="25" cy="26" r="3" fill="#1f7a6c"/></svg>الأرشيف الحي</a><small>${num(DATA.length)} قطعة</small></header>`;
+const nodeHTML = (it, i, extra = '') => isText(it)
+  ? `<a class="node txt ${extra}" href="#/i/${it.id}" style="--i:${i};--c:${col(it)}"><span class="ph">${esc(it.t.length > 34 ? it.t.slice(0, 32) + '…' : it.t)}</span></a>`
+  : `<a class="node ${extra}" href="#/i/${it.id}" style="--i:${i};--c:${col(it)}"><span class="ph">${pic(it) ? `<img src="${pic(it)}" alt="" loading="lazy">` : ''}</span>${esc(it.t)}</a>`;
 
-/* ---------- components ---------- */
-const colOf = it => (CATS[it.c] || CATS.arts).col;
-const glyph = t => esc(String(t).replace(/^ال/,'').charAt(0));
-const arch = it => `<a class="ac fade" href="#/i/${it.id}"><div class="arch" style="background:${colOf(it)}" data-img="${it.id}"><span class="gl">${glyph(it.t)}</span><span class="no">${objNo(it.id)}</span></div><small>${esc(it.s)}</small><h3>${esc(it.t)}</h3></a>`;
-function card(it){
-  const t = TEXTY.has(it.s);
-  return `<a class="card fade" href="#/i/${it.id}"><div class="th" style="background:${colOf(it)}" ${t ? '' : `data-img="${it.id}"`}>${t ? `<span class="q">${esc(it.t)}</span>` : `<span class="gl">${glyph(it.t)}</span>`}</div>
-  <div class="b"><small>${esc(it.s)} · ${esc(it.g)}</small><h3>${esc(it.t)}</h3><p>${esc(it.w || it.d)}</p>${it.w ? '<span class="deep">صفحة موثقة كاملة</span>' : ''}</div></a>`;
+/* ===== wires: curved lines from a parent element to children ===== */
+function wire(level, from, kids){
+  const box = level.getBoundingClientRect(), f = from.getBoundingClientRect();
+  const x0 = f.left + f.width / 2 - box.left, y0 = f.bottom - box.top + 4;
+  const paths = kids.map(k => { const r = k.getBoundingClientRect(); const x1 = r.left + r.width / 2 - box.left, y1 = r.top - box.top - 4, my = (y0 + y1) / 2;
+    return `M${x0.toFixed(1)} ${y0.toFixed(1)} C${x0.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; });
+  const svg = level.querySelector('.wires');
+  svg.innerHTML = paths.map(d => `<path d="${d}"/>`).join('');
+  svg.querySelectorAll('path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
 }
-let LS = null;
-function list({over, color, title, desc, items, chips = ''}){
-  LS = {items, n: 24};
-  app.innerHTML = `<header class="lh w fade"><div class="over" style="color:${color || 'var(--magenta)'}">${esc(over)}</div><h1>${esc(title)}</h1><p>${esc(desc)}</p>${chips}</header>
-  <div class="w"><div class="count">${num(items.length)} عنصر</div><div class="grid" id="grid"></div></div><div class="more"><button class="btn p" id="more" hidden>عرض المزيد</button></div>`;
-  draw(); $('#more').onclick = () => { LS.n += 24; draw(); };
-}
-function draw(){ const {items, n} = LS; $('#grid').innerHTML = items.length ? items.slice(0, n).map(card).join('') : '<div class="empty">مفيش نتائج.</div>'; $('#more').hidden = items.length <= n; watch(); }
 
-/* ---------- map ---------- */
+/* ===== TREE (home) ===== */
+const T = {cat: null, sub: null};
+function tree(){
+  setTab('tree');
+  const reps = ORDER.map(k => { const r = CATS[k].rep.map(id => BY[id]).find(x => x && pic(x)) || DATA.filter(i => i.c === k && pic(i)).sort(rank)[0]; return [k, r]; });
+  const feat = DATA.filter(i => pic(i) && (i.w || i.un)).sort(() => Math.random() - .5).slice(0, 13);
+  app.innerHTML = topbar() + `<section class="tree">
+    <div class="trunk"><h1 id="root">تراث مصر الشعبي</h1><p>اختار فرع، وانزل لحد القطعة.</p></div>
+    <div class="lvl" id="l1"><svg class="wires"></svg><div class="nodes">${reps.map(([k, r], i) => `<button class="node big${T.cat === k ? ' on' : T.cat ? ' dim' : ''}" data-cat="${k}" style="--i:${i};--c:${CATS[k].c}"><span class="ph">${r && pic(r) ? `<img src="${pic(r)}" alt="">` : ''}</span>${CATS[k].n}<small>${num(DATA.filter(x => x.c === k).length)}</small></button>`).join('')}</div></div>
+    <div class="lvl" id="l2"><svg class="wires"></svg></div>
+    <div class="lvl" id="l3"><svg class="wires"></svg></div>
+  </section>
+  ${feat.length ? `<section class="strip"><h2>من الأرشيف</h2><div class="contact">${feat.map(it => `<a href="#/i/${it.id}"><img src="${pic(it)}" alt="" loading="lazy"><b>${esc(it.t)}</b></a>`).join('')}</div></section>` : ''}
+  <p class="foot">الصور من ويكيميديا كومنز بتراخيص مفتوحة، واسم المصور والترخيص في صفحة كل قطعة. التصنيف على خطى أطلس المأثورات الشعبية المصري.</p>`;
+  requestAnimationFrame(() => wire($('#l1'), $('#root'), [...document.querySelectorAll('#l1 .node')]));
+  document.querySelectorAll('#l1 .node').forEach(b => b.onclick = () => openCat(b.dataset.cat));
+  if (T.cat) openCat(T.cat, true);
+}
+function openCat(k, keep){
+  if (!keep) T.sub = null;
+  T.cat = k;
+  document.querySelectorAll('#l1 .node').forEach(n => { n.classList.toggle('on', n.dataset.cat === k); n.classList.toggle('dim', n.dataset.cat !== k); n.style.animation = 'none'; n.style.opacity = ''; });
+  const subs = subsOf(k), l2 = $('#l2');
+  l2.innerHTML = `<svg class="wires"></svg><div class="pills">${subs.map(([s, n], i) => `<button class="pill${T.sub === s ? ' on' : ''}" data-s="${esc(s)}" style="--i:${i};--c:${CATS[k].c}"><i></i>${esc(s)}<span>${num(n)}</span></button>`).join('')}</div>`;
+  $('#l3').innerHTML = '<svg class="wires"></svg>';
+  requestAnimationFrame(() => wire(l2, document.querySelector(`#l1 .node[data-cat="${k}"]`), [...l2.querySelectorAll('.pill')]));
+  l2.querySelectorAll('.pill').forEach(p => p.onclick = () => openSub(p.dataset.s));
+  if (T.sub) openSub(T.sub, true); else if (!keep) l2.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function openSub(s, keep){
+  T.sub = s;
+  const l2 = $('#l2'), l3 = $('#l3'), pill = [...l2.querySelectorAll('.pill')].find(p => p.dataset.s === s);
+  l2.querySelectorAll('.pill').forEach(p => p.classList.toggle('on', p === pill));
+  const items = DATA.filter(i => i.c === T.cat && i.s === s).sort(rank), show = items.slice(0, 12);
+  l3.innerHTML = `<svg class="wires"></svg><div class="nodes">${show.map((it, i) => nodeHTML(it, i)).join('')}</div>${items.length > show.length ? `<a class="all" href="#/c/${T.cat}?s=${encodeURIComponent(s)}" style="--c:${CATS[T.cat].c}">كل ${num(items.length)} قطعة في ${esc(s)}</a>` : ''}`;
+  requestAnimationFrame(() => wire(l3, pill, [...l3.querySelectorAll('.node')]));
+  if (!keep) setTimeout(() => l3.scrollIntoView({behavior: 'smooth', block: 'start'}), 120);
+}
+
+/* ===== lists ===== */
+function rowHTML(it){
+  if (isText(it)) return `<a class="quote" href="#/i/${it.id}"><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p></a>`;
+  return `<a class="row" href="#/i/${it.id}" style="--c:${col(it)}"><span class="ph">${pic(it) ? `<img src="${pic(it)}" alt="" loading="lazy">` : esc(it.t.replace(/^ال/, '').charAt(0))}</span><div><h3>${esc(it.t)}</h3><p>${esc(it.w || it.d)}</p></div></a>`;
+}
+let L = null;
+function listPage(head, items){
+  L = {items, n: 30};
+  app.innerHTML = head + `<div class="rows" id="rows"></div><button class="more" id="more" hidden>اعرض أكتر</button>`;
+  const draw = () => { $('#rows').innerHTML = L.items.length ? L.items.slice(0, L.n).map(rowHTML).join('') : '<div class="empty">مفيش قطع هنا.</div>'; $('#more').hidden = L.items.length <= L.n; };
+  draw(); $('#more').onclick = () => { L.n += 30; draw(); };
+}
+function branches(){
+  setTab('b');
+  app.innerHTML = topbar() + `<div class="ph-head"><h1>الأبواب</h1><p>خمسة أبواب على تصنيف أطلس المأثورات الشعبية.</p></div><div class="rows">${ORDER.map(k => { const c = CATS[k], r = DATA.filter(i => i.c === k && pic(i)).sort(rank)[0];
+    return `<a class="row" href="#/c/${k}" style="--c:${c.c}"><span class="ph">${r ? `<img src="${pic(r)}" alt="">` : ''}</span><div><h3>${c.n}</h3><p>${c.d} ${num(DATA.filter(i => i.c === k).length)} قطعة.</p></div></a>`; }).join('')}</div>`;
+}
+function category(k){
+  const c = CATS[k]; if (!c) return nf(); setTab('b');
+  const sub = decodeURIComponent((location.hash.split('?s=')[1]) || '');
+  const all = DATA.filter(i => i.c === k).sort(rank), items = sub ? all.filter(i => i.s === sub) : all;
+  listPage(topbar() + `<div class="ph-head" style="--c:${c.c}"><div class="path"><a href="#/b">الأبواب</a></div><h1>${sub ? esc(sub) : c.n}</h1><p>${sub ? 'فرع من ' + c.n + '.' : c.d}</p></div>
+    <div class="subs"><a class="${sub ? '' : 'on'}" href="#/c/${k}">الكل</a>${subsOf(k).map(([s]) => `<a class="${s === sub ? 'on' : ''}" href="#/c/${k}?s=${encodeURIComponent(s)}">${esc(s)}</a>`).join('')}</div>`, items);
+}
+
+/* ===== item ===== */
+function links(it){
+  const q = encodeURIComponent(it.t), e = encodeURIComponent(it.e || it.t);
+  const L = [
+    it.un && ['قائمة اليونسكو للتراث غير المادي', 'ملف مصر الرسمي', 'https://ich.unesco.org/ar/state/egypt-EG'],
+    ['ويكيبيديا', 'المقال بالعربي', 'https://ar.wikipedia.org/w/index.php?search=' + q],
+    ['ويكيميديا كومنز', 'كل الصور المفتوحة', 'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=' + e],
+    ['أرشيف الإنترنت', 'كتب وتسجيلات وأفلام قديمة', 'https://archive.org/search?query=' + e],
+    ['جوجل للفنون والثقافة', 'مقتنيات المتاحف', 'https://artsandculture.google.com/search?q=' + e],
+    ['مكتبة الكونجرس', 'صور ووثائق تاريخية', 'https://www.loc.gov/search/?q=' + e + '+Egypt'],
+    ['كتب جوجل', 'مراجع ودراسات', 'https://www.google.com/search?tbm=bks&q=' + q]
+  ].filter(Boolean);
+  return `<div class="links">${L.map(([n, s, u]) => `<a href="${u}" target="_blank" rel="noopener"><span>${n}<small>${s}</small></span>${ICON.out}</a>`).join('')}</div>`;
+}
+function item(id){
+  const it = BY[id]; if (!it) return nf(); setTab('');
+  const c = CATS[it.c], ps = pics(it), text = isText(it);
+  document.title = it.t + ' — الأرشيف الحي';
+  const tabs = it.w ? [['نبذة', `<p>${esc(it.w)}</p><div id="wk"></div>`], ['التاريخ', `<p>${esc(it.h)}</p>`], ['الممارسة', `<p>${esc(it.p)}</p>`], ['فين تشوفه', `<p>${esc(it.l)}</p>`]]
+                     : [['نبذة', `<p>${esc(it.d)}</p><div id="wk"></div>`]];
+  tabs.push(['المصادر', links(it) + (ps.length ? `<h3 style="font-size:15px;margin:22px 0 10px">حقوق الصور</h3><ul class="credits">${ps.map(p => `<li><img src="${p.f}" alt=""><span>${esc(p.by || 'مصور غير مذكور')}${p.lic ? '، ' + esc(p.lic) : ''}. <a href="${esc(p.page)}" target="_blank" rel="noopener">صفحة الصورة</a></span></li>`).join('')}</ul>` : '')]);
+  const rel = (it.r || []).map(x => BY[x]).filter(Boolean);
+  const near = (rel.length ? rel : DATA.filter(x => x.id !== id && x.s === it.s).sort(rank)).slice(0, 10);
+  app.innerHTML = `<article style="--c:${c.c}">
+    <div class="gal" id="gal">${text || !ps.length ? `<div class="none" style="color:${c.c}">${esc(it.t)}</div>` :
+      ps.map((p, i) => `<div class="sl${i ? '' : ' on'}"><img src="${p.f}" alt="${esc(it.t)}" ${i ? 'loading="lazy"' : ''}></div>`).join('') +
+      `<div class="bars">${ps.map((p, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><button class="tap r" aria-label="الصورة السابقة"></button><button class="tap l" aria-label="الصورة التالية"></button><div class="cr" id="cr"></div>`}
+      <a class="back" href="javascript:history.back()" aria-label="رجوع">${ICON.back}</a></div>
+    <div class="ititle"><div class="path"><a href="#/c/${it.c}">${c.n}</a> ‹ <a href="#/c/${it.c}?s=${encodeURIComponent(it.s)}">${esc(it.s)}</a></div><h1>${esc(it.t)}</h1>
+      <div class="facts"><div>الإقليم<b><a href="#/g/${encodeURIComponent(it.g)}">${esc(it.g)}</a></b></div><div>الصور<b>${num(ps.length)}</b></div><div>التوثيق<b>${it.un ? 'اليونسكو' : it.w ? 'صفحة كاملة' : 'مدخل تمهيدي'}</b></div></div></div>
+    <div class="itabs" role="tablist">${tabs.map((t, i) => `<button role="tab" class="${i ? '' : 'on'}" data-i="${i}">${t[0]}</button>`).join('')}</div>
+    <div class="ipanel" id="panel">${tabs[0][1]}</div>
+    ${!it.w && !it.un ? '<p class="note">مدخل تعريفي عام، لسه محتاج توثيق ميداني.</p>' : ''}
+    ${near.length ? `<section class="near"><h2>من نفس الفرع</h2><div class="ring">${near.map((x, i) => nodeHTML(x, i)).join('')}</div></section>` : ''}
+  </article>`;
+  // tabs
+  const panel = $('#panel');
+  document.querySelectorAll('.itabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.itabs button').forEach(x => x.classList.toggle('on', x === b));
+    panel.innerHTML = tabs[b.dataset.i][1]; panel.style.animation = 'none'; panel.offsetWidth; panel.style.animation = '';
+    if (b.dataset.i === '0') wiki(it);
+  });
+  // gallery
+  if (ps.length && !text) {
+    let k = 0; const sl = [...document.querySelectorAll('.gal .sl')], bars = [...document.querySelectorAll('.gal .bars i')];
+    const show = n => { k = (n + ps.length) % ps.length; sl.forEach((s, i) => s.classList.toggle('on', i === k)); bars.forEach((b, i) => b.classList.toggle('on', i <= k));
+      const p = ps[k]; $('#cr').innerHTML = `${esc(p.by || 'ويكيميديا كومنز')}${p.lic ? '، ' + esc(p.lic) : ''} · <a href="${esc(p.page)}" target="_blank" rel="noopener">المصدر</a>`; };
+    $('.gal .tap.l').onclick = () => show(k + 1); $('.gal .tap.r').onclick = () => show(k - 1);
+    let x0 = null; const g = $('#gal');
+    g.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+    g.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(k + (dx > 0 ? 1 : -1)); x0 = null; });
+    show(0);
+  }
+  wiki(it);
+}
+const WK = {};
+async function wiki(it){
+  const box = $('#wk'); if (!box || isText(it)) return;
+  try {
+    if (!(it.id in WK)) {
+      const r = await fetch('https://ar.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts|info&exintro=1&explaintext=1&exsentences=4&inprop=url&gsrsearch=' + encodeURIComponent(it.t));
+      const p = Object.values((await r.json())?.query?.pages || {})[0];
+      const ok = p && norm(p.title).split(' ').some(w => w.length > 2 && norm(it.t).includes(w.replace(/^ال/, '')));
+      WK[it.id] = ok && p.extract ? {t: p.title, x: p.extract.trim(), u: p.fullurl} : null;
+    }
+    const w = WK[it.id]; if (w && $('#wk')) $('#wk').innerHTML = `<div class="wk"><b>من ويكيبيديا: ${esc(w.t)}</b>${esc(w.x)}<br><a href="${esc(w.u)}" target="_blank" rel="noopener">المقال كامل</a></div>`;
+  } catch {}
+}
+
+/* ===== map / search ===== */
 const P = (lon, lat) => [(lon - 24.6) * 44, (31.9 - lat) * 44];
 const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(',')).join(' ');
 const OUT=[[25.15,31.57],[27.24,31.35],[28.95,30.83],[29.9,31.2],[30.4,31.45],[31.0,31.6],[31.8,31.52],[32.3,31.27],[33.2,31.1],[33.8,31.13],[34.25,31.3],[34.9,29.5],[34.6,28.6],[34.25,27.73],[33.6,28.24],[33.1,29.05],[32.55,29.97],[32.35,29.6],[32.65,29.1],[33.1,28.35],[33.8,27.25],[33.94,26.75],[34.28,26.1],[34.9,25.07],[35.48,23.95],[35.8,23.9],[36.6,22.2],[31.4,22.0],[25.0,22.0],[25.0,29.25],[24.9,30.4],[25.15,31.57]];
 const NILE=[[31.6,22.0],[32.5,23.2],[32.9,24.09],[32.93,24.45],[32.87,24.98],[32.55,25.29],[32.64,25.69],[32.73,26.16],[32.25,26.05],[31.69,26.56],[31.18,27.18],[30.74,28.11],[31.1,29.07],[31.24,30.04],[31.15,30.3]];
 const NB=[[[31.15,30.3],[30.9,30.6],[30.6,31.0],[30.42,31.4]],[[31.15,30.3],[31.2,30.7],[31.38,31.04],[31.81,31.42]]];
-const LBL = new Set(['القاهرة','الإسكندرية','مطروح','أسيوط','الأقصر','أسوان','الوادي الجديد','البحر الأحمر','شمال سيناء','بورسعيد','قنا','المنيا','سوهاج']);
-function map(cnt){
-  return `<svg id="map" viewBox="0 0 560 520" role="img" aria-label="خريطة مصر"><polygon class="land" points="${pts(OUT)}"/><polygon class="lake" points="${pts([[32.9,24.0],[32.6,23.4],[31.8,22.2],[31.4,22.05],[32.2,23.0],[32.7,23.8]])}"/><polyline class="nile" points="${pts(NILE)}"/>${NB.map(b => `<polyline class="nile" points="${pts(b)}"/>`).join('')}` +
-  GOV.filter(g => g[1]).map(([n, lat, lon]) => { const [x, y] = P(lon, lat), c = cnt[n] || 0, r = c ? Math.min(15, 4 + Math.sqrt(c) * 2.6) : 3;
-    return `<a href="#/g/${encodeURIComponent(n)}" aria-label="${esc(n)}: ${c}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>${LBL.has(n) ? `<text x="${(x - r - 5).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(n)}</text>` : ''}</a>`; }).join('') + '</svg>';
+function mapPage(){
+  setTab('map');
+  const gc = {}; DATA.forEach(i => gc[i.g] = (gc[i.g] || 0) + 1);
+  app.innerHTML = topbar() + `<div class="ph-head"><h1>الخريطة</h1><p>دوس على أي محافظة تشوف تراثها.</p></div>
+  <div style="padding:0 10px"><svg id="map" viewBox="0 0 560 520" role="img" aria-label="خريطة مصر"><polygon class="land" points="${pts(OUT)}"/><polygon class="lake" points="${pts([[32.9,24.0],[32.6,23.4],[31.8,22.2],[31.4,22.05],[32.2,23.0],[32.7,23.8]])}"/><polyline class="nile" points="${pts(NILE)}"/>${NB.map(b => `<polyline class="nile" points="${pts(b)}"/>`).join('')}
+  ${GOV.map(([n, la, lo]) => { const [x, y] = P(lo, la), c = gc[n] || 0, r = c ? Math.min(13, 3.5 + Math.sqrt(c) * 2.2) : 2.5;
+    return `<a href="#/g/${encodeURIComponent(n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>${c > 2 || ['أسوان','مطروح','الوادي الجديد'].includes(n) ? `<text x="${(x - r - 4).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(n)}</text>` : ''}</a>`; }).join('')}</svg></div>
+  <div class="govlist">${[...GOV.map(g => g[0]), 'عموم مصر'].sort((a, b) => (gc[b] || 0) - (gc[a] || 0)).map(n => `<a href="#/g/${encodeURIComponent(n)}">${esc(n)}<span>${num(gc[n] || 0)} قطعة</span></a>`).join('')}</div>`;
 }
-
-/* ---------- views ---------- */
-function home(){
-  const arts = DATA.filter(i => i.c === 'arts' && i.w);
-  const feat = BYID['u02'];
-  const provs = DATA.filter(i => i.s === 'المثل الشعبي'), pv = provs[Math.floor(Date.now() / 864e5) % provs.length];
-  const cc = {}, gc = {}; DATA.forEach(i => { cc[i.c] = (cc[i.c] || 0) + 1; gc[i.g] = (gc[i.g] || 0) + 1; });
-  const pick = ['u02','u03','r0521','r0535','r0547','r0522','r0537','r0558'].map(id => BYID[id]).filter(Boolean);
-  app.innerHTML = `
-  <section class="hero"><div class="w">
-    <div class="fade"><div class="over">أرشيف مفتوح للمأثورات الشعبية</div>
-      <h1>تراث مصر،<br><em>حيّ.</em></h1>
-      <p>من التحطيب للربابة، ومن الأراجوز لخيال الظل. أرشيف يجمع ما يصنعه الناس ويغنّونه ويلعبونه، بصور ومصادر حقيقية.</p>
-      <div class="ctas"><a class="btn p" href="#/c/arts">ادخل الفنون الشعبية</a><a class="btn s" href="#/col/unesco">قائمة اليونسكو</a></div>
-      <div class="stats"><div><b>${num(DATA.length)}</b><span>عنصر</span></div><div><b>${num(arts.length)}</b><span>صفحة موثقة</span></div><div><b>${num(Object.keys(gc).length - 1)}</b><span>محافظة</span></div></div>
-    </div>
-    <a href="#/i/${feat.id}" class="fade" style="text-decoration:none"><figure class="frame arch" style="margin:0" data-img="${feat.id}"><div class="ph">${glyph(feat.t)}</div><figcaption><span class="kufi">قطعة ${objNo(feat.id)} · يونسكو ٢٠١٦</span><b>${esc(feat.t)}</b>فن العصا في الصعيد</figcaption></figure></a>
-  </div></section>
-  <section class="sec band m"><div class="w">
-    <div class="sh"><div><h2>الفنون الشعبية.</h2><p>${num(arts.length)} عنصر موثق بالكامل: آلات ورقص وفرجة وألعاب وفن شارع، لكل واحد صفحة كاملة.</p></div><a href="#/c/arts">كل الفنون ›</a></div>
-    <div class="arches">${pick.map(arch).join('')}</div>
-  </div></section>
-  <section class="sec"><div class="w">
-    <div class="sh"><div><h2>مجموعات.</h2><p>مداخل مختارة إلى الأرشيف.</p></div></div>
-    <div class="rail" id="rail">${COLS.map(c => { const items = DATA.filter(c.f), rep = c.rep ? BYID[c.rep] : null;
-      return `<a class="col" href="#/col/${c.k}" style="background:${c.bg}"><div class="bg" ${rep ? `data-img="${rep.id}"` : ''}></div><small>${num(items.length)} عنصر</small><div><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p></div></a>`; }).join('')}</div>
-    <div class="railnav"><button data-d="1" aria-label="السابق">›</button><button data-d="-1" aria-label="التالي">‹</button></div>
-  </div></section>
-  <section class="sec band k prov"><div class="nar"><div class="over" style="color:var(--saffron);justify-content:center">مثل اليوم</div><q>${esc(pv.t)}</q><p>${esc(pv.d)}</p></div></section>
-  <section class="sec"><div class="w">
-    <div class="sh"><div><h2>خمسة أبواب.</h2><p>على تصنيف أطلس المأثورات الشعبية المصري.</p></div></div>
-    <div class="cats">${ORDER.map(k => { const c = CATS[k]; return `<a class="cb" href="#/c/${k}" style="background:${c.col}"><span class="st">${c.st}</span><div><h3>${c.n}</h3><p>${c.d}</p></div><b>${num(cc[k] || 0)}</b></a>`; }).join('')}</div>
-  </div></section>
-  <section class="sec" style="background:var(--paper2)"><div class="w mapwrap">
-    <div>${map(gc)}</div>
-    <div><h2 style="font-size:clamp(40px,6vw,72px)">من كل محافظة.</h2><p style="font-size:19px;color:var(--mute);margin:10px 0 24px">اختار محافظتك وشوف تراثها.</p>
-      <div class="govs">${GOV.map(g => g[0]).sort((a, b) => (gc[b] || 0) - (gc[a] || 0)).map(n => `<a href="#/g/${encodeURIComponent(n)}">${esc(n)}<span>${num(gc[n] || 0)}</span></a>`).join('')}</div></div>
-  </div></section>`;
-  document.querySelectorAll('.railnav button').forEach(b => b.onclick = () => $('#rail').scrollBy({left: b.dataset.d * 330, behavior: 'smooth'}));
-  watch();
-}
-function category(k){
-  const c = CATS[k]; if (!c) return nf();
-  const all = DATA.filter(i => i.c === k).sort((a, b) => (!!b.w) - (!!a.w));
-  const subs = {}; all.forEach(i => subs[i.s] = (subs[i.s] || 0) + 1);
-  const sub = decodeURIComponent((location.hash.split('?s=')[1]) || '');
-  const items = sub ? all.filter(i => i.s === sub) : all;
-  list({over: c.st === 'مكتمل' ? 'باب موثق بالكامل' : 'باب قيد التعميق', color: c.col, title: c.n, desc: c.d, items,
-    chips: `<div class="chips"><a class="chip${sub ? '' : ' on'}" href="#/c/${k}">الكل</a>${Object.entries(subs).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<a class="chip${s === sub ? ' on' : ''}" href="#/c/${k}?s=${encodeURIComponent(s)}">${esc(s)}<span>${num(n)}</span></a>`).join('')}</div>`});
-}
-function gov(n){ const items = DATA.filter(i => i.g === n).sort((a, b) => (!!b.w) - (!!a.w)); list({over:'محافظة', title:n, desc: n === 'عموم مصر' ? 'عناصر منتشرة في أنحاء مصر ولا ترتبط بمحافظة بعينها.' : 'تراث ' + n + ' في الأرشيف.', items}); }
-function coll(k){ const c = COLS.find(x => x.k === k); if (!c) return nf(); list({over:'مجموعة', color:c.bg, title:c.n, desc:c.d, items: DATA.filter(c.f).sort((a, b) => (!!b.w) - (!!a.w))}); }
+function gov(n){ setTab('map'); listPage(topbar() + `<div class="ph-head"><div class="path"><a href="#/map">الخريطة</a></div><h1>${esc(n)}</h1><p>${n === 'عموم مصر' ? 'قطع منتشرة في أنحاء مصر.' : 'تراث ' + esc(n) + ' في الأرشيف.'}</p></div>`, DATA.filter(i => i.g === n).sort(rank)); }
 function search(q){
-  $('#sq').value = q; const n = norm(q);
-  const items = n ? DATA.filter(i => norm([i.t, i.d, i.w, i.s, i.g].join(' ')).includes(n)).sort((a, b) => (norm(b.t).includes(n)) - (norm(a.t).includes(n)) || (!!b.w) - (!!a.w)) : [];
-  list({over:'بحث', title:'«' + q + '»', desc: items.length ? 'نتائج البحث في الأرشيف.' : 'جرّب كلمة أبسط، أو ادخل من الأبواب الخمسة.', items});
+  setTab('s');
+  app.innerHTML = topbar() + `<form class="sbox" id="sf"><input id="sq" type="search" placeholder="ربابة، سبوع، خيامية…" value="${esc(q)}" aria-label="بحث"></form><div id="res"></div>`;
+  const run = v => { const n = norm(v.trim()); const items = n ? DATA.filter(i => norm([i.t, i.s, i.g, i.d, i.w].join(' ')).includes(n)).sort((a, b) => norm(b.t).includes(n) - norm(a.t).includes(n) || rank(a, b)) : [];
+    $('#res').innerHTML = !n ? `<div class="subs" style="flex-wrap:wrap;padding-top:6px">${['ربابة','تحطيب','خيامية','سبوع','موالد','فخار','كحك','أراجوز','نوات','حنة'].map(w => `<a href="#/s/${encodeURIComponent(w)}">${w}</a>`).join('')}</div>` :
+      `<div class="rows">${items.slice(0, 60).map(rowHTML).join('') || '<div class="empty">مفيش نتايج. جرّب كلمة أبسط.</div>'}</div>`; };
+  $('#sf').onsubmit = e => { e.preventDefault(); history.replaceState(null, '', '#/s/' + encodeURIComponent($('#sq').value)); run($('#sq').value); };
+  $('#sq').oninput = e => run(e.target.value);
+  run(q); if (!q) $('#sq').focus();
 }
-function links(it){
-  const q = encodeURIComponent(it.t), e = encodeURIComponent(it.e || it.t);
-  return [
-    it.un && ['ملف مصر في اليونسكو', 'https://ich.unesco.org/ar/state/egypt-EG'],
-    ['ويكيبيديا العربية', 'https://ar.wikipedia.org/w/index.php?search=' + q],
-    it.e && ['ويكيبيديا الإنجليزية', 'https://en.wikipedia.org/w/index.php?search=' + e],
-    ['ويكيميديا كومنز', 'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=' + e],
-    ['أرشيف الإنترنت', 'https://archive.org/search?query=' + e],
-    ['جوجل للفنون والثقافة', 'https://artsandculture.google.com/search?q=' + e],
-    ['مكتبة الكونجرس', 'https://www.loc.gov/search/?q=' + e + '+Egypt'],
-    ['كتب جوجل', 'https://www.google.com/search?tbm=bks&q=' + q]
-  ].filter(Boolean).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
-}
-async function item(id){
-  const it = BYID[id]; if (!it) return nf();
-  const c = CATS[it.c], col = colOf(it), texty = TEXTY.has(it.s);
-  const relIds = (it.r || []).map(x => BYID[x]).filter(Boolean);
-  const more = relIds.length ? relIds : DATA.filter(x => x.id !== id && x.s === it.s).slice(0, 4);
-  document.title = it.t + ' — الأرشيف الحي';
-  const parts = it.w ? [['ما هو', it.w, 1], ['الأصل والتاريخ', it.h], ['الممارسة', it.p], ['أين تراه اليوم', it.l]] : [['ما هو', it.d, 1]];
-  app.innerHTML = `<article>
-  <header class="ih" style="background:${col}"><div class="w">
-    <div class="fade"><div class="crumb"><a href="#/c/${it.c}">${esc(c.n)}</a> · ${esc(it.s)}</div><h1>${esc(it.t)}</h1><p class="tag">${esc((it.w || it.d).split('،')[0].split('.')[0])}.</p></div>
-    ${texty ? '' : `<div class="fade"><figure class="frame arch" style="margin:0" id="hf"><div class="ph">${glyph(it.t)}</div></figure><div class="credit" id="hc"></div></div>`}
-  </div></header><div class="khay"></div>
-  <div class="w body">
-    <div>
-      ${parts.filter(p => p[1]).map((p, i) => `<section class="part fade"><div class="n">${num(i + 1)}</div><h2>${p[0]}</h2><p class="${p[2] ? 'lead' : ''}">${esc(p[1])}</p></section>`).join('')}
-      <div id="wk"></div>
-      <section class="part" id="gb" hidden><div class="n">${num(parts.filter(p => p[1]).length + 1)}</div><h2>من الأرشيف المفتوح</h2><p style="color:var(--mute);font-size:16px;margin-bottom:16px">صور بتراخيص مفتوحة من ويكيميديا كومنز. اضغط على أي صورة لمصدرها.</p><div class="gal" id="gal"></div></section>
-      <section class="part"><h2>ابحث عن المادة الأصلية</h2><p style="color:var(--mute);font-size:16px;margin-bottom:16px">روابط مباشرة إلى أهم الأرشيفات والمكتبات الرقمية المفتوحة.</p><div class="src">${links(it)}</div></section>
-    </div>
-    <aside class="label"><div class="no">قطعة رقم ${objNo(it.id)}</div><b>${esc(it.t)}</b><dl>
-      <div><dt>الباب</dt><dd>${esc(c.n)}</dd></div><div><dt>النوع</dt><dd>${esc(it.s)}</dd></div>
-      <div><dt>الإقليم</dt><dd><a href="#/g/${encodeURIComponent(it.g)}">${esc(it.g)}</a></dd></div>
-      <div><dt>حالة التوثيق</dt><dd><span class="status" style="background:${it.un ? '#00958d' : it.w ? '#e5007d' : '#6b6157'}">${it.un ? 'مدرج في اليونسكو' : it.w ? 'صفحة تعريفية كاملة' : 'مدخل تمهيدي'}</span></dd></div>
-      <div><dt>مشاركة</dt><dd><button id="cp" style="font:700 14px var(--kufi);color:var(--magenta);padding:0">انسخ رابط القطعة</button></dd></div></dl></aside>
-  </div>
-  ${more.length ? `<section class="sec" style="padding-top:20px"><div class="w"><div class="sh"><h2>قطع مرتبطة.</h2></div><div class="arches">${more.map(arch).join('')}</div></div></section>` : ''}
-  </article>`;
-  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast('اتنسخ الرابط'); } catch { toast(location.href); } };
-  watch();
-  if (texty) return;
-  const [a, e, cm] = await Promise.all([wikiAr(it), wikiEn(it), it.e ? commons(it) : Promise.resolve(null)]);
-  if (!location.hash.endsWith(id)) return;
-  const hero = a?.img ? {src:a.img, page:a.url, cr:'ويكيبيديا العربية'} : e?.img ? {src:e.img, page:e.url, cr:'ويكيبيديا'} : cm?.[0] ? {src:cm[0].src, page:cm[0].page, cr:'ويكيميديا كومنز' + (cm[0].by ? ' — ' + cm[0].by : '') + (cm[0].lic ? ' · ' + cm[0].lic : '')} : null;
-  if (hero) { const im = new Image(); im.alt = it.t; im.referrerPolicy = 'no-referrer'; im.onload = () => im.classList.add('ok'); im.src = hero.src; $('#hf').prepend(im); $('#hc').innerHTML = `الصورة: <a href="${esc(hero.page)}" target="_blank" rel="noopener">${esc(hero.cr)}</a>`; }
-  const w = a?.x ? {...a, ar:1} : e?.x ? e : null;
-  if (w) $('#wk').innerHTML = `<div class="wiki fade"><h3>${w.ar ? 'من ويكيبيديا العربية' : 'من ويكيبيديا الإنجليزية'} — ${esc(w.t)}</h3><p ${w.ar ? '' : 'lang="en"'}>${esc(w.x)}</p><a href="${esc(w.url)}" target="_blank" rel="noopener">اقرأ المقال كاملًا ›</a></div>`;
-  const g = (cm || []).filter(x => x.src !== hero?.src);
-  if (g.length) { $('#gb').hidden = false; $('#gal').innerHTML = g.map(x => `<figure><a href="${esc(x.page)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc([x.by, x.lic].filter(Boolean).join(' · ') || 'ويكيميديا كومنز')}</figcaption></figure>`).join(''); }
-}
-function identity(){
-  const sw = [['حبر','#17110d'],['ورق متحفي','#f3ede3;color:#17110d'],['فوشيا المولد','#e5007d'],['أحمر الخيامية','#d52b1e'],['زعفران','#f6b400;color:#17110d'],['فيروزي القيشاني','#00958d'],['نيلة','#22307f']];
-  app.innerHTML = `<header class="lh w fade"><div class="over">دليل الهوية</div><h1>متحف معاصر<br>بجرأة المولد.</h1><p>هوية تجمع هدوء المتحف ووضوحه، مع ألوان زينة الموالد والخيامية.</p></header>
-  <div class="nar about fade"><h2 style="font-size:44px">الألوان</h2><div class="id-sw">${sw.map(([n, c]) => `<div style="background:${c}">${n}</div>`).join('')}</div>
-  <h2 style="font-size:44px">الخطوط</h2><p><span style="font:400 40px var(--disp)">لاله‌زار</span> للعناوين، بروح يافطات الموالد والأفيشات المرسومة.<br><span style="font:700 24px var(--kufi)">ريم كوفي</span> للبطاقات والتسميات، كلافتات المتحف.<br><b>بلكس عربي</b> للنص الطويل، واضح ومريح.</p>
-  <h2 style="font-size:44px;margin-top:30px">العناصر المتكررة</h2><p><b>القوس:</b> إطار كل صورة، مستلهم من المحراب وبوابات الخيامية.<br><b>شريط الخيامية:</b> معينات ملونة تفصل الأقسام.<br><b>خيط الزينة:</b> لمبات المولد أعلى كل صفحة.<br><b>بطاقة القطعة:</b> لكل عنصر رقم وبطاقة متحفية.</p></div><div class="khay" style="margin-top:60px"></div>`;
-}
-function about(){
-  app.innerHTML = `<header class="lh w fade"><div class="over">عن الأرشيف</div><h1>ذاكرة الناس،<br>مفتوحة.</h1></header>
-  <div class="nar about fade"><p>الأرشيف الحي يجمع المأثورات الشعبية المصرية على تصنيف أطلس المأثورات الشعبية المصري: المعتقدات والمعارف، العادات والتقاليد، الأدب الشعبي، الفنون الشعبية، والثقافة المادية.</p>
-  <p>باب الفنون الشعبية مكتمل: لكل قطعة صفحة تشرح ما هي وأصلها وطريقة ممارستها وأين تُرى اليوم. باقي الأبواب قيد التعميق دفعة بعد دفعة.</p>
-  <p>العناصر المدرجة في اليونسكو موثقة من مصدرها الرسمي. باقي الصفحات مداخل تعريفية تحتاج توثيقًا ميدانيًا، والصور تأتي مباشرة من ويكيبيديا وويكيميديا كومنز مع ذكر المصدر والترخيص تحت كل صورة.</p></div><div style="height:90px"></div>`;
-}
-const nf = () => app.innerHTML = '<div class="empty">الصفحة دي مش موجودة. <a href="#/">ارجع للرئيسية</a></div>';
+const nf = () => app.innerHTML = topbar() + '<div class="empty">الصفحة دي مش موجودة. <a href="#/">ارجع للشجرة</a></div>';
+
 function route(){
   const h = location.hash.replace(/^#\/?/, ''), seg = h.split('/'), p = seg[0], a = decodeURIComponent((seg.slice(1).join('/') || '').split('?')[0]);
-  document.title = 'الأرشيف الحي — تراث مصر الشعبي'; window.scrollTo(0, 0);
-  ({'': home, c: () => category(a), g: () => gov(a), i: () => item(a), col: () => coll(a), s: () => search(a), identity, about}[p] || nf)();
+  document.title = 'الأرشيف الحي — تراث مصر الشعبي';
+  if (p !== '') window.scrollTo(0, 0);
+  ({'': tree, b: branches, c: () => category(a), i: () => item(a), map: mapPage, g: () => gov(a), s: () => search(a)}[p] || nf)();
 }
-$('#sform').addEventListener('submit', e => { e.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#/s/' + encodeURIComponent(q); });
-function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 2200); }
-fetch('data.json').then(r => r.json()).then(d => { DATA = d; d.forEach(i => BYID[i.id] = i); addEventListener('hashchange', route); route(); })
-  .catch(() => app.innerHTML = '<div class="empty">تعذّر تحميل الأرشيف. حدّث الصفحة.</div>');
+Promise.all([fetch('data.json').then(r => r.json()), fetch('media.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([d, m]) => {
+  DATA = d; MEDIA = m; d.forEach(i => BY[i.id] = i);
+  addEventListener('hashchange', route); route();
+}).catch(() => app.innerHTML = '<div class="empty">تعذّر تحميل الأرشيف. حدّث الصفحة.</div>');
 })();
