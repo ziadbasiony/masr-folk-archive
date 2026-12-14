@@ -1,1 +1,2272 @@
-{"u03":["Aragoz","Egyptian puppet show aragoz"],"r0524":["Nay flute Egypt","Egyptian ney player"],"r0529":["El Tanbura Port Said","Tanbura band Egypt"],"r0540":["Simsimiyya Port Said","Damma Port Said music"],"r0541":["Nubian dance Aswan","Nubian wedding dance"],"r0547":["Egyptian shadow play","Khayal al-zill puppet"],"r0558":["backgammon Cairo cafe","tawla Egypt"],"r0554":["Egyptian munshid","Sufi singer Egypt mawlid"],"r0556":["Mizmar Egypt band","Egyptian mizmar players"],"r0885":["Reda Troupe","Mahmoud Reda dance"],"r0886":["Egyptian folk dance troupe","National folklore troupe Egypt"],"r0583":["Egyptian glass painting","reverse glass painting Abu Zeid"],"r0584":["Egyptian hand painted cinema poster","hand painted film poster Cairo"],"r0585":["Arabic shop sign Cairo","hand painted sign Cairo"],"r0580":["donkey cart Egypt painted","Egyptian cart decoration"],"r0890":["Mahraganat","Egyptian street wedding music"],"r0549":["snake charmer Egypt","Egyptian snake charmer"],"r0553":["Zikr Cairo","Sufi dhikr Egypt"],"r0474":["Sham el-Nessim","Sham el Nessim Egypt picnic"],"r0478":["Mesaharati","Ramadan drummer Egypt"],"r0480":["Ramadan decorations Cairo street","Ramadan lights Egypt alley"],"r0445":["Sebou Egypt","Egyptian baby seventh day celebration"],"r0725":["Nubian house Aswan","Gharb Soheil Nubian village"],"r0735":["zir water jar Egypt","clay water jar Egypt street"],"r0736":["qulla Egypt","Egyptian water jug qulla"],"r0610":["alabaster workshop Luxor","Luxor alabaster factory"],"r0598":["Wissa Wassef tapestry","Harrania tapestry weaving"],"r0590":["glass blowing Cairo","Egyptian blown glass workshop"],"r0663":["Fatteh Egypt","Fatta Egyptian dish"],"r0684":["Kunafa","Konafa Egypt"],"r0687":["Rice pudding Egypt roz bel laban"],"r0748":["Turkish coffee cezve Egypt","Egyptian coffee kanaka"],"r0367":["Hamsa amulet","Khamsa hand amulet"],"r0730":["Cairo alley","Islamic Cairo street"],"r0609":["Nubian jewellery Aswan market","Nubian silver jewelry"],"r0649":["Aish shamsi","Egyptian sun bread"],"r0701":["sweet potato vendor Cairo","roasted sweet potato cart Egypt"],"r0655":["Sayadeya","Egyptian fish rice sayadeya"],"r0652":["Mish cheese Egypt"],"r0654":["Smoked herring Egypt Sham el-Nessim"],"r0697":["sugarcane juice Egypt","asab juice Cairo"],"r0694":["Sobia drink"],"r0707":["Saidi turban Egypt"],"r0720":["Egyptian gold necklace traditional"],"r0737":["Egyptian clay jar ballas","Qena pottery ballas"],"r0739":["clay stove Egypt village"],"r0751":["sickle harvest Egypt wheat"],"r0750":["fass hoe Egypt farmer"],"r0513":["Threshing sledge Egypt","noreg Egypt"],"r0514":["Saqiya Egypt","water wheel Egypt saqia"],"r0515":["Shaduf Egypt","shaduf irrigation"],"r0516":["Archimedes screw Egypt farmer","tanbour irrigation Egypt"],"r0518":["Egyptian tablia low table","round low dining table Egypt"],"r0502":["Egyptian tea glass","shai Egypt"],"r0507":["kuttab Egypt","Quran school Egypt children"],"r0485":["Mawlid sugar doll Egypt","Arouset el moulid"],"r0489":["Coptic Epiphany Egypt","Ghitas Egypt"],"r0490":["Palm Sunday Egypt palm weaving","Coptic Palm Sunday"],"r0484":["Eid al-Adha sheep Egypt","Cairo sheep market Eid"],"r0493":["Hajj painting Egypt house","Hajj murals Egypt"],"r0465":["Nubian wedding","Nubian bride Aswan"],"r0461":["Egyptian zaffa","Egyptian wedding procession"],"r0476":["Nile flood festival","Wafaa El Nil"]}
+{
+"u04": [
+"Upper Egypt handloom weaving",
+"Akhmim weaving loom"
+],
+"u08": [
+"henna night Egypt",
+"henna hands Egyptian bride"
+],
+"u11": [
+"Cairo metal engraving brass",
+"Khan el Khalili copper engraving"
+],
+"r0305": [
+"Arabian Nights illustration Hasan"
+],
+"r0310": [
+"Nasreddin Hodja",
+"Goha Egypt"
+],
+"r0314": [
+"Adham al-Sharqawi"
+],
+"r0315": [
+"Baibars",
+"Sultan Baybars"
+],
+"r0316": [
+"Sayf ibn Dhi Yazan"
+],
+"r0317": [
+"Antarah ibn Shaddad",
+"Antar and Abla painting"
+],
+"r0318": [
+"Dhat al-Himma"
+],
+"r0319": [
+"Ali al-Zaybaq"
+],
+"r0356": [
+"Arabian Nights illustration",
+"One Thousand and One Nights manuscript"
+],
+"r0357": [
+"Fisherman and the Jinni"
+],
+"r0363": [
+"Kalila wa Dimna"
+],
+"r0341": [
+"Egyptian lullaby cradle"
+],
+"r0342": [
+"Lake Manzala fishermen"
+],
+"r0344": [
+"Nubian music Aswan"
+],
+"r0347": [
+"Sufi inshad Egypt"
+],
+"r0354": [
+"Egyptian children playing street"
+],
+"r0365": [
+"eye amulet Egypt",
+"evil eye amulet"
+],
+"r0368": [
+"coarse salt"
+],
+"r0371": [
+"alum crystal"
+],
+"r0372": [
+"lead pouring ritual"
+],
+"r0386": [
+"amulet case Islamic",
+"hijab amulet"
+],
+"r0388": [
+"cowrie shells divination"
+],
+"r0390": [
+"shrine visit Egypt",
+"Sayyida Zeinab mosque shrine"
+],
+"r0392": [
+"candles shrine Egypt"
+],
+"r0393": [
+"ribbons tied shrine"
+],
+"r0394": [
+"cautery traditional medicine"
+],
+"r0397": [
+"traditional midwife Egypt"
+],
+"r0398": [
+"barber Egypt street"
+],
+"r0399": [
+"fenugreek",
+"Helba Egypt"
+],
+"r0400": [
+"anise seeds"
+],
+"r0402": [
+"caraway"
+],
+"r0403": [
+"Artemisia herba-alba"
+],
+"r0404": [
+"Nigella sativa seeds"
+],
+"r0408": [
+"mud poultice"
+],
+"r0411": [
+"fright cup Islamic bowl",
+"magic bowl Islamic"
+],
+"r0412": [
+"Alexandria storm sea",
+"Alexandria waves Corniche"
+],
+"r0417": [
+"Coptic calendar"
+],
+"r0418": [
+"rain clouds Egypt"
+],
+"r0419": [
+"dream interpretation manuscript"
+],
+"r0420": [
+"old Cairo house interior"
+],
+"r0422": [
+"striped hyena"
+],
+"r0423": [
+"Bride of the Nile"
+],
+"r0425": [
+"Virgin Mary Tree Matariya"
+],
+"r0433": [
+"Abd al-Rahim al-Qinai mosque",
+"Qena mosque Abdel Rahim"
+],
+"r0436": [
+"Mit Damsis monastery"
+],
+"r0437": [
+"Gabal al-Tayr monastery"
+],
+"r0438": [
+"Deir Durunka"
+],
+"r0443": [
+"mawlid swings Egypt",
+"fairground swings Cairo"
+],
+"r0444": [
+"Mawlid Sayyida Zeinab"
+],
+"r0446": [
+"mortar pestle brass"
+],
+"r0449": [
+"qulla sebou"
+],
+"r0450": [
+"Sebou bags"
+],
+"r0451": [
+"Moghat drink"
+],
+"r0453": [
+"circumcision celebration Egypt"
+],
+"r0455": [
+"Egyptian engagement"
+],
+"r0456": [
+"gold jewelry Egypt shop"
+],
+"r0458": [
+"furniture moving Egypt truck"
+],
+"r0460": [
+"Egyptian wedding contract mosque",
+"Katb el-Kitab"
+],
+"r0464": [
+"Egyptian street wedding",
+"wedding tent Cairo"
+],
+"r0466": [
+"Bedouin wedding Egypt"
+],
+"r0467": [
+"mourning women Egypt"
+],
+"r0468": [
+"funeral tent Egypt"
+],
+"r0472": [
+"qurs bread Egypt"
+],
+"r0473": [
+"Cairo cemetery visit",
+"City of the Dead Cairo"
+],
+"r0475": [
+"colored eggs Sham el-Nessim",
+"dyed easter eggs Egypt"
+],
+"r0478": [
+"Mesaharati"
+],
+"r0480": [
+"Ramadan lanterns street Cairo"
+],
+"r0481": [
+"Mawaed el Rahman",
+"Ramadan iftar table street Egypt"
+],
+"r0483": [
+"Eidiya money"
+],
+"r0487": [
+"Belila"
+],
+"r0489": [
+"Coptic Epiphany"
+],
+"r0491": [
+"Coptic fasting food",
+"ful medames"
+],
+"r0492": [
+"Hajj painting house Egypt"
+],
+"r0494": [
+"mawlid sweets Egypt",
+"halawet el moulid"
+],
+"r0497": [
+"mandara",
+"Egyptian guest hall"
+],
+"r0503": [
+"ahwa Cairo coffeehouse",
+"Cairo cafe shisha"
+],
+"r0506": [
+"town crier"
+],
+"r0508": [
+"Cairo alley daily life"
+],
+"r0510": [
+"Egyptian workshop apprentice"
+],
+"r0512": [
+"threshing floor Egypt"
+],
+"r0514": [
+"Saqiya",
+"water wheel Egypt"
+],
+"r0516": [
+"Archimedes screw Egypt"
+],
+"r0517": [
+"fishing Lake Burullus",
+"Lake Qarun fishing"
+],
+"r0518": [
+"tablia",
+"low round table Egypt"
+],
+"r0519": [
+"Egyptian family eating floor"
+],
+"r0520": [
+"ful medames",
+"Egyptian breakfast"
+],
+"r0527": [
+"tabl baladi drum",
+"Egyptian drum player"
+],
+"r0532": [
+"Nubian tar drum"
+],
+"r0533": [
+"arghul"
+],
+"r0534": [
+"rababa Upper Egypt"
+],
+"r0538": [
+"Bedouin dance Egypt"
+],
+"r0539": [
+"Dahiyeh dance"
+],
+"r0542": [
+"Saidi dance"
+],
+"r0544": [
+"raqs baladi"
+],
+"r0545": [
+"Alexandrian dance"
+],
+"r0546": [
+"Egyptian folk dance fellahi"
+],
+"r0547": [
+"shadow play puppets Egypt",
+"Karagoz puppets"
+],
+"r0548": [
+"Sanduq al-Dunya",
+"peep show box"
+],
+"r0550": [
+"monkey performer Egypt"
+],
+"r0551": [
+"samer Upper Egypt"
+],
+"r0554": [
+"Egyptian munshid"
+],
+"r0555": [
+"zaffa Alexandria"
+],
+"r0556": [
+"mizmar wedding Egypt"
+],
+"r0558": [
+"backgammon cafe Cairo",
+"tawla board"
+],
+"r0566": [
+"children playing tag"
+],
+"r0567": [
+"children game street Egypt"
+],
+"r0569": [
+"hopscotch"
+],
+"r0574": [
+"children street game"
+],
+"r0576": [
+"field hockey traditional"
+],
+"r0580": [
+"donkey cart Egypt",
+"decorated cart Egypt"
+],
+"r0581": [
+"traditional tattoo Egypt",
+"Coptic cross tattoo"
+],
+"r0583": [
+"reverse glass painting",
+"Egyptian glass painting"
+],
+"r0584": [
+"hand-painted movie poster Egypt"
+],
+"r0589": [
+"mother of pearl inlay Egypt"
+],
+"r0590": [
+"glass blowing Egypt"
+],
+"r0591": [
+"Ramadan lantern workshop",
+"fanous Ramadan tin"
+],
+"r0594": [
+"leather workshop Egypt"
+],
+"r0595": [
+"gold souk Cairo"
+],
+"r0597": [
+"kilim weaving Egypt"
+],
+"r0598": [
+"Wissa Wassef",
+"Harrania tapestry"
+],
+"r0599": [
+"Kerdasa"
+],
+"r0601": [
+"Fayoum basketry",
+"Tunis village Fayoum"
+],
+"r0602": [
+"Garagos pottery"
+],
+"r0603": [
+"qulla Qena pottery"
+],
+"r0604": [
+"Naqada weaving"
+],
+"r0609": [
+"Nubian jewelry"
+],
+"r0610": [
+"Luxor alabaster",
+"alabaster vase Egypt"
+],
+"r0611": [
+"palm leaf basket oasis"
+],
+"r0612": [
+"Bedouin embroidery Egypt"
+],
+"r0613": [
+"Siwa embroidery"
+],
+"r0614": [
+"Siwa pottery"
+],
+"r0615": [
+"Sinai embroidery"
+],
+"r0616": [
+"Bedouin beadwork"
+],
+"r0617": [
+"Fuwwah kilim"
+],
+"r0618": [
+"Damietta furniture"
+],
+"r0619": [
+"Ezbet el Borg boat building"
+],
+"r0620": [
+"palm frond basket Egypt"
+],
+"r0621": [
+"carpet weaving Egypt"
+],
+"r0622": [
+"El Mahalla textile"
+],
+"r0623": [
+"Manzala palm weaving"
+],
+"r0624": [
+"reed mat weaving"
+],
+"r0625": [
+"Beni Suef kilim"
+],
+"r0626": [
+"Minya pottery"
+],
+"r0627": [
+"mud brick making",
+"mud bricks Egypt"
+],
+"r0628": [
+"palm leaf baskets Egypt"
+],
+"r0629": [
+"blacksmith Egypt"
+],
+"r0630": [
+"carpenter Cairo workshop"
+],
+"r0631": [
+"foot ironing Egypt"
+],
+"r0632": [
+"tinsmith Cairo"
+],
+"r0633": [
+"copper tinning"
+],
+"r0634": [
+"shoemaker Cairo"
+],
+"r0635": [
+"saddle maker"
+],
+"r0636": [
+"mat weaver"
+],
+"r0637": [
+"potter Egypt wheel",
+"Fustat pottery"
+],
+"r0638": [
+"palm cage maker",
+"palm rib crates Egypt"
+],
+"r0639": [
+"attar spice shop Cairo",
+"spice shop Egypt"
+],
+"r0640": [
+"halva tahini"
+],
+"r0641": [
+"oil press traditional Egypt"
+],
+"r0642": [
+"konafa baladi",
+"kunafa dough"
+],
+"r0649": [
+"Aish shamsi",
+"sun bread Luxor"
+],
+"r0650": [
+"oasis bread"
+],
+"r0651": [
+"Areesh cheese"
+],
+"r0652": [
+"Mish cheese"
+],
+"r0654": [
+"smoked herring"
+],
+"r0655": [
+"grilled fish Egypt"
+],
+"r0656": [
+"Sayadiyah"
+],
+"r0657": [
+"Basbousa"
+],
+"r0658": [
+"Feteer meshaltet"
+],
+"r0659": [
+"green chickpeas"
+],
+"r0660": [
+"mango Ismailia"
+],
+"r0661": [
+"Kaware",
+"cow trotters soup"
+],
+"r0664": [
+"Moussaka Egypt"
+],
+"r0670": [
+"lentil soup Egypt"
+],
+"r0671": [
+"Kishk Egypt"
+],
+"r0673": [
+"okra dried"
+],
+"r0675": [
+"Jakoud"
+],
+"r0676": [
+"molasses tahini"
+],
+"r0678": [
+"Roz meammar"
+],
+"r0679": [
+"Hamam mahshi",
+"stuffed pigeon"
+],
+"r0680": [
+"roast duck"
+],
+"r0682": [
+"grilled mullet"
+],
+"r0683": [
+"torshi",
+"Egyptian pickles"
+],
+"r0687": [
+"Roz bel laban",
+"rice pudding"
+],
+"r0688": [
+"Egyptian dates"
+],
+"r0693": [
+"Petit four Egypt",
+"petits fours"
+],
+"r0696": [
+"carob juice"
+],
+"r0697": [
+"sugarcane juice Egypt"
+],
+"r0698": [
+"Turkish coffee spices"
+],
+"r0701": [
+"roasted sweet potato vendor"
+],
+"r0706": [
+"jalabiya Upper Egypt"
+],
+"r0707": [
+"Egyptian turban"
+],
+"r0708": [
+"lasa headscarf"
+],
+"r0709": [
+"taqiyah cap"
+],
+"r0710": [
+"melaya laff"
+],
+"r0711": [
+"burqa Egypt Sinai"
+],
+"r0712": [
+"Egyptian woman shawl"
+],
+"r0713": [
+"Egyptian peasant woman dress"
+],
+"r0714": [
+"Nubian jirjar"
+],
+"r0715": [
+"Bedouin dress Egypt"
+],
+"r0716": [
+"Sinai dress"
+],
+"r0718": [
+"balgha shoes"
+],
+"r0719": [
+"anklet traditional"
+],
+"r0720": [
+"Egyptian gold necklace"
+],
+"r0721": [
+"gold bangles"
+],
+"r0725": [
+"Nubian house",
+"Gharb Soheil"
+],
+"r0727": [
+"reed hut Egypt"
+],
+"r0731": [
+"courtyard house Egypt"
+],
+"r0732": [
+"silo mud Egypt"
+],
+"r0733": [
+"cattle pen Egypt"
+],
+"r0734": [
+"mastaba bench village"
+],
+"r0735": [
+"zir water jar"
+],
+"r0736": [
+"qulla water jug"
+],
+"r0737": [
+"ballas jar"
+],
+"r0738": [
+"copper basin"
+],
+"r0739": [
+"clay stove"
+],
+"r0740": [
+"kerosene stove primus"
+],
+"r0741": [
+"pressure lamp"
+],
+"r0742": [
+"kerosene lamp"
+],
+"r0743": [
+"brass mortar pestle"
+],
+"r0744": [
+"hand quern"
+],
+"r0745": [
+"sieve traditional"
+],
+"r0746": [
+"clay kneading bowl"
+],
+"r0747": [
+"clay pot pickling"
+],
+"r0748": [
+"cezve"
+],
+"r0750": [
+"hoe Egypt"
+],
+"r0753": [
+"palm mat"
+],
+"r0755": [
+"wooden dowry chest"
+],
+"r0816": [
+"Tanta mawlid"
+],
+"r0817": [
+"Abu Hasira"
+],
+"r0818": [
+"Musturud church"
+],
+"r0820": [
+"Mosque of Imam al-Shafi'i"
+],
+"r0821": [
+"Zayn al-Abidin mosque Cairo"
+],
+"r0822": [
+"Sidi Gaber mosque"
+],
+"r0823": [
+"Sidi Bishr mosque"
+],
+"r0824": [
+"Sheikh Shata Damietta"
+],
+"r0825": [
+"Sheikh al-Fuli Minya"
+],
+"r0826": [
+"Desouk mosque"
+],
+"r0830": [
+"Lembi burning Port Said"
+],
+"r0831": [
+"Ismailia folklore festival"
+],
+"r0836": [
+"Bedouin tent majlis"
+],
+"r0844": [
+"cotton harvest Egypt",
+"cotton field Egypt"
+],
+"r0845": [
+"wheat harvest Egypt"
+],
+"r0846": [
+"sugarcane harvest Egypt"
+],
+"r0847": [
+"sugarcane molasses factory"
+],
+"r0849": [
+"land surveying rod"
+],
+"r0850": [
+"bloodletting"
+],
+"r0853": [
+"mint tea Egypt"
+],
+"r0854": [
+"garlic"
+],
+"r0855": [
+"honey jar"
+],
+"r0856": [
+"onions"
+],
+"r0874": [
+"Djinn illustration"
+],
+"r0877": [
+"Tahtib",
+"traditional wrestling Egypt"
+],
+"r0885": [
+"Reda Troupe"
+],
+"r0886": [
+"National Folklore troupe Egypt"
+],
+"r0888": [
+"street theatre Egypt"
+],
+"r0890": [
+"Mahraganat"
+],
+"r0891": [
+"figs olives Marsa Matruh"
+],
+"r0892": [
+"Siwa dates"
+],
+"r0893": [
+"pomegranate"
+],
+"r0894": [
+"charcoal brazier"
+],
+"r0895": [
+"tin cup"
+],
+"r0896": [
+"palm basket"
+],
+"r0897": [
+"palm leaf basket"
+],
+"r0898": [
+"traditional mill Egypt"
+],
+"r0899": [
+"wooden wardrobe antique"
+],
+"r0900": [
+"tin can"
+],
+"r0901": [
+"ladle"
+],
+"r0902": [
+"rolling pin"
+],
+"r0903": [
+"copper bowl"
+],
+"r0904": [
+"copper pot"
+],
+"r0905": [
+"brass ewer"
+],
+"r0907": [
+"brass bed"
+],
+"r0908": [
+"wooden sofa Egypt"
+],
+"r0909": [
+"woven tray"
+],
+"r0910": [
+"basket"
+],
+"r0911": [
+"dome Cairo"
+],
+"r0912": [
+"minaret Cairo"
+],
+"r0917": [
+"Wikala Cairo"
+],
+"r0919": [
+"Alexandria old house"
+],
+"r0922": [
+"oud maker"
+],
+"r0923": [
+"rebab instrument"
+],
+"r0924": [
+"frame drum"
+],
+"r0925": [
+"mizmar"
+],
+"r0927": [
+"mat weaving"
+],
+"r0928": [
+"donkey saddle"
+],
+"r0929": [
+"prayer beads"
+],
+"r0930": [
+"perfume shop Cairo"
+],
+"r0931": [
+"olive oil soap"
+],
+"r0932": [
+"candle making"
+],
+"r0933": [
+"Egyptian shawl weaving"
+],
+"r0934": [
+"tailor Cairo"
+],
+"r0935": [
+"upholsterer"
+],
+"r0937": [
+"Arabic shop sign"
+],
+"n001": [
+"pigeon tower Egypt",
+"dovecote Egypt village"
+],
+"n002": [
+"Rosetta boat building",
+"Rashid boats"
+],
+"n003": [
+"Rosetta houses",
+"Rashid Ottoman house"
+],
+"n004": [
+"wood turning Cairo",
+"mashrabiya workshop"
+],
+"n005": [
+"Khan el-Khalili copper",
+"copper lanterns Cairo"
+],
+"n006": [
+"Ramadan lantern",
+"fanous Ramadan"
+],
+"n007": [
+"Taht el Rab Cairo",
+"lanterns market Cairo"
+],
+"n008": [
+"Bab Zuweila",
+"Khayamiya street"
+],
+"n009": [
+"Akhmim textile",
+"Akhmim weaving"
+],
+"n010": [
+"Assiut tulle",
+"tulle bi telli"
+],
+"n011": [
+"stained glass Cairo mosque",
+"qamariya window"
+],
+"n012": [
+"marble engraving Arabic",
+"marble calligraphy"
+],
+"n013": [
+"bookbinding Cairo",
+"leather bookbinding"
+],
+"n014": [
+"tarboosh maker",
+"fez Cairo"
+],
+"n015": [
+"oud Egypt",
+"Muhammad Ali street oud"
+],
+"n016": [
+"qanun instrument",
+"kanun player"
+],
+"n017": [
+"riq tambourine",
+"riq"
+],
+"n018": [
+"Nubian drums",
+"Nubian frame drum"
+],
+"n019": [
+"kissar lyre",
+"Nubian lyre"
+],
+"n020": [
+"Musicians of the Nile"
+],
+"n021": [
+"Mawlawi Cairo",
+"whirling dervishes Cairo"
+],
+"n022": [
+"Al Tannoura troupe",
+"Wekalet El Ghouri"
+],
+"n023": [
+"dancing horse Egypt",
+"horse dancing Luxor"
+],
+"n024": [
+"horsemen festival Egypt"
+],
+"n025": [
+"Tâb game",
+"tab game Egypt"
+],
+"n026": [
+"mancala",
+"mancala board"
+],
+"n027": [
+"dominoes cafe Egypt",
+"dominoes"
+],
+"n028": [
+"tug of war"
+],
+"n029": [
+"fairground swing"
+],
+"n030": [
+"children tahtib"
+],
+"n031": [
+"children playing tag street"
+],
+"n032": [
+"musical chairs"
+],
+"n033": [
+"donkey ride children Egypt"
+],
+"n034": [
+"kahk Eid cookies",
+"Egyptian kahk"
+],
+"n035": [
+"bakery Egypt Eid"
+],
+"n036": [
+"foul cart",
+"ful cart"
+],
+"n037": [
+"clay oven bread Egypt",
+"village bread baking Egypt"
+],
+"n038": [
+"bettaw",
+"corn bread Egypt"
+],
+"n039": [
+"belila"
+],
+"n040": [
+"roasted nuts Egypt",
+"seeds shop Egypt"
+],
+"n041": [
+"hibiscus drink",
+"karkade"
+],
+"n042": [
+"Egyptian tea glass",
+"tea cafe Cairo"
+],
+"n043": [
+"Friday market Cairo"
+],
+"n044": [
+"Birqash camel market"
+],
+"n045": [
+"village market Egypt",
+"weekly market Egypt"
+],
+"n046": [
+"hammam Cairo",
+"bathhouse Cairo"
+],
+"n047": [
+"village bench Egypt"
+],
+"n048": [
+"water jar street Egypt",
+"sabil Cairo"
+],
+"n049": [
+"Al-Qasr Dakhla",
+"Shali Siwa"
+],
+"n050": [
+"New Gourna",
+"Hassan Fathy Gourna"
+],
+"n051": [
+"malqaf windcatcher",
+"windcatcher Cairo"
+],
+"n052": [
+"mud brick house Egypt",
+"Egyptian village house"
+],
+"n053": [
+"Fayoum waterwheels"
+],
+"n054": [
+"irrigation canal Egypt"
+],
+"n055": [
+"water buffalo Egypt"
+],
+"n056": [
+"donkey cart Cairo"
+],
+"n057": [
+"camel Egypt village"
+],
+"n058": [
+"wheat harvest Egypt",
+"harvest sickle Egypt"
+],
+"n059": [
+"threshing Egypt"
+],
+"n060": [
+"winnowing Egypt",
+"winnowing grain"
+],
+"n061": [
+"cotton picking Egypt"
+],
+"n062": [
+"fishing Nile net",
+"Nile fisherman"
+],
+"n063": [
+"Lake Burullus"
+],
+"n064": [
+"spice shop Cairo",
+"attar Egypt"
+],
+"n065": [
+"hand print wall Egypt"
+],
+"n066": [
+"silver amulet Egypt"
+],
+"n067": [
+"prayer beads",
+"misbaha"
+],
+"n068": [
+"shrine dome Egypt",
+"Sufi shrine Egypt"
+],
+"n069": [
+"Coptic cross tattoo"
+],
+"n070": [
+"Coptic icon"
+],
+"n071": [
+"Saint Catherine monastery"
+],
+"n072": [
+"Sayeda Zeinab mosque"
+],
+"n073": [
+"Ahmad al-Badawi mosque",
+"Tanta mosque"
+],
+"n074": [
+"Desouk mosque",
+"Ibrahim al-Desouki"
+],
+"n075": [
+"Abu Haggag mosque",
+"Abu al-Haggag"
+],
+"n076": [
+"mawlid sweets Egypt",
+"halawet el mouled"
+],
+"n077": [
+"Mahmal procession Cairo",
+"mahmal"
+],
+"n078": [
+"Kiswa Egypt",
+"Dar al-Khoronfish"
+],
+"n079": [
+"Coptic Christmas Egypt"
+],
+"n080": [
+"Coptic Easter Egypt"
+],
+"n081": [
+"Coptic monastery pilgrimage"
+],
+"n082": [
+"Ramadan moon sighting Egypt"
+],
+"n083": [
+"qatayef",
+"kunafa Ramadan"
+],
+"n084": [
+"dried fruits Ramadan Egypt",
+"yamish"
+],
+"n085": [
+"khoshaf"
+],
+"n086": [
+"qamar al-din",
+"apricot leather"
+],
+"n087": [
+"halva tahini"
+],
+"n088": [
+"sesame brittle"
+],
+"n089": [
+"popcorn vendor Egypt"
+],
+"n090": [
+"watermelon cart Egypt"
+],
+"n091": [
+"mango juice shop Egypt",
+"juice shop Cairo"
+],
+"n092": [
+"red dates Egypt",
+"date palm fruit"
+],
+"n093": [
+"date palm climbing",
+"date harvest Egypt"
+],
+"n094": [
+"butter churn traditional"
+],
+"n095": [
+"goatskin bag",
+"waterskin"
+],
+"n096": [
+"Egyptian cheese shop"
+],
+"n097": [
+"peanut harvest"
+],
+"n098": [
+"Egyptian clover field",
+"berseem"
+],
+"n099": [
+"rice planting Egypt",
+"rice field Nile Delta"
+],
+"n100": [
+"ox plough Egypt",
+"plowing Egypt"
+],
+"n101": [
+"winnowing fork"
+],
+"n102": [
+"handloom Egypt"
+],
+"n103": [
+"carpet loom"
+],
+"n104": [
+"drop spindle",
+"spinning wool"
+],
+"n105": [
+"Bedouin rug"
+],
+"n106": [
+"Bedouin tent"
+],
+"n107": [
+"Siwa silver jewelry",
+"Siwa costume"
+],
+"n108": [
+"Bedouin jewelry Sinai"
+],
+"n109": [
+"silver anklet"
+],
+"n110": [
+"Bedouin face veil coins"
+],
+"n111": [
+"Egyptian village women black"
+],
+"n112": [
+"vest traditional Egypt"
+],
+"n113": [
+"markoub shoes"
+],
+"n114": [
+"Nubian colorful baskets",
+"Nubian market Aswan"
+],
+"n115": [
+"Nubian baskets"
+],
+"n116": [
+"Nubian house painting",
+"Gharb Soheil painting"
+],
+"n117": [
+"Nubian henna"
+],
+"n118": [
+"Egyptian zaffa wedding",
+"zaffa"
+],
+"n119": [
+"shamadan dance",
+"candelabra dance"
+],
+"n120": [
+"Egyptian wedding stage"
+],
+"n121": [
+"wedding rings"
+],
+"n122": [
+"candles sebou"
+],
+"n123": [
+"Egyptian cemetery Eid"
+],
+"n124": [
+"Quran reciter Egypt"
+],
+"n125": [
+"Arabic coffee cups"
+],
+"n126": [
+"City of the Dead Cairo",
+"Cairo necropolis"
+],
+"n127": [
+"Cairo cemetery tomb"
+],
+"n128": [
+"Ramadan tent Cairo"
+],
+"n129": [
+"Eid al-Adha Egypt"
+],
+"n130": [
+"Eid prayer Egypt"
+],
+"n131": [
+"children Eid Egypt"
+],
+"n132": [
+"Nayrouz"
+],
+"n133": [
+"Sham el-Nessim park"
+],
+"n134": [
+"Lake Qarun fishermen"
+],
+"n135": [
+"Anfoushi fishermen",
+"Alexandria fishermen"
+],
+"n136": [
+"Alexandria fish market"
+],
+"n137": [
+"Alexandria tram"
+],
+"n138": [
+"horse carriage Luxor",
+"hantour"
+],
+"n139": [
+"blacksmith Cairo street"
+],
+"n140": [
+"coppersmith Cairo"
+],
+"n141": [
+"ful vendor Cairo"
+],
+"n142": [
+"junk dealer cart Cairo"
+],
+"n143": [
+"bread delivery bicycle Cairo"
+],
+"n144": [
+"Khayamiya street Cairo"
+],
+"n145": [
+"Egyptian tent fabric",
+"khayamiya tent"
+],
+"n146": [
+"hand painted cinema poster"
+],
+"n147": [
+"Hajj paintings Egypt",
+"hajj mural"
+],
+"n148": [
+"truck art Egypt",
+"painted truck Egypt"
+],
+"n149": [
+"henna hand",
+"henna design"
+],
+"n150": [
+"facial tattoo Egypt women"
+],
+"n151": [
+"simsimiyya",
+"Port Said music"
+],
+"n152": [
+"Port Said music evening"
+],
+"n153": [
+"Port Said Sham el Nessim"
+],
+"n154": [
+"fishing rod Corniche Alexandria"
+],
+"n155": [
+"Nubian village Aswan"
+],
+"n156": [
+"Bahariya oasis spring",
+"oasis spring Egypt"
+],
+"n157": [
+"Siwa market"
+],
+"n158": [
+"Siwa donkey cart"
+],
+"n159": [
+"Siwa salt lake"
+],
+"n160": [
+"Siwa olives"
+],
+"n161": [
+"Sinai Bedouin",
+"Bedouin tea fire"
+],
+"n162": [
+"dallah coffee pot"
+],
+"n163": [
+"Bedouin bread"
+],
+"n164": [
+"zarb Bedouin"
+],
+"n165": [
+"Sinai camel"
+],
+"n166": [
+"El Quseir fishing"
+],
+"n167": [
+"El Quseir old town"
+],
+"n168": [
+"storyteller Egypt"
+],
+"n169": [
+"Bayt al-Suhaymi"
+],
+"n170": [
+"Al-Muizz Street"
+],
+"n171": [
+"Gamaliya Cairo"
+],
+"n172": [
+"Darb al-Ahmar"
+],
+"n173": [
+"Al-Ghuri complex"
+],
+"n174": [
+"Cairo Citadel"
+],
+"n175": [
+"Gayer-Anderson Museum"
+],
+"n176": [
+"Nilometer Cairo"
+],
+"n177": [
+"Nilometer Roda"
+],
+"n178": [
+"Alexandria Mansheya"
+],
+"n179": [
+"Attarine Alexandria"
+],
+"n180": [
+"Alexandria Corniche"
+],
+"n181": [
+"Ras El Bar"
+],
+"n182": [
+"Damietta sweets",
+"mshabak"
+],
+"n183": [
+"Domiati cheese"
+],
+"n184": [
+"Damietta furniture workshop"
+],
+"n185": [
+"wood carving Egypt"
+],
+"n186": [
+"mat weaving Egypt"
+],
+"n187": [
+"palm frond weaving"
+],
+"n188": [
+"Qena pottery"
+],
+"n189": [
+"pottery kiln Egypt"
+],
+"n190": [
+"potter's wheel"
+],
+"n191": [
+"olive oil soap bars"
+],
+"n192": [
+"perfume bottles Egypt"
+],
+"n193": [
+"gold market Cairo"
+],
+"n194": [
+"Egyptian embroidery"
+],
+"n195": [
+"Dakhla oasis crafts"
+],
+"n196": [
+"Al-Qasr Dakhla"
+],
+"n197": [
+"Shali Siwa"
+],
+"u01": [
+"Sirat Bani Hilal epic"
+],
+"u02": [
+"Tahtib"
+],
+"u03": [
+"Aragoz"
+],
+"u05": [
+"Holy Family in Egypt"
+],
+"u06": [
+"Date palm Egypt"
+],
+"u07": [
+"Simsimiyya"
+],
+"u09": [
+"Koshari"
+],
+"u10": [
+"Arabic calligraphy Egypt"
+],
+"r0306": [
+"Arabian Nights princess illustration"
+],
+"r0307": [
+"ghoul Arabian folklore illustration"
+],
+"r0308": [
+"Egyptian village canal night"
+],
+"r0309": [],
+"r0311": [
+"Hassan and Naima film"
+],
+"r0312": [
+"Shafika and Metwali"
+],
+"r0313": [
+"Yassin and Bahia"
+],
+"r0320": [
+"Abu Zayd al-Hilali",
+"Hilali epic illustration"
+],
+"r0321": [
+"Zanati Khalifa"
+],
+"r0322": [
+"Al-Jazia Hilaliya"
+],
+"r0323": [],
+"r0324": [
+"mawwal singer Egypt"
+],
+"r0325": [],
+"r0326": [],
+"r0327": [],
+"r0328": [],
+"r0329": [
+"mourning women Egypt village"
+],
+"r0330": [],
+"r0331": [
+"rain children Egypt"
+],
+"r0332": [
+"Ramadan lantern children Egypt"
+],
+"r0333": [
+"workers pulling rope Egypt"
+],
+"r0334": [
+"wheat harvest Egypt singing"
+],
+"r0335": [
+"shaduf Egypt"
+],
+"r0336": [
+"woman hand mill grinding"
+],
+"r0337": [
+"builders Egypt mud brick"
+],
+"r0338": [
+"Hajj caravan Egypt"
+],
+"r0339": [
+"henna party Egypt"
+],
+"r0340": [
+"Egyptian wedding procession"
+],
+"r0343": [
+"simsimiyya Port Said"
+],
+"r0345": [
+"Bedouin poetry Egypt"
+],
+"r0346": [
+"Egyptian cafe laughter"
+],
+"r0348": [
+"Sufi singer Egypt",
+"Egyptian munshid"
+],
+"r0355": [
+"children circle game"
+],
+"r0358": [
+"jinn illustration manuscript"
+],
+"r0359": [],
+"r0360": [
+"mermaid Arabic manuscript"
+],
+"r0361": [
+"ghoul illustration"
+],
+"r0362": [],
+"r0364": [
+"rababa poet Egypt"
+],
+"r0366": [
+"Evil eye bead"
+],
+"r0367": [
+"Hamsa"
+],
+"r0369": [
+"incense burner Egypt",
+"bakhoor"
+],
+"r0370": [
+"paper doll evil eye"
+],
+"r0382": [],
+"r0383": [],
+"r0384": [
+"Sufi shrine women Egypt"
+],
+"r0385": [
+"Zar ritual Egypt"
+],
+"r0387": [],
+"r0389": [
+"coffee cup reading"
+],
+"r0391": [
+"votive offering shrine"
+],
+"r0395": [
+"cupping therapy",
+"hijama"
+],
+"r0396": [
+"bone setter traditional"
+],
+"r0401": [
+"cumin seeds"
+],
+"r0405": [
+"myrrh resin"
+],
+"r0406": [
+"Erk sous seller Cairo"
+],
+"r0407": [
+"hibiscus sabdariffa drink",
+"karkadeh"
+],
+"r0409": [],
+"r0410": [
+"Quran recitation healing"
+],
+"r0413": [
+"Alexandria winter storm"
+],
+"r0414": [
+"Alexandria waves storm"
+],
+"r0415": [
+"Alexandria rough sea"
+],
+"r0416": [
+"Alexandria storm January"
+],
+"r0421": [
+"treasure ancient tomb Egypt"
+],
+"r0424": [
+"Nile river night"
+],
+"r0426": [
+"Sayeda Zeinab Mosque"
+],
+"r0427": [
+"Al-Hussein Mosque Cairo"
+],
+"r0428": [
+"Sayyida Nafisa Mosque"
+],
+"r0429": [
+"Mausoleum of Imam al-Shafi'i"
+],
+"r0430": [
+"Mosque of Ahmad al-Badawi Tanta"
+],
+"r0431": [
+"Ibrahim al-Desouki mosque"
+],
+"r0432": [
+"Abu Haggag mosque Luxor"
+],
+"r0434": [
+"Abu al-Abbas al-Mursi Mosque"
+],
+"r0435": [
+"Abu al-Hasan al-Shadhili tomb",
+"Humaithara"
+],
+"r0439": [
+"Sayeda Zeinab moulid"
+],
+"r0440": [
+"Hussein moulid Cairo"
+],
+"r0441": [
+"Sayeda Nafisa mosque"
+],
+"r0442": [
+"moulid food service Egypt"
+],
+"r0445": [
+"Sebou ceremony Egypt"
+],
+"r0447": [
+"sieve traditional"
+],
+"r0448": [],
+"r0452": [],
+"r0454": [
+"baby first haircut"
+],
+"r0457": [],
+"r0459": [
+"henna night bride Egypt"
+],
+"r0461": [
+"zaffa wedding Egypt"
+],
+"r0462": [
+"wedding money dance"
+],
+"r0463": [],
+"r0465": [
+"Nubian wedding"
+],
+"r0469": [],
+"r0470": [],
+"r0471": [],
+"r0474": [
+"Sham el-Nessim"
+],
+"r0476": [
+"Wafaa El-Nil"
+],
+"r0477": [
+"Fanous Ramadan lantern"
+],
+"r0479": [
+"Ramadan cannon Cairo citadel"
+],
+"r0482": [
+"Kahk Egypt"
+],
+"r0484": [
+"Eid sheep Egypt"
+],
+"r0485": [
+"Mawlid sugar doll Egypt"
+],
+"r0486": [
+"Mawlid sweets Egypt"
+],
+"r0488": [],
+"r0490": [
+"Palm Sunday Egypt palm weaving"
+],
+"r0493": [
+"Hajj painting Egypt house"
+],
+"r0495": [],
+"r0496": [
+"Upper Egypt elders council"
+],
+"r0498": [],
+"r0499": [
+"villagers working together Egypt"
+],
+"r0500": [],
+"r0501": [],
+"r0502": [
+"tea glass Egypt"
+],
+"r0505": [
+"village market Egypt"
+],
+"r0507": [
+"kuttab Egypt children Quran"
+],
+"r0509": [],
+"r0511": [
+"wheat harvest Egypt"
+],
+"r0513": [
+"Threshing sledge Egypt"
+],
+"r0515": [
+"Shaduf Egypt"
+],
+"r0521": [
+"Rebab"
+],
+"r0522": [
+"Mizmar"
+],
+"r0523": [
+"Arghul"
+],
+"r0524": [
+"Ney"
+],
+"r0525": [
+"Darbuka"
+],
+"r0526": [
+"Riq"
+],
+"r0529": [
+"El Tanbura Port Said"
+],
+"r0530": [
+"Kawala flute"
+],
+"r0531": [
+"Zills finger cymbals"
+],
+"r0535": [
+"Tanoura dance Egypt"
+],
+"r0537": [
+"Tahtib horse dance Egypt"
+],
+"r0540": [
+"Damma Port Said"
+],
+"r0541": [
+"Nubian dance"
+],
+"r0543": [
+"Raqs assaya stick dance"
+],
+"r0549": [
+"Snake charmer Egypt"
+],
+"r0552": [
+"Hakawati"
+],
+"r0553": [
+"Zikr Egypt"
+],
+"r0557": [
+"Seega game"
+],
+"r0559": [
+"Dominoes cafe Egypt"
+],
+"r0560": [
+"Playing cards Egypt"
+],
+"r0561": [
+"Hide and seek"
+],
+"r0562": [
+"Hopscotch"
+],
+"r0563": [
+"Jump rope"
+],
+"r0564": [
+"Marbles"
+],
+"r0565": [
+"Kite flying"
+],
+"r0568": [
+"Street football Egypt"
+],
+"r0570": [
+"Hoop rolling"
+],
+"r0571": [
+"Spinning top"
+],
+"r0572": [
+"Seven stones game"
+],
+"r0573": [
+"Leapfrog"
+],
+"r0575": [
+"Rag doll"
+],
+"r0577": [
+"Fishing Nile Egypt"
+],
+"r0578": [
+"Pigeon tower Egypt"
+],
+"r0579": [
+"Camel racing Sinai"
+],
+"r0582": [
+"Nubian village painted houses"
+],
+"r0585": [
+"Arabic sign painting Cairo"
+],
+"r0586": [
+"Khayamiya tentmakers Cairo"
+],
+"r0587": [
+"Arabesque woodwork Cairo"
+],
+"r0588": [
+"Mashrabiya Cairo"
+],
+"r0592": [
+"tarboosh maker Cairo"
+],
+"r0593": [
+"Fustat pottery"
+],
+"r0596": [
+"Fustat pottery"
+],
+"r0600": [
+"Tunis village Fayoum pottery"
+],
+"r0605": [
+"Akhmim textile"
+],
+"r0606": [
+"Tulle bi telli Assiut"
+],
+"r0607": [
+"tulle bi telli",
+"Assiut embroidery"
+],
+"r0608": [
+"Nubian basket"
+],
+"r0643": [
+"Ful medames"
+],
+"r0644": [
+"Ta'meya falafel Egypt"
+],
+"r0645": [
+"Molokhia dish"
+],
+"r0646": [
+"Mahshi Egypt"
+],
+"r0647": [
+"Feteer meshaltet"
+],
+"r0648": [
+"Aish baladi bread"
+],
+"r0653": [
+"Fesikh"
+],
+"r0662": [
+"mombar sausage"
+],
+"r0663": [
+"Fatteh Egypt"
+],
+"r0665": [
+"bamia okra stew"
+],
+"r0666": [
+"Egyptian tagine clay pot"
+],
+"r0667": [
+"hawawshi"
+],
+"r0668": [
+"Alexandrian liver"
+],
+"r0669": [
+"bessara"
+],
+"r0672": [
+"kishk Egypt"
+],
+"r0674": [
+"okra Nubian"
+],
+"r0677": [
+"taro Egypt"
+],
+"r0681": [
+"freekeh"
+],
+"r0684": [
+"Kunafa"
+],
+"r0685": [
+"Qatayef"
+],
+"r0686": [
+"Om Ali dessert"
+],
+"r0689": [
+"mahalabiya"
+],
+"r0690": [
+"Basbousa"
+],
+"r0691": [
+"Kahk Egypt"
+],
+"r0692": [
+"ghorayeba cookies"
+],
+"r0694": [
+"sobia drink"
+],
+"r0695": [
+"tamarind drink Egypt"
+],
+"r0699": [
+"hummus el sham"
+],
+"r0700": [
+"lupini beans"
+],
+"r0702": [
+"grilled corn Cairo"
+],
+"r0703": [
+"feteer"
+],
+"r0704": [
+"Koshari"
+],
+"r0705": [
+"Galabeya Egypt"
+],
+"r0717": [
+"Tarboosh"
+],
+"r0722": [
+"Mud brick house Egypt village"
+],
+"r0723": [
+"Mud oven Egypt"
+],
+"r0724": [
+"Pigeon tower Egypt"
+],
+"r0726": [
+"Shali fortress Siwa"
+],
+"r0728": [
+"Sabil-kuttab Cairo"
+],
+"r0729": [
+"Wikala al-Ghuri"
+],
+"r0730": [
+"Cairo alley"
+],
+"r0749": [
+"Shisha Egypt cafe"
+],
+"r0751": [
+"sickle harvest"
+],
+"r0752": [
+"ox plough Egypt"
+],
+"r0754": [
+"kilim Egypt"
+],
+"r0819": [
+"Sayeda Aisha mosque Cairo"
+],
+"r0827": [
+"Abu Simbel sun festival"
+],
+"r0828": [
+"Abu el-Haggag moulid Luxor"
+],
+"r0829": [
+"Siwa Siyaha festival"
+],
+"r0833": [],
+"r0834": [],
+"r0835": [
+"Bedouin council Sinai"
+],
+"r0837": [],
+"r0838": [],
+"r0839": [
+"Lake Manzala fishermen"
+],
+"r0840": [
+"Lake Burullus"
+],
+"r0841": [
+"Lake Qarun"
+],
+"r0842": [
+"Felucca Aswan"
+],
+"r0843": [
+"Nile sailing boat"
+],
+"r0848": [
+"date harvest Egypt"
+],
+"r0852": [],
+"r0858": [
+"hammam Cairo"
+],
+"r0859": [],
+"r0861": [],
+"r0862": [],
+"r0875": [],
+"r0887": [
+"Folk troupes Egypt culture palaces"
+],
+"r0920": [
+"Hassan Fathy New Gourna"
+],
+"r0921": [
+"coppersmith Cairo"
+],
+"r0926": [
+"basket weaving Egypt"
+],
+"r0936": [
+"wood carving Egypt"
+]
+}

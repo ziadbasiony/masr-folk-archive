@@ -1,0 +1,21 @@
+name: collect-candidates
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow open_clip_torch torch torchvision --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: python tools/candidates.py
+      - run: |
+          git config user.name "archive-bot"; git config user.email "archive-bot@users.noreply.github.com"
+          git checkout --orphan cand
+          git rm -rfq --cached .
+          git add cand cand.json wiki.json
+          git commit -qm "candidates"
+          git push -f origin cand
