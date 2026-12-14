@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>الأرشيف الحي — تراث مصر الشعبي</title>
-<meta name="description" content="أرشيف مفتوح للتراث الشعبي المصري: فنون وحرف وعادات ومعتقدات وأدب شعبي، بصور حقيقية ومصادر.">
+<title>الأرشيف الحي · متحف التراث الشعبي المصري</title>
+<meta name="description" content="متحف تفاعلي للتراث الشعبي المصري: ألعاب وأكلات وحرف وحكايات وأغانٍ ومواسم، بمراجعها وأماكنها وعصورها.">
 <meta name="theme-color" content="#f1f0ec">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='6' r='4' fill='%231d1a17'/><path d='M16 10v8M16 18l-9 6M16 18l9 6M16 18v7' stroke='%231d1a17' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='7' cy='26' r='3' fill='%23c2185b'/><circle cx='16' cy='27' r='3' fill='%23b4532a'/><circle cx='25' cy='26' r='3' fill='%231f7a6c'/></svg>">
-<link rel="preload" href="fonts/ReadexPro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/Marhey.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page" id="app"><div class="empty">بيحمّل الأرشيف…</div></div>
-<div class="tabs"><nav aria-label="التنقل">
-  <a href="#/" data-t="tree"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.5"/><path d="M12 7v6m0 0-7 5m7-5 7 5m-7-5v6"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="19" cy="19" r="2"/></svg>الشجرة</a>
-  <a href="#/map" data-t="map"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>الخريطة</a>
-  <a href="#/s" data-t="s"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>بحث</a>
-</nav></div>
-
+<main id="app" class="page"><p class="note">جارٍ فتح الأرشيف…</p></main>
+<footer class="tabs"><nav>
+  <a href="#/" data-p="home"><svg viewBox="0 0 24 24"><path d="M12 21v-7M12 14c-5 0-8-3-8-7 3-3 6-3 8 0 2-3 5-3 8 0 0 4-3 7-8 7z"/></svg>الشجرة</a>
+  <a href="#/sayings" data-p="sayings"><svg viewBox="0 0 24 24"><path d="M4 9h16v10H4zM4 9l2-4h12l2 4M10 13h4"/></svg>الأمثال</a>
+  <a href="#/s" data-p="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>بحث</a>
+  <a href="#/form" data-p="form"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3"/></svg>الاستمارة</a>
+  <a href="#/fav" data-p="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>محفوظاتي</a>
+</nav></footer>
 <script src="plates.js"></script>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
