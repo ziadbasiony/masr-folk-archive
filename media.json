@@ -69,6 +69,78 @@
 "f": "img/u03/1.jpg",
 "w": 700,
 "h": 455
+},
+{
+"title": "File:Puppeteer, Yano Yachō (1823).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Puppeteer,_Yano_Yach%C5%8D_(1823).jpg",
+"by": "Yano Yachō (1782 - 1825)",
+"lic": "CC0",
+"desc": "Puppeteer (Ebisu-mawashi), woodblock print (surimono)",
+"wiki": "",
+"f": "img/u03/102.jpg",
+"w": 1400,
+"h": 538,
+"new": 1
+},
+{
+"title": "File:Bercerita dengan Wayang.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bercerita_dengan_Wayang.jpg",
+"by": "Candra Firmansyah",
+"lic": "CC BY-SA 4.0",
+"desc": "Wayang Kulit, also known as Wajang Koelit, is a form of puppet theatre art originated from Indonesian island of Java",
+"wiki": "",
+"f": "img/u03/103.jpg",
+"w": 1400,
+"h": 935,
+"new": 1
+},
+{
+"title": "File:The puppeteer - Charles Bridge, Prague, Czech Republic.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_puppeteer_-_Charles_Bridge,_Prague,_Czech_Republic.jpg",
+"by": "Klejdi Shtrepi",
+"lic": "CC BY-SA 4.0",
+"desc": "Performing",
+"wiki": "",
+"f": "img/u03/104.jpg",
+"w": 1045,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Puppeteer experimenting with 3D.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Puppeteer_experimenting_with_3D.jpg",
+"by": "Edouard.getaz",
+"lic": "CC BY-SA 3.0",
+"desc": "Giants Are Small's workshop",
+"wiki": "",
+"f": "img/u03/105.jpg",
+"w": 1280,
+"h": 853,
+"new": 1
+},
+{
+"title": "File:Puppeteer in a town square in Greece.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Puppeteer_in_a_town_square_in_Greece.jpg",
+"by": "Annatsach",
+"lic": "CC BY-SA 4.0",
+"desc": "A puppeteer playing with a puppet that represents himself, in a town square in Greece.",
+"wiki": "",
+"f": "img/u03/106.jpg",
+"w": 1400,
+"h": 937,
+"new": 1
+},
+{
+"title": "File:Puppeteer (Ebisu-mawashi), Yano Yachō, 1823, Detail.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Puppeteer_(Ebisu-mawashi),_Yano_Yach%C5%8D,_1823,_Detail.jpg",
+"by": "Yano Yachō (1782-1825)",
+"lic": "CC0",
+"desc": "Puppeteer (Ebisu-mawashi)",
+"wiki": "",
+"f": "img/u03/107.jpg",
+"w": 721,
+"h": 713,
+"new": 1
 }
 ],
 "u05": [
@@ -972,6 +1044,54 @@
 "f": "img/r0513/3.jpg",
 "w": 791,
 "h": 493
+},
+{
+"title": "File:A village threshing floor. Showing a primitive threshing-sledge drawn by buffaloes, and a peasant separating the chaff from the grain with a winnowing fork. The huts of the village are (NYPL b10607452-80793).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_village_threshing_floor._Showing_a_primitive_threshing-sledge_drawn_by_buffaloes,_and_a_peasant_separating_the_chaff_from_the_grain_with_a_winnowing_fork._The_huts_of_the_village_are_(NYPL_b10607452-80793).jpg",
+"by": "Scan by NYPL",
+"lic": "Public domain",
+"desc": "* Colonel Wilson, ed.",
+"wiki": "",
+"f": "img/r0513/102.jpg",
+"w": 1225,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:The Norek, a machine used by the modern Egyptians for threshing corn. (1847) - TIMEA.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_Norek,_a_machine_used_by_the_modern_Egyptians_for_threshing_corn._(1847)_-_TIMEA.jpg",
+"by": "Unknown authorUnknown author",
+"lic": "CC BY-SA 2.5",
+"desc": "An illustration of a man riding a threshing sledge pulled by oxen",
+"wiki": "",
+"f": "img/r0513/103.jpg",
+"w": 1024,
+"h": 710,
+"new": 1
+},
+{
+"title": "File:A threshing-floor. Peasants winnowing grain with large wooden forks, and a team dragging a sledge, the under surface of which is armed with sharp flints, to cut up the straw (NYPL b10607452-80401).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_threshing-floor._Peasants_winnowing_grain_with_large_wooden_forks,_and_a_team_dragging_a_sledge,_the_under_surface_of_which_is_armed_with_sharp_flints,_to_cut_up_the_straw_(NYPL_b10607452-80401).jpg",
+"by": "Scan by NYPL",
+"lic": "Public domain",
+"desc": "* Colonel Wilson, ed.",
+"wiki": "",
+"f": "img/r0513/104.jpg",
+"w": 1210,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:A dictionary of the Bible.. (1887) (14595384047).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_dictionary_of_the_Bible.._(1887)_(14595384047).jpg",
+"by": "Schaff, Philip, 1819-1893",
+"lic": "No restrictions",
+"desc": "Identifier: dictionaryofbibl01scha (find matches)\nTitle: A dictionary of the Bible..\nYear: 1887 (1880s)\nAuthors:  Schaff",
+"wiki": "",
+"f": "img/r0513/105.jpg",
+"w": 1400,
+"h": 868,
+"new": 1
 }
 ],
 "r0521": [
@@ -1057,6 +1177,18 @@
 "f": "img/r0524/4.jpg",
 "w": 807,
 "h": 1400
+},
+{
+"title": "File:The history of Herodotus. A new English version, ed. with copious notes and appendices, illustrating the history and geography of Herodotus, from the most recent sources of information; and embodying (14576452120).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_history_of_Herodotus._A_new_English_version,_ed._with_copious_notes_and_appendices,_illustrating_the_history_and_geography_of_Herodotus,_from_the_most_recent_sources_of_information;_and_embodying_(14576452120).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: historyherodotus02hero (find matches)\nTitle: The history of Herodotus. A new English version, ed. with copio",
+"wiki": "",
+"f": "img/r0524/102.jpg",
+"w": 1400,
+"h": 873,
+"new": 1
 }
 ],
 "r0525": [
@@ -1184,6 +1316,78 @@
 "f": "img/r0529/6.jpg",
 "w": 1400,
 "h": 932
+},
+{
+"title": "File:Joueur de Simsimiyya (Institut du Monde Arabe, Paris) (8237760204).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Joueur_de_Simsimiyya_(Institut_du_Monde_Arabe,_Paris)_(8237760204).jpg",
+"by": "Jean-Pierre Dalbéra from Paris, France",
+"lic": "CC BY 2.0",
+"desc": "Joueur de Simsimiyya (lyre égyptienne) et chanteur\nMusicien de l'orchestre \"El Tanbura\" de Port-Saïd en Egypte en concer",
+"wiki": "",
+"f": "img/r0529/104.jpg",
+"w": 1024,
+"h": 1024,
+"new": 1
+},
+{
+"title": "File:Joueur de Simsimiyya (Institut du Monde Arabe, Paris) (8237758136).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Joueur_de_Simsimiyya_(Institut_du_Monde_Arabe,_Paris)_(8237758136).jpg",
+"by": "Jean-Pierre Dalbéra from Paris, France",
+"lic": "CC BY 2.0",
+"desc": "Joueur de Simsimiyya (lyre égyptienne) et soliste principal. Musicien de l'orchestre \"El Tanbura\" de Port-Saïd en Egypte",
+"wiki": "",
+"f": "img/r0529/105.jpg",
+"w": 1024,
+"h": 1024,
+"new": 1
+},
+{
+"title": "File:Two Egyptian Drummers.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Two_Egyptian_Drummers.jpg",
+"by": "Ahmed Emad H",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0529/106.jpg",
+"w": 1400,
+"h": 1128,
+"new": 1
+},
+{
+"title": "File:Members of theZar Masters.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Members_of_theZar_Masters.jpg",
+"by": "Ahmed Emad H",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0529/107.jpg",
+"w": 1400,
+"h": 1051,
+"new": 1
+},
+{
+"title": "File:Dance with Zar Masters.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Dance_with_Zar_Masters.jpg",
+"by": "Ahmed Emad H",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0529/108.jpg",
+"w": 1400,
+"h": 1013,
+"new": 1
+},
+{
+"title": "File:Singer man.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Singer_man.jpg",
+"by": "Ahmed Emad H",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0529/109.jpg",
+"w": 931,
+"h": 1400,
+"new": 1
 }
 ],
 "r0530": [
@@ -1348,6 +1552,30 @@
 "f": "img/r0541/1.jpg",
 "w": 1400,
 "h": 1050
+},
+{
+"title": "File:النوبي الموسيقي.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%86%D9%88%D8%A8%D9%8A_%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%8A.jpg",
+"by": "Mostafa rabi",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image of \"African people at work\" from",
+"wiki": "",
+"f": "img/r0541/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:A wedding ceremony in the Marginalized Nubian Community in Kenya.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_wedding_ceremony_in_the_Marginalized_Nubian_Community_in_Kenya.jpg",
+"by": "Maliqbhai",
+"lic": "CC BY-SA 4.0",
+"desc": "Nubian mothers escorting a bride ( fully covered from head to toe) from her mother's home to where her wedding will be c",
+"wiki": "",
+"f": "img/r0541/103.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
 }
 ],
 "r0543": [
@@ -1385,6 +1613,78 @@
 "f": "img/r0549/1.jpg",
 "w": 1024,
 "h": 822
+},
+{
+"title": "File:Egyptian characters, etc. Snake charmer, Cairo LOC matpc.01622.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Egyptian_characters,_etc._Snake_charmer,_Cairo_LOC_matpc.01622.jpg",
+"by": "Matson Collection",
+"lic": "Public domain",
+"desc": "Title: Egyptian characters, etc. Snake charmer, Cairo\nAbstract/medium: G. Eric and Edith Matson Photograph Collection\n\nP",
+"wiki": "",
+"f": "img/r0549/103.jpg",
+"w": 1400,
+"h": 1028,
+"new": 1
+},
+{
+"title": "File:Wilhelm Gentz - Snake Charmer.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Wilhelm_Gentz_-_Snake_Charmer.jpg",
+"by": "Wilhelm Gentz",
+"lic": "Public domain",
+"desc": "Oil on canvas, 23 1/2 x 36 1/2 in.",
+"wiki": "",
+"f": "img/r0549/104.jpg",
+"w": 1400,
+"h": 891,
+"new": 1
+},
+{
+"title": "File:La charmeuse de serpents by Louis Edouard Fournier.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:La_charmeuse_de_serpents_by_Louis_Edouard_Fournier.jpg",
+"by": "Louis Édouard Fournier",
+"lic": "CC0",
+"desc": "Une charmeuse de serpents dans une Égypte ancienne supposée",
+"wiki": "",
+"f": "img/r0549/105.jpg",
+"w": 1400,
+"h": 1058,
+"new": 1
+},
+{
+"title": "File:Reptiles and birds. A popular account of the various orders; with a description of the habits and economy of the most interesting. (1873) (14769437713).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Reptiles_and_birds._A_popular_account_of_the_various_orders;_with_a_description_of_the_habits_and_economy_of_the_most_interesting._(1873)_(14769437713).jpg",
+"by": "Figuier, Louis, 1819-1894;\n\nGillmore, Parker",
+"lic": "No restrictions",
+"desc": "Identifier: reptilesbirdspo00figu (find matches)\nTitle: Reptiles and birds. A popular account of the various orders; wit",
+"wiki": "",
+"f": "img/r0549/106.jpg",
+"w": 912,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Reptiles and birds - a popular account of the various orders; with a description of the habits and economy of the most interesting (1869) (14745580001).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Reptiles_and_birds_-_a_popular_account_of_the_various_orders;_with_a_description_of_the_habits_and_economy_of_the_most_interesting_(1869)_(14745580001).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: reptilesbirdspop00figu (find matches)\nTitle: Reptiles and birds : a popular account of the various orders; w",
+"wiki": "",
+"f": "img/r0549/107.jpg",
+"w": 904,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Reptiles and birds - a popular account of their various orders, with a description of the habits and economy of the most interesting (1883) (14752302685).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Reptiles_and_birds_-_a_popular_account_of_their_various_orders,_with_a_description_of_the_habits_and_economy_of_the_most_interesting_(1883)_(14752302685).jpg",
+"by": "Figuier, Louis, 1819-1894;\n\nGillmore, Parker",
+"lic": "No restrictions",
+"desc": "Identifier: reptilesbirds00figu (find matches)\nTitle: Reptiles and birds : a popular account of their various orders, wi",
+"wiki": "",
+"f": "img/r0549/108.jpg",
+"w": 907,
+"h": 1400,
+"new": 1
 }
 ],
 "r0552": [
@@ -1444,6 +1744,78 @@
 "f": "img/r0553/5.jpg",
 "w": 1400,
 "h": 576
+},
+{
+"title": "File:Sufi dhikr cirlce in Siwa Oasis, Egypt.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sufi_dhikr_cirlce_in_Siwa_Oasis,_Egypt.jpg",
+"by": "Enas El Masry",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0553/105.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:The flute player.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_flute_player.jpg",
+"by": "Yousef Naser Mohamed Mohamed",
+"lic": "CC BY-SA 4.0",
+"desc": "A flute player during a Sufi religious celebration of the Mawlid of Abdel Rahim al-Qenawi in Qena, Egypt. It is a nation",
+"wiki": "",
+"f": "img/r0553/106.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:طقس الدوران الصوفي (المولوية) في مصر.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D9%82%D8%B3_%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D9%86_%D8%A7%D9%84%D8%B5%D9%88%D9%81%D9%8A_(%D8%A7%D9%84%D9%85%D9%88%D9%84%D9%88%D9%8A%D8%A9)_%D9%81%D9%8A_%D9%85%D8%B5%D8%B1.jpg",
+"by": "Abdo tahoon",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image with the theme \"Rites and Rituals\" from:",
+"wiki": "",
+"f": "img/r0553/107.jpg",
+"w": 1086,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:التنورة في رمضان.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AA%D9%86%D9%88%D8%B1%D8%A9_%D9%81%D9%8A_%D8%B1%D9%85%D8%B6%D8%A7%D9%86.jpg",
+"by": "Hananelmahmoudy123",
+"lic": "CC BY-SA 4.0",
+"desc": "The beginnings of the Tanoura dance go back to the Mevlevi and the Sufi order, which was founded by Jalal al-Din al-Rumi",
+"wiki": "",
+"f": "img/r0553/108.jpg",
+"w": 1000,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:راقص المولوية الصوفي يؤدي الدوران الروحي كجزء من الطقوس والتقاليد الصوفية في مصر.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%B1%D8%A7%D9%82%D8%B5_%D8%A7%D9%84%D9%85%D9%88%D9%84%D9%88%D9%8A%D8%A9_%D8%A7%D9%84%D8%B5%D9%88%D9%81%D9%8A_%D9%8A%D8%A4%D8%AF%D9%8A_%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D9%86_%D8%A7%D9%84%D8%B1%D9%88%D8%AD%D9%8A_%D9%83%D8%AC%D8%B2%D8%A1_%D9%85%D9%86_%D8%A7%D9%84%D8%B7%D9%82%D9%88%D8%B3_%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D9%84%D9%8A%D8%AF_%D8%A7%D9%84%D8%B5%D9%88%D9%81%D9%8A%D8%A9_%D9%81%D9%8A_%D9%85%D8%B5%D8%B1.jpg",
+"by": "Abdo tahoon",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image with the theme \"Rites and Rituals\" from:",
+"wiki": "",
+"f": "img/r0553/109.jpg",
+"w": 1091,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:رقص المولوية.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%82%D8%B5_%D8%A7%D9%84%D9%85%D9%88%D9%84%D9%88%D9%8A%D8%A9.jpg",
+"by": "Hananelmahmoudy123",
+"lic": "CC BY-SA 4.0",
+"desc": "The Mevlevi is one of the Sunni Sufi orders. Founded by Sheikh Jalal Al-Din Al-Roumi. He is of Afghani origin and birth.",
+"wiki": "",
+"f": "img/r0553/110.jpg",
+"w": 1400,
+"h": 1251,
+"new": 1
 }
 ],
 "r0557": [
@@ -3258,6 +3630,1096 @@
 "f": "img/r0936/1.jpg",
 "w": 776,
 "h": 1280
+}
+],
+"r0367": [
+{
+"title": "File:Medina of Hammamet, Tunesien Januar 2015 03.JPG",
+"page": "https://commons.wikimedia.org/wiki/File:Medina_of_Hammamet,_Tunesien_Januar_2015_03.JPG",
+"by": "Kritzolina",
+"lic": "CC BY-SA 4.0",
+"desc": "Medina of Hammamet",
+"wiki": "",
+"f": "img/r0367/101.jpg",
+"w": 1400,
+"h": 1050,
+"new": 1
+},
+{
+"title": "File:Хамса амулет - Hamsa amulet - חמסה.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D0%BC%D1%81%D0%B0_%D0%B0%D0%BC%D1%83%D0%BB%D0%B5%D1%82_-_Hamsa_amulet_-_%D7%97%D7%9E%D7%A1%D7%94.jpg",
+"by": "PretoriaTravel",
+"lic": "CC BY-SA 3.0",
+"desc": "Hamsa amulet with Hebrew inscription",
+"wiki": "",
+"f": "img/r0367/102.jpg",
+"w": 1400,
+"h": 1030,
+"new": 1
+},
+{
+"title": "File:Tunisian hamsa amulet necklace.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Tunisian_hamsa_amulet_necklace.jpg",
+"by": "Lilymichou.\n\nThe original uploader was Lilymichou at English Wikipedia.",
+"lic": "CC BY-SA 4.0",
+"desc": "Tunisian jewellery.",
+"wiki": "",
+"f": "img/r0367/103.jpg",
+"w": 1080,
+"h": 1039,
+"new": 1
+},
+{
+"title": "File:Hand Of Fatima necklace.JPG",
+"page": "https://commons.wikimedia.org/wiki/File:Hand_Of_Fatima_necklace.JPG",
+"by": "Readra22",
+"lic": "CC BY-SA 3.0",
+"desc": "It is a pendant necklace consisting of ten Hands of Fatima; was a popular piece of jewelry women wore for protection.",
+"wiki": "",
+"f": "img/r0367/104.jpg",
+"w": 1400,
+"h": 949,
+"new": 1
+}
+],
+"r0461": [
+{
+"title": "File:Egypt - A Native Wedding Procession (80) (n.d.) - front - TIMEA.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Egypt_-_A_Native_Wedding_Procession_(80)_(n.d.)_-_front_-_TIMEA.jpg",
+"by": "Lehnert &amp; Landrock",
+"lic": "CC BY-SA 2.5",
+"desc": "Large group clad in black robes marching",
+"wiki": "",
+"f": "img/r0461/101.jpg",
+"w": 1024,
+"h": 554,
+"new": 1
+},
+{
+"title": "File:EGYPT - A Native Wedding Procession, A (80) (n.d.) - front - TIMEA.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:EGYPT_-_A_Native_Wedding_Procession,_A_(80)_(n.d.)_-_front_-_TIMEA.jpg",
+"by": "Lehnert &amp; Landrock",
+"lic": "CC BY-SA 2.5",
+"desc": "A group of people walking",
+"wiki": "",
+"f": "img/r0461/102.jpg",
+"w": 1024,
+"h": 554,
+"new": 1
+}
+],
+"r0465": [
+{
+"title": "File:Egypt-Nubian wedding.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Egypt-Nubian_wedding.jpg",
+"by": "The original uploader was Sms at Spanish Wikipedia.",
+"lic": "CC BY-SA 3.0",
+"desc": "De es::en:Image:Egypt-Nubian weeding.jpg\nNubian Wedding near Aswan.\nMore pictures of my travel in Egypt and Israel at :\n",
+"wiki": "",
+"f": "img/r0465/101.jpg",
+"w": 717,
+"h": 538,
+"new": 1
+},
+{
+"title": "File:A wedding ceremony in the Marginalized Nubian Community in Kenya.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_wedding_ceremony_in_the_Marginalized_Nubian_Community_in_Kenya.jpg",
+"by": "Maliqbhai",
+"lic": "CC BY-SA 4.0",
+"desc": "Nubian mothers escorting a bride ( fully covered from head to toe) from her mother's home to where her wedding will be c",
+"wiki": "",
+"f": "img/r0465/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+}
+],
+"r0474": [
+{
+"title": "File:Sham El Nessim in Ancient Egypt.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sham_El_Nessim_in_Ancient_Egypt.jpg",
+"by": "Ancient Egyptian",
+"lic": "Public domain",
+"desc": "Sham El Nessim in Ancient Egypt",
+"wiki": "",
+"f": "img/r0474/101.jpg",
+"w": 872,
+"h": 500,
+"new": 1
+},
+{
+"title": "File:احتفالات شم النسيم بالقناطر الخيرية 02.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA_%D8%B4%D9%85_%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85_%D8%A8%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9_02.jpg",
+"by": "Doaa Adel",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image with the theme \"Rites and Rituals\" from:",
+"wiki": "",
+"f": "img/r0474/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:احتفالات شم النسيم بالقناطر الخيرية 01.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA_%D8%B4%D9%85_%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D9%85_%D8%A8%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9_01.jpg",
+"by": "Doaa Adel",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image with the theme \"Rites and Rituals\" from:",
+"wiki": "",
+"f": "img/r0474/103.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Fesikh-Desouk.JPG",
+"page": "https://commons.wikimedia.org/wiki/File:Fesikh-Desouk.JPG",
+"by": "Faris knight",
+"lic": "CC BY-SA 4.0",
+"desc": "فسيخ من دسوق، مصر",
+"wiki": "",
+"f": "img/r0474/104.jpg",
+"w": 862,
+"h": 1400,
+"new": 1
+}
+],
+"r0476": [
+{
+"title": "File:ModernEgypt, Festival of the Nile at Cairo, BAP 24819.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:ModernEgypt,_Festival_of_the_Nile_at_Cairo,_BAP_24819.jpg",
+"by": "Frederic Louis Norden",
+"lic": "Public domain",
+"desc": "Festival of the Nile at Cairo.",
+"wiki": "",
+"f": "img/r0476/101.jpg",
+"w": 1400,
+"h": 720,
+"new": 1
+},
+{
+"title": "File:Mosaic Banquet during the Festival of the Nile Flooding - Altes Museum, Berlin (52670358562).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mosaic_Banquet_during_the_Festival_of_the_Nile_Flooding_-_Altes_Museum,_Berlin_(52670358562).jpg",
+"by": "Jamie Heath from United Kingdom",
+"lic": "CC BY-SA 2.0",
+"desc": "Praeneste\nIn the 18th Century in the Collection W. von Bayreuth.\n\nThis section with couples reclining underneath pergola",
+"wiki": "",
+"f": "img/r0476/102.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Mosaic Banquet during the Festival of the Nile Flooding - Altes Museum, Berlin (52670857451).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mosaic_Banquet_during_the_Festival_of_the_Nile_Flooding_-_Altes_Museum,_Berlin_(52670857451).jpg",
+"by": "Jamie Heath from United Kingdom",
+"lic": "CC BY-SA 2.0",
+"desc": "Praeneste\nIn the 18th Century in the Collection W. von Bayreuth.\n\nThis section with couples reclining underneath pergola",
+"wiki": "",
+"f": "img/r0476/103.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Mosaic Banquet during the Festival of the Nile Flooding - Altes Museum, Berlin (52670358457).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mosaic_Banquet_during_the_Festival_of_the_Nile_Flooding_-_Altes_Museum,_Berlin_(52670358457).jpg",
+"by": "Jamie Heath from United Kingdom",
+"lic": "CC BY-SA 2.0",
+"desc": "Praeneste\nIn the 18th Century in the Collection W. von Bayreuth.\n\nThis section with couples reclining underneath pergola",
+"wiki": "",
+"f": "img/r0476/104.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+}
+],
+"r0484": [
+{
+"title": "File:Eid al adha compilation.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Eid_al_adha_compilation.jpg",
+"by": "Viceskeeni2",
+"lic": "CC BY 4.0",
+"desc": "Photo compilation for Eid al Adha",
+"wiki": "",
+"f": "img/r0484/101.jpg",
+"w": 1400,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Chamsa,Eid al Adha,Kairo.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Chamsa,Eid_al_Adha,Kairo.jpg",
+"by": "Bertramz at German Wikipedia",
+"lic": "CC BY-SA 3.0 de",
+"desc": "Fatimahand-Abdruck mit Schafsblut am islamischen Opferfest, Kairo, nahe Midan Talat Harb",
+"wiki": "",
+"f": "img/r0484/102.jpg",
+"w": 1280,
+"h": 811,
+"new": 1
+}
+],
+"r0485": [
+{
+"title": "File:COLLECTIE TROPENMUSEUM Suikerwerkfiguren ter gelegenheid van de viering van mawlid an-nabi TMnr 20043356.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Suikerwerkfiguren_ter_gelegenheid_van_de_viering_van_mawlid_an-nabi_TMnr_20043356.jpg",
+"by": "",
+"lic": "CC BY-SA 3.0",
+"desc": "Dia uit een serie foto's die is gemaakt bij de aankoop van een aantal suikerwerkfiguren en mallen om suikerwerkfiguren i",
+"wiki": "",
+"f": "img/r0485/101.jpg",
+"w": 700,
+"h": 453,
+"new": 1
+}
+],
+"r0490": [
+{
+"title": "File:Im Inneren der koptisch-orthodoxen St.-Markus-Kathedrale, Alexandria, Ägypten.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Im_Inneren_der_koptisch-orthodoxen_St.-Markus-Kathedrale,_Alexandria,_%C3%84gypten.jpg",
+"by": "Roland Unger",
+"lic": "CC BY-SA 3.0",
+"desc": "Inside the Coptic orthodox Cathedral of St. Mark, Alexandria, Egypt",
+"wiki": "",
+"f": "img/r0490/101.jpg",
+"w": 800,
+"h": 533,
+"new": 1
+},
+{
+"title": "File:AlexMarkCathedralInside2.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:AlexMarkCathedralInside2.jpg",
+"by": "Roland Unger",
+"lic": "CC BY-SA 3.0",
+"desc": "Inside the Coptic orthodox Cathedral of St. Mark, Alexandria, Egypt",
+"wiki": "",
+"f": "img/r0490/102.jpg",
+"w": 800,
+"h": 533,
+"new": 1
+}
+],
+"r0493": [
+{
+"title": "File:A Pilgrim's House, with the Supposed Adventures of his Pilgrimage to Mecca Painted on its Exterior. (1911) - TIMEA.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_Pilgrim%27s_House,_with_the_Supposed_Adventures_of_his_Pilgrimage_to_Mecca_Painted_on_its_Exterior._(1911)_-_TIMEA.jpg",
+"by": "Sladen, Douglas Brooke Wheelton, 1856-1947",
+"lic": "CC BY-SA 2.5",
+"desc": "“A PILGRIM’S HOUSE, WITH THE SUPPOSED ADVENTURES OF HIS PILGRIMAGE TO MECCA PAINTED ON ITS EXTERIOR.”The front wall of a",
+"wiki": "",
+"f": "img/r0493/101.jpg",
+"w": 1024,
+"h": 606,
+"new": 1
+},
+{
+"title": "File:HaddschiHaus-Oberägypten.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:HaddschiHaus-Ober%C3%A4gypten.jpg",
+"by": "user:Dr. Meierhofer",
+"lic": "CC BY-SA 3.0",
+"desc": "House of a \"Haddschi\" (a Muslim who has already visited Mekka) Near Luxor, Upper Egypt",
+"wiki": "",
+"f": "img/r0493/102.jpg",
+"w": 956,
+"h": 654,
+"new": 1
+}
+],
+"r0502": [
+{
+"title": "File:A glwaa of tea on the Nile in Cairo.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_glwaa_of_tea_on_the_Nile_in_Cairo.jpg",
+"by": "DawoudHusseini",
+"lic": "CC BY-SA 4.0",
+"desc": "A glass of tea while sitting on the Nile banks very inspiring",
+"wiki": "",
+"f": "img/r0502/101.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Sweet Tea in Glass.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sweet_Tea_in_Glass.jpg",
+"by": "Allthebees",
+"lic": "CC0",
+"desc": "Cup of chilled Milos Sweet tea in a clear glass in front of a computer on a wooden tabletop.",
+"wiki": "",
+"f": "img/r0502/102.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+}
+],
+"r0507": [
+{
+"title": "File:Sabil-kuttab-wikala of Qaitbay.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sabil-kuttab-wikala_of_Qaitbay.jpg",
+"by": "Casual Builder",
+"lic": "CC BY-SA 4.0",
+"desc": "The sabil-kuttab of the wikala of Sultan Qa'it Bay near al-Azhar; the sabil is below, the kuttab above.",
+"wiki": "",
+"f": "img/r0507/101.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Wikala-sabil-kuttab of Qaitbay 03.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Wikala-sabil-kuttab_of_Qaitbay_03.jpg",
+"by": "Casual Builder",
+"lic": "CC BY-SA 4.0",
+"desc": "Main portal of the Wikala of Sultan Qa'it Bay near al-Azhar",
+"wiki": "",
+"f": "img/r0507/102.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+}
+],
+"r0515": [
+{
+"title": "File:EGYPT. - Shaduf (n.d.) - back - TIMEA.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:EGYPT._-_Shaduf_(n.d.)_-_back_-_TIMEA.jpg",
+"by": "B. Livadas &amp; Coutsicos",
+"lic": "CC BY-SA 2.5",
+"desc": "Three men weighing hay",
+"wiki": "",
+"f": "img/r0515/101.jpg",
+"w": 1024,
+"h": 738,
+"new": 1
+},
+{
+"title": "File:Ipuy shaduf.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Ipuy_shaduf.jpg",
+"by": "Norman de Garis Davies",
+"lic": "Public domain",
+"desc": "Scene of gardener using a Shaduf, Tomb of Ipuy at Deir-el-Medina, West bank of  Thebes, TT217.",
+"wiki": "",
+"f": "img/r0515/102.jpg",
+"w": 1303,
+"h": 971,
+"new": 1
+},
+{
+"title": "File:Pyramids of Gizeh. The three pyramids with 'shaduf' in foreground LOC matpc.00437.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Pyramids_of_Gizeh._The_three_pyramids_with_%27shaduf%27_in_foreground_LOC_matpc.00437.jpg",
+"by": "Matson Collection",
+"lic": "Public domain",
+"desc": "Title: Pyramids of Gizeh. The three pyramids with \"shaduf\" in foreground\nAbstract/medium: G. Eric and Edith Matson Photo",
+"wiki": "",
+"f": "img/r0515/103.jpg",
+"w": 977,
+"h": 1400,
+"new": 1
+}
+],
+"r0540": [
+{
+"title": "File:Joueur de Simsimiyya (Institut du Monde Arabe, Paris) (8237758136).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Joueur_de_Simsimiyya_(Institut_du_Monde_Arabe,_Paris)_(8237758136).jpg",
+"by": "Jean-Pierre Dalbéra from Paris, France",
+"lic": "CC BY 2.0",
+"desc": "Joueur de Simsimiyya (lyre égyptienne) et soliste principal. Musicien de l'orchestre \"El Tanbura\" de Port-Saïd en Egypte",
+"wiki": "",
+"f": "img/r0540/101.jpg",
+"w": 1024,
+"h": 1024,
+"new": 1
+},
+{
+"title": "File:Joueur de Simsimiyya (Institut du Monde Arabe, Paris) (8237760204).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Joueur_de_Simsimiyya_(Institut_du_Monde_Arabe,_Paris)_(8237760204).jpg",
+"by": "Jean-Pierre Dalbéra from Paris, France",
+"lic": "CC BY 2.0",
+"desc": "Joueur de Simsimiyya (lyre égyptienne) et chanteur\nMusicien de l'orchestre \"El Tanbura\" de Port-Saïd en Egypte en concer",
+"wiki": "",
+"f": "img/r0540/102.jpg",
+"w": 1024,
+"h": 1024,
+"new": 1
+},
+{
+"title": "File:ضمة سمسمية.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%B6%D9%85%D8%A9_%D8%B3%D9%85%D8%B3%D9%85%D9%8A%D8%A9.jpg",
+"by": "Aarroo95",
+"lic": "CC BY-SA 4.0",
+"desc": "The \"Semsmya\" instrument is an authentic cultural and civilizational heritage that pulsates with enthusiasm and life, co",
+"wiki": "",
+"f": "img/r0540/103.jpg",
+"w": 1400,
+"h": 922,
+"new": 1
+}
+],
+"r0547": [
+{
+"title": "File:The shadow of me.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_shadow_of_me.jpg",
+"by": "Mohamed Hozyen Ahmed",
+"lic": "CC BY-SA 4.0",
+"desc": "only my shadow play with me",
+"wiki": "",
+"f": "img/r0547/101.jpg",
+"w": 1400,
+"h": 917,
+"new": 1
+},
+{
+"title": "File:Light and Shadow, A Vibrant Domino Match.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Light_and_Shadow,_A_Vibrant_Domino_Match.jpg",
+"by": "Omarshebl15",
+"lic": "CC BY-SA 4.0",
+"desc": "A group of men immersed in a domino game, each move filled with anticipation. Warm light casts dramatic shadows across t",
+"wiki": "",
+"f": "img/r0547/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Bike and Shadow.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bike_and_Shadow.jpg",
+"by": "Mohamed Hozyen",
+"lic": "CC BY-SA 4.0",
+"desc": "life style and view of the upper Egypt",
+"wiki": "",
+"f": "img/r0547/103.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Bonaparte et le sphinx (Vignola, 1896).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bonaparte_et_le_sphinx_(Vignola,_1896).jpg",
+"by": "Amédée Vignola",
+"lic": "Public domain",
+"desc": "14e tableau du Sphinx (Le Sphinx, épopée lyrique en 16 tableaux, poème et musique de Georges Fragerolle, ombres et décor",
+"wiki": "",
+"f": "img/r0547/104.jpg",
+"w": 777,
+"h": 600,
+"new": 1
+},
+{
+"title": "File:الاصدقاء.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D9%82%D8%A7%D8%A1.jpg",
+"by": "Mostafa ali 96",
+"lic": "CC BY-SA 4.0",
+"desc": "Two children while going to play the game in the era of the era",
+"wiki": "",
+"f": "img/r0547/105.jpg",
+"w": 881,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Handbook of archaeology, Egyptian - Greek - Etruscan - Roman (1867) (14594843627).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Handbook_of_archaeology,_Egyptian_-_Greek_-_Etruscan_-_Roman_(1867)_(14594843627).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: handbookofarchae00west (find matches)\nTitle: Handbook of archaeology, Egyptian - Greek - Etruscan - Roman\nYe",
+"wiki": "",
+"f": "img/r0547/106.jpg",
+"w": 510,
+"h": 1400,
+"new": 1
+}
+],
+"r0558": [
+{
+"title": "File:Mentone, Cairo and Corfu (1896) (14597051098).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mentone,_Cairo_and_Corfu_(1896)_(14597051098).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: mentonecairocorf00wool (find matches)\nTitle: Mentone, Cairo and Corfu\nYear: 1896 (1890s)\nAuthors:  Woolson, ",
+"wiki": "",
+"f": "img/r0558/101.jpg",
+"w": 1400,
+"h": 975,
+"new": 1
+}
+],
+"r0580": [
+{
+"title": "File:(Text Page to) Aegypte. (to accompany) L'Afriqve en plusieurs cartes novvelles, et exactes; & en divers traittes de geographie (IA dr text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575040).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:(Text_Page_to)_Aegypte._(to_accompany)_L%27Afriqve_en_plusieurs_cartes_novvelles,_et_exactes;_%26_en_divers_traittes_de_geographie_(IA_dr_text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575040).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.040 is a part of image group 11575.000.Desc",
+"wiki": "",
+"f": "img/r0580/101.jpg",
+"w": 1098,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:(Text Page to) Aegypte. (to accompany) L'Afriqve en plusieurs cartes novvelles, et exactes; & en divers traittes de geographie (IA dr text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575044).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:(Text_Page_to)_Aegypte._(to_accompany)_L%27Afriqve_en_plusieurs_cartes_novvelles,_et_exactes;_%26_en_divers_traittes_de_geographie_(IA_dr_text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575044).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.044 is a part of image group 11575.000.Desc",
+"wiki": "",
+"f": "img/r0580/102.jpg",
+"w": 1106,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:(Text Page to) Aegypte. (to accompany) L'Afriqve en plusieurs cartes novvelles, et exactes; & en divers traittes de geographie (IA dr text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575042).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:(Text_Page_to)_Aegypte._(to_accompany)_L%27Afriqve_en_plusieurs_cartes_novvelles,_et_exactes;_%26_en_divers_traittes_de_geographie_(IA_dr_text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575042).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.042 is a part of image group 11575.000.Doub",
+"wiki": "",
+"f": "img/r0580/103.jpg",
+"w": 1400,
+"h": 928,
+"new": 1
+},
+{
+"title": "File:(Text Page to) Aegypte. (to accompany) L'Afriqve en plusieurs cartes novvelles, et exactes; & en divers traittes de geographie (IA dr text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575041).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:(Text_Page_to)_Aegypte._(to_accompany)_L%27Afriqve_en_plusieurs_cartes_novvelles,_et_exactes;_%26_en_divers_traittes_de_geographie_(IA_dr_text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575041).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.041 is a part of image group 11575.000.Doub",
+"wiki": "",
+"f": "img/r0580/104.jpg",
+"w": 1400,
+"h": 932,
+"new": 1
+},
+{
+"title": "File:(Text Page to) Aegypte. (to accompany) L'Afriqve en plusieurs cartes novvelles, et exactes; & en divers traittes de geographie (IA dr text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575043).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:(Text_Page_to)_Aegypte._(to_accompany)_L%27Afriqve_en_plusieurs_cartes_novvelles,_et_exactes;_%26_en_divers_traittes_de_geographie_(IA_dr_text-page-to-aegypte-to-accompany-lafriqve-en-plusieurs-cartes-novvel-11575043).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.043 is a part of image group 11575.000.Doub",
+"wiki": "",
+"f": "img/r0580/105.jpg",
+"w": 1400,
+"h": 932,
+"new": 1
+},
+{
+"title": "File:Royaume et desert de Barca - et l'Aegypte divisee en ses principales parties. Par N. Sanson d' Abbeville (IA dr royaume-et-desert-de-barca-et-laegypte-divisee-en-ses-principales-partie-11575032).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Royaume_et_desert_de_Barca_-_et_l%27Aegypte_divisee_en_ses_principales_parties._Par_N._Sanson_d%27_Abbeville_(IA_dr_royaume-et-desert-de-barca-et-laegypte-divisee-en-ses-principales-partie-11575032).jpg",
+"by": "Sanson, Nicolas, 1600-1667\nPeyrounin, Abraham\nL'Huilier, Jan.",
+"lic": "Public domain",
+"desc": "Zoomable full resolution image available at davidrumsey.com.This image 11575.032 is a part of image group 11575.000.Copp",
+"wiki": "",
+"f": "img/r0580/106.jpg",
+"w": 1400,
+"h": 942,
+"new": 1
+}
+],
+"r0583": [
+{
+"title": "File:-Egyptian Court, Eastern Wall of Principal Court; Egyptian Court, Principal Facade towards the Nave; Lions in the Egyptian Court; -Colonnade Adorned with Egyptian Paintings- MET DP322154.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:-Egyptian_Court,_Eastern_Wall_of_Principal_Court;_Egyptian_Court,_Principal_Facade_towards_the_Nave;_Lions_in_the_Egyptian_Court;_-Colonnade_Adorned_with_Egyptian_Paintings-_MET_DP322154.jpg",
+"by": "Philip Henry Delamotte",
+"lic": "CC0",
+"desc": "Photograph; Photographs",
+"wiki": "",
+"f": "img/r0583/101.jpg",
+"w": 1161,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Roundel with Mary of Egypt crossing the Jordan MET DP122247.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Roundel_with_Mary_of_Egypt_crossing_the_Jordan_MET_DP122247.jpg",
+"by": "anonymous",
+"lic": "CC0",
+"desc": "South Netherlandish; Roundel; Glass-Stained",
+"wiki": "",
+"f": "img/r0583/102.jpg",
+"w": 1400,
+"h": 1116,
+"new": 1
+},
+{
+"title": "File:Stained glass of the middle ages in England and France (1913) (14592871930).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Stained_glass_of_the_middle_ages_in_England_and_France_(1913)_(14592871930).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: stainedglassofmi00arno (find matches)\nTitle: Stained glass of the middle ages in England &amp; France\nYear: ",
+"wiki": "",
+"f": "img/r0583/103.jpg",
+"w": 1400,
+"h": 1123,
+"new": 1
+},
+{
+"title": "File:Galla Placidia (rechts) und ihre Kinder.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Galla_Placidia_(rechts)_und_ihre_Kinder.jpg",
+"by": "Unknown authorUnknown author",
+"lic": "Public domain",
+"desc": "A miniature painting on gilded glass medallion http://www.hp.uab.edu/image_archive/ulh/painting01.jpg from Santa Giulia ",
+"wiki": "",
+"f": "img/r0583/104.jpg",
+"w": 1370,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:The Abduction of Europa painted on a glass beaker, from Roman Egypt, found in Begram, It dates to the 1st century AD and is part of the Begram Treasure, Afghanistan, Guimet Museum, Paris (49280347508).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_Abduction_of_Europa_painted_on_a_glass_beaker,_from_Roman_Egypt,_found_in_Begram,_It_dates_to_the_1st_century_AD_and_is_part_of_the_Begram_Treasure,_Afghanistan,_Guimet_Museum,_Paris_(49280347508).jpg",
+"by": "Carole Raddato from FRANKFURT, Germany",
+"lic": "CC BY-SA 2.0",
+"desc": "The Abduction of Europa painted on a glass beaker, from Roman Egypt, found in Begram, It dates to the 1st century AD and",
+"wiki": "",
+"f": "img/r0583/105.jpg",
+"w": 934,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Flucht nach Ägypten Hinterglas KGM F2459.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Flucht_nach_%C3%84gypten_Hinterglas_KGM_F2459.jpg",
+"by": "User:FA2010",
+"lic": "Public domain",
+"desc": "Flucht nach Ägypten; Hinterglasmalerei; Flandern (Tournai?), Anfang 15. Jh.\n\nKunstgewerbemuseum Berlin, Inv. Nr. F 2459",
+"wiki": "",
+"f": "img/r0583/106.jpg",
+"w": 1400,
+"h": 1248,
+"new": 1
+}
+],
+"r0585": [
+{
+"title": "File:Flickr - schmuela - Blue Nile Grocery.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Flickr_-_schmuela_-_Blue_Nile_Grocery.jpg",
+"by": "Karen Green",
+"lic": "CC BY-SA 2.0",
+"desc": "Suzuki Super-Carry in front of the Blue Nile Grocery",
+"wiki": "",
+"f": "img/r0585/101.jpg",
+"w": 1400,
+"h": 1050,
+"new": 1
+},
+{
+"title": "File:Interview with Comrade George Habash Edit.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Interview_with_Comrade_George_Habash_Edit.jpg",
+"by": "Popular Front for the Liberation of Palestine",
+"lic": "Public domain",
+"desc": "This interview originally took place in Arabic with Al-Hadaf on 3 August 1974, and includes a discussion of the results ",
+"wiki": "",
+"f": "img/r0585/102.jpg",
+"w": 924,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Interview with Comrade George Habash.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Interview_with_Comrade_George_Habash.jpg",
+"by": "Popular Front for the Liberation of Palestine",
+"lic": "Public domain",
+"desc": "This interview originally took place in Arabic with Al-Hadaf on 3 August 1974, and includes a discussion of the results ",
+"wiki": "",
+"f": "img/r0585/103.jpg",
+"w": 924,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:George Habash Portrait.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:George_Habash_Portrait.jpg",
+"by": "Popular Front for the Liberation of Palestine",
+"lic": "Public domain",
+"desc": "This interview originally took place in Arabic with Al-Hadaf on 3 August 1974, and includes a discussion of the results ",
+"wiki": "",
+"f": "img/r0585/104.jpg",
+"w": 1205,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Cairo Board of Trade Building, 7th Street, Cairo, IL.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Cairo_Board_of_Trade_Building,_7th_Street,_Cairo,_IL.jpg",
+"by": "w_lemay",
+"lic": "CC BY-SA 2.0",
+"desc": "Built in 1912, this Renaissance Revival-style building was constructed to house the Cairo Board of Trade and various oth",
+"wiki": "",
+"f": "img/r0585/105.jpg",
+"w": 1400,
+"h": 1050,
+"new": 1
+},
+{
+"title": "File:Cairo Board of Trade Building, 7th Street, Cairo, IL - 54371280673.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Cairo_Board_of_Trade_Building,_7th_Street,_Cairo,_IL_-_54371280673.jpg",
+"by": "w_lemay",
+"lic": "CC BY-SA 2.0",
+"desc": "Built in 1912, this Renaissance Revival-style building was constructed to house the Cairo Board of Trade and various oth",
+"wiki": "",
+"f": "img/r0585/106.jpg",
+"w": 1050,
+"h": 1400,
+"new": 1
+}
+],
+"r0598": [
+{
+"title": "File:Wool Dyed with Reseda. (1).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Wool_Dyed_with_Reseda._(1).jpg",
+"by": "Glennweiss",
+"lic": "CC BY-SA 4.0",
+"desc": "Yellow wool dyed with reseda in 2016 for the tapestries woven at the Ramses Wissa Wassef Art Centre, Giza, Egypt",
+"wiki": "",
+"f": "img/r0598/101.jpg",
+"w": 1200,
+"h": 706,
+"new": 1
+}
+],
+"r0649": [
+{
+"title": "File:Egyptian - Scarab of Neferu-Re - Walters 4256 - Bottom.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Egyptian_-_Scarab_of_Neferu-Re_-_Walters_4256_-_Bottom.jpg",
+"by": "Anonymous (Egypt)Unknown author",
+"lic": "Public domain",
+"desc": "The ancient Egyptians believed that the dung beetle, the Scarabaeus sacer, was one of the manifestations of the sun god.",
+"wiki": "",
+"f": "img/r0649/101.jpg",
+"w": 1400,
+"h": 1400,
+"new": 1
+}
+],
+"r0652": [
+{
+"title": "File:Mish Mish (49492487042).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mish_Mish_(49492487042).jpg",
+"by": "Kent Wang from London, United Kingdom",
+"lic": "CC BY-SA 2.0",
+"desc": "Alicante, Valencia.",
+"wiki": "",
+"f": "img/r0652/101.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Mish Mish (49492483912).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mish_Mish_(49492483912).jpg",
+"by": "Kent Wang from London, United Kingdom",
+"lic": "CC BY-SA 2.0",
+"desc": "Alicante, Valencia.",
+"wiki": "",
+"f": "img/r0652/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+}
+],
+"r0663": [
+{
+"title": "File:The President, Smt. Droupadi Murmu and Prime Minister Narendra Modi welcoming the President of Egypt Abdel Fatteh el-Sisi for gala dinner at Bharat Mandapam, in Pragati Maidan, New Delhi on September 09, 2023.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_President,_Smt._Droupadi_Murmu_and_Prime_Minister_Narendra_Modi_welcoming_the_President_of_Egypt_Abdel_Fatteh_el-Sisi_for_gala_dinner_at_Bharat_Mandapam,_in_Pragati_Maidan,_New_Delhi_on_September_09,_2023.jpg",
+"by": "Prime Minister's Office",
+"lic": "GODL-India",
+"desc": "The President, Smt. Droupadi Murmu and PM welcoming the World leaders for gala dinner at Bharat Mandapam, in Pragati Mai",
+"wiki": "",
+"f": "img/r0663/101.jpg",
+"w": 1400,
+"h": 1093,
+"new": 1
+},
+{
+"title": "File:Egyptian Fattah.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Egyptian_Fattah.jpg",
+"by": "Oh127",
+"lic": "CC BY-SA 4.0",
+"desc": "Egyptian Fattah, popular dish for Eid Al-Adha",
+"wiki": "",
+"f": "img/r0663/102.jpg",
+"w": 1400,
+"h": 788,
+"new": 1
+},
+{
+"title": "File:The National Archives UK - CO 1069-14-10.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_National_Archives_UK_-_CO_1069-14-10.jpg",
+"by": "The National Archives UK - Flickr account",
+"lic": "OGL v1.0",
+"desc": "Four members of Commission, Mr Sukumar Sen (Indian member), Colonel Abd el Fatteh (Egyptian member), Mr Warwick Perkins ",
+"wiki": "",
+"f": "img/r0663/103.jpg",
+"w": 766,
+"h": 770,
+"new": 1
+}
+],
+"r0684": [
+{
+"title": "File:Kunafa, Bangalore (2025) 05.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_05.jpg",
+"by": "Gpkp",
+"lic": "CC BY-SA 4.0",
+"desc": "Pistachio Kunafa, RR Nagar, Bangalore (2025)",
+"wiki": "",
+"f": "img/r0684/101.jpg",
+"w": 1400,
+"h": 1054,
+"new": 1
+},
+{
+"title": "File:Kunafa, Bangalore (2025) 07.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_07.jpg",
+"by": "Gpkp",
+"lic": "CC BY-SA 4.0",
+"desc": "Caramel Kunafa, RR Nagar, Bangalore (2025)",
+"wiki": "",
+"f": "img/r0684/102.jpg",
+"w": 1400,
+"h": 1054,
+"new": 1
+},
+{
+"title": "File:Kunafa, Bangalore (2025) 06.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_06.jpg",
+"by": "Gpkp",
+"lic": "CC BY-SA 4.0",
+"desc": "Caramel Kunafa, RR Nagar, Bangalore (2025)",
+"wiki": "",
+"f": "img/r0684/103.jpg",
+"w": 1400,
+"h": 1054,
+"new": 1
+},
+{
+"title": "File:Kunafa, Bangalore (2025) 03.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_03.jpg",
+"by": "Gpkp",
+"lic": "CC BY-SA 4.0",
+"desc": "Kunafa plain without addon, RR Nagar, Bangalore (2025)",
+"wiki": "",
+"f": "img/r0684/104.jpg",
+"w": 1400,
+"h": 1054,
+"new": 1
+}
+],
+"r0694": [
+{
+"title": "File:كأس سوبيا.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D9%83%D8%A3%D8%B3_%D8%B3%D9%88%D8%A8%D9%8A%D8%A7.jpg",
+"by": "موسى",
+"lic": "CC BY-SA 3.0",
+"desc": "كأس من مشروب السوبيا -",
+"wiki": "",
+"f": "img/r0694/101.jpg",
+"w": 1012,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:سوبيا مأكولة مضافا إليها قرفة.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%88%D8%A8%D9%8A%D8%A7_%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A9_%D9%85%D8%B6%D8%A7%D9%81%D8%A7_%D8%A5%D9%84%D9%8A%D9%87%D8%A7_%D9%82%D8%B1%D9%81%D8%A9.jpg",
+"by": "Mo Hany.Afife",
+"lic": "Public domain",
+"desc": "This work was uploaded within an activity of Egypt Wikimedians User Group.  Feel free to drop your question on the works",
+"wiki": "",
+"f": "img/r0694/102.jpg",
+"w": 788,
+"h": 1400,
+"new": 1
+}
+],
+"r0720": [
+{
+"title": "File:耳環與項鏈.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%E8%80%B3%E7%92%B0%E8%88%87%E9%A0%85%E9%8F%88.jpg",
+"by": "丘崈",
+"lic": "CC0",
+"desc": "To give an idea of how much gold came from Nubia during the New Kingdom (which lasted between 1550 and 1070 BCE), we sho",
+"wiki": "",
+"f": "img/r0720/101.jpg",
+"w": 1400,
+"h": 788,
+"new": 1
+},
+{
+"title": "File:項鏈與耳環.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:%E9%A0%85%E9%8F%88%E8%88%87%E8%80%B3%E7%92%B0.jpg",
+"by": "丘崈",
+"lic": "CC0",
+"desc": "The earring consist of four gold wires twisted into a braid, ending in a flower calyx and a lion protome. The opposite p",
+"wiki": "",
+"f": "img/r0720/102.jpg",
+"w": 1400,
+"h": 788,
+"new": 1
+}
+],
+"r0725": [
+{
+"title": "File:Shabatka portrait, Aswan Nubian museum.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Shabatka_portrait,_Aswan_Nubian_museum.jpg",
+"by": "Aidan McRae Thomson",
+"lic": "CC BY-SA 2.0",
+"desc": "Head of the Nubian Pharoah Shabatka.\nAswan's Nubian museum opened in 1997 and houses an extensive collection of sculptur",
+"wiki": "",
+"f": "img/r0725/101.jpg",
+"w": 945,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Taharqa portrait, Aswan Nubian museum.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Taharqa_portrait,_Aswan_Nubian_museum.jpg",
+"by": "Aidan McRae Thomson",
+"lic": "CC BY-SA 2.0",
+"desc": "Head of the Nubian Pharoah Taharqa.\nAswan's Nubian museum opened in 1997 and houses an extensive collection of sculpture",
+"wiki": "",
+"f": "img/r0725/102.jpg",
+"w": 945,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Old Nubian Guest House and Restaurant, Aswan, AG, EGY (48027172902).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Old_Nubian_Guest_House_and_Restaurant,_Aswan,_AG,_EGY_(48027172902).jpg",
+"by": "Warren LeMay from Cullowhee, NC, United States",
+"lic": "CC0",
+"desc": "Old Nubian Guest House and Restaurant, Aswan, AG, EGY",
+"wiki": "",
+"f": "img/r0725/103.jpg",
+"w": 1400,
+"h": 1049,
+"new": 1
+},
+{
+"title": "File:Old Nubian Guest House and Restaurant, Aswan, AG, EGY (48027063811).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Old_Nubian_Guest_House_and_Restaurant,_Aswan,_AG,_EGY_(48027063811).jpg",
+"by": "Warren LeMay from Cullowhee, NC, United States",
+"lic": "CC0",
+"desc": "Old Nubian Guest House and Restaurant, Aswan, AG, EGY",
+"wiki": "",
+"f": "img/r0725/104.jpg",
+"w": 1400,
+"h": 1050,
+"new": 1
+}
+],
+"r0730": [
+{
+"title": "File:Cairo Alley 6 (54303339531).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Cairo_Alley_6_(54303339531).jpg",
+"by": "Aline Roldan",
+"lic": "CC BY 2.0",
+"desc": "Street Photography - Egypt, Cairo",
+"wiki": "",
+"f": "img/r0730/101.jpg",
+"w": 1168,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Cairo Alley 8 (54303586523).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Cairo_Alley_8_(54303586523).jpg",
+"by": "Aline Roldan",
+"lic": "CC BY 2.0",
+"desc": "Street Photography - Egypt, Cairo",
+"wiki": "",
+"f": "img/r0730/102.jpg",
+"w": 1400,
+"h": 1040,
+"new": 1
+}
+],
+"r0751": [
+{
+"title": "File:Wheat ploughing.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Wheat_ploughing.jpg",
+"by": "Ahmed Flex777",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image with the theme \"Farm to Plate\" from:",
+"wiki": "",
+"f": "img/r0751/101.jpg",
+"w": 1400,
+"h": 1007,
+"new": 1
+},
+{
+"title": "File:A dictionary of the Bible.. (1887) (14801369053).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:A_dictionary_of_the_Bible.._(1887)_(14801369053).jpg",
+"by": "Internet Archive Book Images",
+"lic": "No restrictions",
+"desc": "Identifier: dictionaryofbibl01scha (find matches)\nTitle: A dictionary of the Bible..\nYear: 1887 (1880s)\nAuthors:  Schaff",
+"wiki": "",
+"f": "img/r0751/102.jpg",
+"w": 1400,
+"h": 846,
+"new": 1
+}
+],
+"r0885": [
+{
+"title": "File:Cérémonie d'ouverture - Wiki Indaba 2026 09.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_d%27ouverture_-_Wiki_Indaba_2026_09.jpg",
+"by": "Abiba Pauline",
+"lic": "CC BY-SA 4.0",
+"desc": "La cérémonie d'ouverture de Wiki Indaba s'est tenue au Novotel Plateau en présence du représentant pays de l'Unesco. De ",
+"wiki": "",
+"f": "img/r0885/101.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Cérémonie d'ouverture - Wiki Indaba 2026 40.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:C%C3%A9r%C3%A9monie_d%27ouverture_-_Wiki_Indaba_2026_40.jpg",
+"by": "Abiba Pauline",
+"lic": "CC BY-SA 4.0",
+"desc": "La cérémonie d'ouverture de Wiki Indaba s'est tenue au Novotel Plateau en présence du représentant pays de l'Unesco. De ",
+"wiki": "",
+"f": "img/r0885/102.jpg",
+"w": 1400,
+"h": 933,
+"new": 1
+},
+{
+"title": "File:Music & dance 19.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Music_%26_dance_19.jpg",
+"by": "Ahmed Younis Sif",
+"lic": "CC BY-SA 4.0",
+"desc": "This is an image from",
+"wiki": "",
+"f": "img/r0885/103.jpg",
+"w": 931,
+"h": 1400,
+"new": 1
+},
+{
+"title": "File:Mahmoud Reda-Student Dancer Layla Taj -Stockholm, Sweden Oriental Festival.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mahmoud_Reda-Student_Dancer_Layla_Taj_-Stockholm,_Sweden_Oriental_Festival.jpg",
+"by": "Timeautoplay",
+"lic": "CC0",
+"desc": "Egyptian Belly Dancer Layla Taj performs in Gala Show  and studies with master teacher Mahmoud Reda",
+"wiki": "",
+"f": "img/r0885/104.jpg",
+"w": 886,
+"h": 1165,
+"new": 1
+},
+{
+"title": "File:Tahtib sohagy 1.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Tahtib_sohagy_1.jpg",
+"by": "Aimty17",
+"lic": "CC BY-SA 4.0",
+"desc": "Al-Tahtib or the art of fencing with a stick is one of the ancient and ancient arts.. It is an authentic Egyptian art an",
+"wiki": "",
+"f": "img/r0885/105.jpg",
+"w": 1138,
+"h": 539,
+"new": 1
 }
 ]
 }
