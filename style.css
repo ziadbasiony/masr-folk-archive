@@ -36,6 +36,8 @@ img{display:block;max-width:100%}
 .tree .rl{font-family:var(--h);font-size:12px;font-weight:700;text-anchor:middle;fill:var(--ink)}
 .tree .rl.s{font-size:10.5px;font-weight:400}
 .tree .fruit{cursor:pointer}
+.tree text{paint-order:stroke;stroke:#f1f0ec;stroke-width:4px;stroke-linejoin:round}
+.gal{scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
 .hint{text-align:center;color:var(--mute);font-size:13px;margin:4px 0 18px}
 .h2{font-size:19px;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
 .h2 small{font-family:var(--f);font-weight:400;font-size:13px;color:var(--mute);margin-inline-start:auto}

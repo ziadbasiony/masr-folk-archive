@@ -4,6 +4,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const NO = n => `<bdi dir="ltr">${AR(n)}</bdi>`;
 const main = $('#app');
 const { DOORS, ERAS, REGIONS, ATLAS, icon, tree, defs, DRAW, wash } = window.ART;
 const DOOR = Object.fromEntries(DOORS.map(d => [d.k, d]));
@@ -165,7 +166,7 @@ const pages = {
     let P = null; if (it.p) P = await getJSON(`items/${id}.json`).catch(() => null);
     setTimeout(() => wire(it, P));
     if (!P) return top + `<figure class="sheet hero">${it.img ? `<img src="${esc(it.img)}" alt="">` : `<div class="card"><div class="pic drawn" style="--c:${d.c}">${icon(it.door, d.c, 90)}</div></div>`}</figure>
-      <h1 class="title">${esc(it.t)}</h1><span class="stamp">رقم الأرشيف ${AR(it.n)}</span><p class="lede">${esc(it.d)}</p>
+      <h1 class="title">${esc(it.t)}</h1><span class="stamp">رقم الأرشيف ${NO(it.n)}</span><p class="lede">${esc(it.d)}</p>
       <p class="draft">هذه القطعة لم تُكتب صفحتها الكاملة بعد. ستضم: التعريف، التاريخ، كيف تُصنع أو تُؤدى، أماكنها حتى القرية، حكايتها، وعصورها ومراجعها.</p>`;
     // hero: scene → drawing → photos
     let hero = '';
@@ -179,7 +180,7 @@ const pages = {
     const refs = (P.refs || []).map(r => { const R = REFS[r.k] || {}; return `<li>${esc(R.t || r.k)}${r.note ? ` <span class="lic">(${esc(r.note)})</span>` : ''}${R.url ? ` · <a href="${esc(R.url)}" target="_blank" rel="noopener">مفتوح</a>` : ''}</li>`; }).join('');
     return top + hero +
       `<h1 class="title">${esc(P.t)}</h1>${(P.aka || []).length ? `<p class="aka">ويُسمّى أيضًا: ${P.aka.map(esc).join('، ')}</p>` : ''}
-      <span class="stamp">رقم الأرشيف ${AR(P.n)}</span>
+      <span class="stamp">رقم الأرشيف ${NO(P.n)}</span>
       <p class="lede">${esc(P.what)}</p>
       ${sec(P.how_title || 'كيف تُصنع؟', `<ol class="steps" id="steps">${P.how.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`)}
       ${galHero ? '' : sec('صور', gal)}
@@ -190,7 +191,7 @@ const pages = {
       ${sec('متى؟', P.when ? `<p>${esc(P.when)}</p>` : '')}
       ${sec('اختبر نفسك', P.quiz ? `<div class="quiz sheet" id="quiz"><h3>${esc(P.quiz.q)}</h3>${P.quiz.a.map((a, i) => `<button data-i="${i}">${esc(a)}</button>`).join('')}<p class="res"></p></div>` : '')}
       ${sec('بطاقة الأرشيف', `<div class="card-info sheet"><dl>
-          <dt>رقم الأرشيف</dt><dd>${AR(P.n)}</dd><dt>في الأطلس</dt><dd>${esc(P.atlas)}</dd><dt>تصنيف اليونسكو</dt><dd>${esc(P.unesco || '')}</dd>
+          <dt>رقم الأرشيف</dt><dd>${NO(P.n)}</dd><dt>في الأطلس</dt><dd>${esc(P.atlas)}</dd><dt>تصنيف اليونسكو</dt><dd>${esc(P.unesco || '')}</dd>
           <dt>الباب</dt><dd>${esc(d.n)}</dd><dt>آخر مراجعة</dt><dd>${esc(P.checked || '')}</dd></dl>
           <b>المراجع</b><ol>${refs}</ol>
           ${P.status === 'draft' ? `<div class="draft">مسودة تحت المراجعة:<ul>${(P.todo || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>`)}

@@ -38,7 +38,7 @@ for i, it in enumerate(data):
     num = re.sub(r'\D', '', it['id']).zfill(4)
     has_page = os.path.exists(f"{R}/items/{it['id']}.json")
     out.append({k: v for k, v in {
-        'id': it['id'], 'n': f"{ATLAS[it['c']]}-{num}", 't': it['t'], 'door': door, 'a': ATLAS[it['c']], 's': it['s'],
+        'id': it['id'], 'n': f"{ATLAS[it['c']]}-{num}", 't': json.load(open(f"{R}/items/{it['id']}.json"))['t'] if has_page else it['t'], 'door': door, 'a': ATLAS[it['c']], 's': it['s'],
         'g': it.get('g', ''), 'd': it.get('d', ''), 'img': media[it['id']][0]['f'] if it['id'] in media else None,
         'sc': 1 if it['id'] in scenes else None, 'se': seas or None, 'un': it.get('un'), 'p': 1 if has_page else None,
         'er': [e['k'] for e in json.load(open(f"{R}/items/{it['id']}.json")).get('eras', [])] if has_page else None,
