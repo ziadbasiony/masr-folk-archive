@@ -48,7 +48,7 @@ function tree(){
   const reps = ORDER.map(k => { const r = CATS[k].rep.map(id => BY[id]).find(x => x && pic(x)) || DATA.filter(i => i.c === k && pic(i)).sort(rank)[0]; return [k, r]; });
   const feat = DATA.filter(i => pic(i) && (i.w || i.un)).sort(() => Math.random() - .5).slice(0, 13);
   app.innerHTML = topbar() + `<section class="tree">
-    <div class="trunk"><h1 id="root">تراث مصر الشعبي</h1><p>اختار فرع، وانزل لحد القطعة.</p></div>
+    <div class="trunk"><h1>تراث مصر الشعبي</h1><p>اختار فرع، وانزل لحد القطعة.</p><i id="root" class="knot"></i></div>
     <div class="lvl" id="l1"><svg class="wires"></svg><div class="nodes">${reps.map(([k, r], i) => `<button class="node big${T.cat === k ? ' on' : T.cat ? ' dim' : ''}" data-cat="${k}" style="--i:${i};--c:${CATS[k].c}"><span class="ph">${r && pic(r) ? `<img src="${pic(r)}" alt="">` : ''}</span>${CATS[k].n}<small>${num(DATA.filter(x => x.c === k).length)}</small></button>`).join('')}</div></div>
     <div class="lvl" id="l2"><svg class="wires"></svg></div>
     <div class="lvl" id="l3"><svg class="wires"></svg></div>
