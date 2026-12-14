@@ -9,7 +9,7 @@ BAD = re.compile(r'(map|logo|flag|coat.of.arms|diagram|icon|chart|locator|stamp|
 MAXC = int(os.environ.get('MAXC', '9'))
 OV_OFF = 0
 START = time.time()
-BUDGET = float(os.environ.get('BUDGET_MIN', '105')) * 60
+BUDGET = float(os.environ.get('BUDGET_MIN', '95')) * 60
 
 def get(url, tries=3):
     for i in range(tries):
@@ -156,7 +156,7 @@ def main():
     cand = json.load(open('cand.json', encoding='utf8')) if os.path.exists('cand.json') else {}
     wiki = json.load(open('wiki.json', encoding='utf8')) if os.path.exists('wiki.json') else {}
     if not os.environ.get('REDO'): todo = [it for it in todo if it['id'] not in cand]
-    with cf.ThreadPoolExecutor(3) as ex:
+    with cf.ThreadPoolExecutor(6) as ex:
         for iid, out, wk in ex.map(lambda it: work(it, Q.get(it['id']) or [], have.get(it['id'], []), len(media.get(it['id'], [])) < 4), todo):
             if out is None: continue
             cand[iid] = out
